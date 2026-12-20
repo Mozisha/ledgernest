@@ -1,69 +1,138 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { HomeHero } from "@/components/HomeHero";
+import { SectionHeading } from "@/components/SectionHeading";
+import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
+import { CountUp } from "@/components/CountUp";
+import { ScatterLedger } from "@/components/ScatterLedger";
+import { StepCards } from "@/components/StepCards";
+import { CtaBanner } from "@/components/CtaBanner";
+import { services } from "@/lib/services";
+import { Bricks } from "@/components/Bricks";
+import { BrickDivider } from "@/components/BrickDivider";
+
+/** Little brick bar charts above the figures: growth for "100%", a shrinking wait for "<24h". */
+const rising = ["...a", "..ga", ".gga", "ggga"];
+const falling = ["a...", "ag..", "agg.", "aggg"];
+const barColours = { a: "bg-accent", g: "bg-nest-900/15" };
+
+const reasons = [
+  { title: "UK & Ireland", text: "One team for HMRC and Revenue." },
+  { title: "Built for small businesses", text: "Freelancers, e-commerce and consultants." },
+  { title: "Fixed monthly fees", text: "No surprise year-end bills." },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <HomeHero />
+
+      {/* Why LedgerNest */}
+      <section className="py-24 sm:py-28">
+        <div className="container-x grid gap-16 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+          <SectionHeading
+            title={
+              <>
+                Small business, <em>big care.</em>
+              </>
+            }
+            intro="Real people who know UK and Irish tax, explained without the jargon."
+          />
+          <Reveal delay={0.1} className="grid grid-cols-2 gap-8">
+            <div>
+              <Bricks pattern={rising} palette={barColours} drop={70} stagger={0.08} className="mb-5 [--cell:14px]" />
+              <p className="display text-[3rem] leading-none text-nest-900 sm:text-[3.6rem]">
+                <CountUp to={100} suffix="%" />
+              </p>
+              <p className="mt-3 text-[0.95rem] text-muted">Cloud-based and paperless</p>
+            </div>
+            <div>
+              <Bricks pattern={falling} palette={barColours} drop={70} stagger={0.08} delay={0.15} className="mb-5 [--cell:14px]" />
+              <p className="display text-[3rem] leading-none text-nest-900 sm:text-[3.6rem]">
+                &lt;<CountUp to={24} suffix="h" />
+              </p>
+              <p className="mt-3 text-[0.95rem] text-muted">Replies on WhatsApp &amp; email</p>
+            </div>
+          </Reveal>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+        <div className="container-x mt-20">
+          <RevealGroup as="ul" className="grid divide-y divide-nest-900/10 border-y border-nest-900/10 md:grid-cols-3 md:divide-y-0" stagger={0.1}>
+            {reasons.map((r) => (
+              <RevealItem as="li" key={r.title} className="py-8 md:pr-10">
+                <h3 className="font-display text-[1.2rem] text-nest-900">{r.title}</h3>
+                <p className="mt-2 text-[1rem] text-muted">{r.text}</p>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </div>
+      </section>
+
+      <BrickDivider />
+
+      {/* Services */}
+      <section className="py-24 sm:py-28">
+        <div className="container-x">
+          <SectionHeading
+            title={
+              <>
+                From spreadsheet stress <em>to smart solutions.</em>
+              </>
+            }
+          />
+          <div className="mt-16 grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+            <Reveal className="lg:sticky lg:top-28">
+              <ScatterLedger />
+            </Reveal>
+            <RevealGroup as="ul" className="divide-y divide-nest-900/10 border-y border-nest-900/10">
+              {services.map((s) => (
+                <RevealItem as="li" key={s.slug}>
+                  <Link href={`/services/${s.slug}`} className="group flex items-start justify-between gap-6 py-8">
+                    <span>
+                      <span className="block font-display text-[1.4rem] text-nest-900 transition-colors group-hover:text-accent-deep sm:text-[1.6rem]">
+                        {s.title}
+                      </span>
+                      <span className="mt-2 block text-[1rem] text-muted">{s.summary}</span>
+                    </span>
+                    <ArrowUpRight
+                      className="mt-2 h-5 w-5 shrink-0 text-nest-900/30 transition-all duration-500 ease-premium group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent-deep"
+                      aria-hidden
+                    />
+                  </Link>
+                </RevealItem>
+              ))}
+            </RevealGroup>
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="pt-12">
+        <div className="container-x">
+          <StepCards>
+            <SectionHeading
+              title={
+                <>
+                  Four steps to <em>stress-free books.</em>
+                </>
+              }
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </StepCards>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Testimonial */}
+      <section className="py-24 sm:py-28">
+        <Reveal className="container-x mx-auto max-w-4xl text-center">
+          <blockquote className="display text-[1.7rem] leading-snug text-nest-900 sm:text-[2.3rem]">
+            &ldquo;Professional, personalised accounting solutions. Their support has been a vital part of our continued
+            growth and success.&rdquo;
+          </blockquote>
+          <p className="mt-8 text-[1rem] text-nest-900">Gladys Williams</p>
+          <p className="text-[0.9rem] text-muted">Founder, Nessa Cleaning Services</p>
+        </Reveal>
+      </section>
+
+      <CtaBanner />
+    </>
   );
 }

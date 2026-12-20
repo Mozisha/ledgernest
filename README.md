@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LedgerNest Website
 
-## Getting Started
-
-First, run the development server:
+Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · Framer Motion · Lucide
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev     # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where to edit content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | File |
+| --- | --- |
+| Email, WhatsApp, social links, company number, registered office, founder LinkedIn | `lib/site.ts` |
+| The four services: copy, deadlines, thresholds, FAQs, images | `lib/services.ts` |
+| Onboarding steps (home and Pricing pages) | `lib/onboarding.ts` |
+| Site colours (main colour and accent) | `lib/site-theme.ts` (or use the theme picker below) |
+| Brand colours, fonts and animation timings | `app/globals.css` (`@theme`) and `app/layout.tsx` |
+| Logo mark | `components/Logo.tsx` and `app/icon.svg` |
+| Photography | `public/images/` (replace files, keeping the same names) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Still to come from the client: company number, registered office and founder LinkedIn (`null` in `lib/site.ts`, so they're hidden until filled in). The founder portrait is `public/images/umaru-kamara.jpeg`. Thresholds and deadlines in `lib/services.ts` reflect 2026 rules and should be reviewed when HMRC or Revenue change them.
 
-## Learn More
+## Contact form
 
-To learn more about Next.js, take a look at the following resources:
+Validated in the browser and again on the server (`app/contact/actions.ts`). To deliver enquiries, set `CONTACT_WEBHOOK_URL` to an endpoint that accepts JSON (Formspree, Make, Zapier, a Slack webhook). Without it, enquiries are only logged on the server. Links like `/contact?service=tax-filing` or `/contact?plan=growth` pre-select the topic.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Set `NEXT_PUBLIC_SITE_URL` to the live domain so canonical URLs, the sitemap and robots.txt are correct.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Animations
 
-## Deploy on Vercel
+| Effect | Component |
+| --- | --- |
+| Hero entrance (CSS only, shows on first paint) with a slow photo zoom | `HomeHero.tsx` |
+| Receipts and bank lines that scatter, then settle into a reconciled ledger | `ScatterLedger.tsx` |
+| Pinned "how it works" cards that stack as you scroll | `StepCards.tsx` |
+| Blocks stacking up behind the CTA | `StackingBlocks.tsx` |
+| Footer wordmark that falls into place; click it to scatter the blocks | `FooterWordmark.tsx` |
+| Mission bands that drop in and nest | `ChevronBands.tsx` |
+| Brick shapes that drop in: the contact form's "sent" tick, the 404 (click to knock it over), the bar charts above the home figures | `Bricks.tsx` |
+| Page headlines whose words drop in like bricks (CSS only) | `PageHero.tsx`, `.brick-word` in `app/globals.css` |
+| Pricing timeline rail laid brick by brick as you scroll (`bricks` option) | `ProcessTimeline.tsx` |
+| Little brick-wall dividers between sections | `BrickDivider.tsx` |
+| Scroll-drawn process timeline, parallax photos, count-ups, pointer spotlight cards, software marquee | `ProcessTimeline.tsx`, `ParallaxImage.tsx`, `CountUp.tsx`, `SpotlightCard.tsx`, `Marquee.tsx` |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+All of them respect the visitor's reduced-motion setting. Several are adapted from the trivestack-website and consultancy-website projects.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Photography
+
+From Unsplash (free to use under the Unsplash License), carried over from the HTML prototype. Replace with the client's own imagery when available.
+
+## Theme picker
+
+While running `npm run dev`, a palette button sits at the bottom left of every page. Pick a preset or any
+colour, for the main colour and the accent, to preview it across the whole site, then press **Save as site theme** to write it to
+`lib/site-theme.ts`. Presets live in `lib/theme.ts`; the lighter and darker shades are worked out from
+one base colour, and the accent's darker shade for text on white is chosen to stay readable. The picker is left out of production builds, so visitors never see it.
+

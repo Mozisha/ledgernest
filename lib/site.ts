@@ -1,0 +1,38 @@
+/** Business details used across the site. Edit here once and every page picks up the change. */
+export const site = {
+  name: "LedgerNest",
+  legalName: "LedgerNest Tax Advisory Ltd",
+  tagline: "Your Small Business Tax Partner",
+  description:
+    "Simple bookkeeping, VAT compliance and tax advisory for small businesses, freelancers and founders across the UK and Ireland.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ledgernest.co.uk",
+  founded: 2025,
+  contact: {
+    email: "info@ledgernest.co.uk",
+    whatsappDisplay: "+44 7512 799073",
+    whatsappNumber: "447512799073",
+  },
+  social: [
+    { label: "Facebook", href: "https://www.facebook.com/share/1BkqoYH2ea/?mibextid=wwXIfr" },
+    { label: "Instagram", href: "https://www.instagram.com/ledgernest_tax_advisory" },
+    { label: "TikTok", href: "https://www.tiktok.com/@ledgernest_" },
+  ],
+  // Still to come from the client: leave null and the footer leaves the line out.
+  companyNumber: null as string | null,
+  registeredOffice: null as string | null,
+  founderLinkedIn: null as string | null,
+};
+
+export const nav = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+] as const;
+
+export const software = ["Xero", "QuickBooks", "Sage", "FreeAgent", "Dext", "HMRC MTD", "Revenue ROS"];
+
+export function whatsappLink(message = "Hello LedgerNest, I'd like to book a free 15-minute call.") {
+  return `https://wa.me/${site.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}

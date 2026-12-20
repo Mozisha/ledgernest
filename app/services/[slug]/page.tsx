@@ -1,0 +1,248 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
+import { ButtonLink } from "@/components/Button";
+import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
+import { SectionHeading } from "@/components/SectionHeading";
+import { SpotlightCard } from "@/components/SpotlightCard";
+import { ProcessTimeline } from "@/components/ProcessTimeline";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import { CtaBanner } from "@/components/CtaBanner";
+import { Icon } from "@/components/Icon";
+import { getService, services } from "@/lib/services";
+import { BrickDivider } from "@/components/BrickDivider";
+
+export function generateStaticParams() {
+  return services.map((s) => ({ slug: s.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const service = getService(slug);
+  if (!service) return {};
+  return {
+    title: service.title,
+    description: service.intro,
+    alternates: { canonical: `/services/${slug}` },
+    openGraph: { images: [{ url: service.images.hero, alt: service.images.heroAlt }] },
+  };
+}
+
+export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
+  const { slug } = await params;
+  const s = getService(slug);
+  if (!s) notFound();
+  const others = services.filter((x) => x.slug !== s.slug);
+
+  return (
+    <>
+      <PageHero title={s.heroTitle} intro={s.intro} image={s.images.hero} imageAlt={s.images.heroAlt}>
+        <div className="flex flex-col gap-4 sm:flex-row">
+          <ButtonLink href={`/contact?service=${s.slug}`} icon={<ArrowRight className="h-4 w-4" />}>
+            Book a free 15-min call
+          </ButtonLink>
+          <ButtonLink href="/pricing" variant="outline-light">
+            {s.pricing.from}
+          </ButtonLink>
+        </div>
+      </PageHero>
+
+      {/* Key figures, overlapping the hero */}
+      <section className="relative z-10 bg-ivory">
+        <div className="container-x">
+          <RevealGroup className="-mt-12 grid overflow-hidden rounded-[20px] border border-nest-900/8 bg-white sm:grid-cols-3">
+            {s.stats.map(([figure, label]) => (
+              <RevealItem key={label} className="border-nest-900/8 p-8 text-center not-last:border-b sm:not-last:border-r sm:not-last:border-b-0">
+                <p className="display text-[2.4rem] leading-none text-nest-900">{figure}</p>
+                <p className="mt-2 text-[0.9rem] text-muted">{label}</p>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </div>
+      </section>
+
+      {/* What's included */}
+      <section className="bg-ivory py-24 sm:py-32">
+        <div className="container-x">
+          <SectionHeading title={s.includedHeading} />
+          <RevealGroup className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
+            {s.included.map((item, i) => (
+              <RevealItem key={item.title} className={`h-full ${i === 0 ? "lg:row-span-2" : ""}`}>
+                <SpotlightCard className="flex h-full flex-col p-8">
+                  <span
+                    className={`flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-700 ease-premium group-hover/spot:-rotate-6 ${
+                      i === 0 ? "bg-accent/15 text-accent-deep" : "bg-cream text-nest-800"
+                    }`}
+                  >
+                    <Icon name={item.icon} />
+                  </span>
+                  <h3 className={`display mt-8 text-[1.4rem] leading-snug text-nest-900 ${i === 0 ? "lg:text-[2rem]" : ""}`}>
+                    {item.title}
+                  </h3>
+                  <p className={`mt-3 text-[0.98rem] leading-relaxed text-muted`}>{item.text}</p>
+                  {i === 0 && (
+                    <div className="mt-auto pt-10">
+                      <div className="ledger-lines h-32 rounded-2xl border border-nest-900/8 text-nest-900" aria-hidden />
+                    </div>
+                  )}
+                </SpotlightCard>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </div>
+      </section>
+
+      {/* Before and after */}
+      <section className="bg-white py-24 sm:py-32">
+        <div className="container-x">
+          <SectionHeading align="center" title={s.compare.heading} />
+          <div className="mt-14 grid gap-6 md:grid-cols-2">
+            {(
+              [
+                { label: "Before LedgerNest", items: s.compare.before, img: s.images.before, alt: s.images.beforeAlt, after: false },
+                { label: "With LedgerNest", items: s.compare.after, img: s.images.after, alt: s.images.afterAlt, after: true },
+              ] as const
+            ).map((col, i) => (
+              <Reveal key={col.label} delay={i * 0.12} className="h-full">
+                <div className={`group h-full overflow-hidden rounded-3xl ${col.after ? "bg-cream text-nest-900" : "border border-nest-900/8 bg-white text-nest-900"}`}>
+                  <div className="relative h-64 overflow-hidden">
+                    <Image
+                      src={col.img}
+                      alt={col.alt}
+                      fill
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className={`object-cover transition-all duration-[1.2s] ease-premium group-hover:scale-105 ${
+                        col.after ? "" : "grayscale group-hover:grayscale-0"
+                      }`}
+                    />
+                    <span
+                      className={`absolute top-5 left-5 rounded-full px-3 py-1 text-[0.75rem] font-medium ${
+                        col.after ? "bg-accent text-nest-950" : "bg-white/90 text-nest-900"
+                      }`}
+                    >
+                      {col.label}
+                    </span>
+                  </div>
+                  <ul className="space-y-4 p-8 sm:p-10">
+                    {col.items.map((t) => (
+                      <li key={t} className="flex items-start gap-3 text-[1rem]">
+                        <span
+                          className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
+                            col.after ? "bg-nest-900 text-accent-light" : "bg-red-50 text-red-700/70"
+                          }`}
+                        >
+                          {col.after ? <Check className="h-3.5 w-3.5" aria-hidden /> : <X className="h-3.5 w-3.5" aria-hidden />}
+                        </span>
+                        <span className={col.after ? "text-nest-900" : "text-muted"}>{t}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="bg-ivory py-24 sm:py-32">
+        <div className="container-x">
+          <SectionHeading title="A clear path from first call to done." />
+          <div className="mt-16">
+            <ProcessTimeline steps={s.process} />
+          </div>
+        </div>
+      </section>
+
+      {/* Who it's for */}
+      <BrickDivider />
+      <section className="py-24 sm:py-32">
+        <div className="container-x">
+          <SectionHeading title="Built for businesses like yours" />
+          <RevealGroup className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {s.audience.map((a) => (
+              <RevealItem key={a.title} className="h-full">
+                <SpotlightCard className="h-full p-8">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-cream text-nest-800">
+                    <Icon name={a.icon} />
+                  </span>
+                  <h3 className="display mt-8 text-[1.3rem] text-nest-900">{a.title}</h3>
+                  <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{a.text}</p>
+                </SpotlightCard>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </div>
+      </section>
+
+      {/* Facts and pricing */}
+      <section className="bg-ivory py-24 sm:py-32">
+        <div className="container-x grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+          <Reveal className="rounded-3xl border border-nest-900/8 bg-white p-8 sm:p-12">
+            <h2 className="display text-[2rem] text-nest-900">{s.facts.title}</h2>
+            <dl className="mt-8 divide-y divide-nest-900/8">
+              {s.facts.items.map(([k, v]) => (
+                <div key={k} className="grid gap-1 py-4 sm:grid-cols-2 sm:gap-6">
+                  <dt className="text-[0.95rem] font-medium text-nest-900">{k}</dt>
+                  <dd className="text-[0.95rem] text-muted">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+          <Reveal delay={0.12} className="flex flex-col overflow-hidden rounded-3xl bg-cream p-8 text-nest-900 sm:p-12">
+            <p className="display text-[2.4rem] leading-tight text-sheen-deep">{s.pricing.from}</p>
+            <p className="mt-4 text-[1rem] leading-relaxed text-muted">{s.pricing.text}</p>
+            <div className="mt-auto flex flex-col gap-3 pt-10">
+              <ButtonLink href={`/contact?service=${s.slug}`} icon={<ArrowRight className="h-4 w-4" />}>
+                Get your fixed quote
+              </ButtonLink>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* FAQs */}
+      <section className="bg-white py-24 sm:py-32">
+        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+          <SectionHeading title="Questions, answered" intro="Can't see yours? Ask us on WhatsApp; we reply within a day." />
+          <Reveal delay={0.1}>
+            <FaqAccordion items={s.faqs} />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Other services */}
+      <section className="bg-ivory pt-24 sm:pt-32">
+        <div className="container-x">
+          <Reveal>
+            <h2 className="display text-[1.8rem] text-nest-900">Explore other services</h2>
+          </Reveal>
+          <RevealGroup className="mt-8 grid gap-4 md:grid-cols-3">
+            {others.map((o) => (
+              <RevealItem key={o.slug}>
+                <Link
+                  href={`/services/${o.slug}`}
+                  className="group flex items-center gap-4 rounded-3xl border border-nest-900/8 bg-white p-5 transition-all duration-500 ease-premium hover:-translate-y-1 hover:border-accent/50"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cream text-nest-800 transition-colors group-hover:bg-nest-900 group-hover:text-accent-light">
+                    <Icon name={o.icon} />
+                  </span>
+                  <span className="flex-1">
+                    <span className="block font-medium text-nest-900">{o.title}</span>
+                    <span className="block text-[0.85rem] text-muted">{o.short}</span>
+                  </span>
+                  <ArrowUpRight className="h-5 w-5 text-nest-900/30 transition-all group-hover:text-accent-deep" aria-hidden />
+                </Link>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </div>
+      </section>
+
+      <CtaBanner />
+    </>
+  );
+}

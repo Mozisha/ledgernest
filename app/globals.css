@@ -1,26 +1,240 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* LedgerNest charcoal: the main brand colour, from near-black (950) to mid-grey (600). */
+  --color-nest-950: #0b0b0c;
+  --color-nest-900: #151517;
+  --color-nest-800: #222226;
+  --color-nest-700: #34343a;
+  --color-nest-600: #4a4a51;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Pure white surfaces; cream and sand are neutral greys for small accents on white. */
+  --color-ivory: #ffffff;
+  --color-cream: #f4f4f5;
+  --color-sand: #e7e7ea;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Accent (sky blue by default). The live values come from lib/site-theme.ts via the <html> element. */
+  --color-accent: #5aa9e6;
+  --color-accent-light: #94c7ef;
+  --color-accent-deep: #417aa6;
+
+  --color-ink: #111113;
+  --color-muted: #6b6b72;
+
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* CSS-only entrance animations: content shows with the first paint, no script needed. */
+  --animate-fade-up: fade-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-hero-zoom: hero-zoom 2.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-shine: shine 3.2s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(var(--rise, 24px));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1.1);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--tilt, 0deg));
+    }
+    50% {
+      transform: translateY(-12px) rotate(var(--tilt, 0deg));
+    }
+  }
+  @keyframes shine {
+    0% {
+      background-position: 200% 0;
+    }
+    60%,
+    100% {
+      background-position: -100% 0;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background: var(--color-accent-light);
+    color: var(--color-nest-950);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Anything set in the heading font is semibold and a little tight unless a weight utility says otherwise. */
+  .font-display {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .display {
+    @apply font-display font-semibold tracking-[-0.035em] text-balance;
+  }
+
+  /* Highlighted phrases in headings: upright, in accent. On dark sections they use .text-sheen instead. */
+  .display em {
+    font-style: normal;
+  }
+  .display em:not(.text-sheen):not(.text-sheen-deep) {
+    color: var(--color-accent-deep);
+  }
+
+
+  /* Accent-coloured text with a slow sheen across it. */
+  .text-sheen {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-accent) 20%,
+      var(--color-accent-light) 40%,
+      color-mix(in oklab, var(--color-accent-light) 45%, white) 50%,
+      var(--color-accent-light) 60%,
+      var(--color-accent) 80%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: var(--animate-shine);
+  }
+
+  /* The same shimmer for white backgrounds: deeper shades so no letter ever fades into the page. */
+  .text-sheen-deep {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-accent-deep) 20%,
+      var(--color-accent) 45%,
+      color-mix(in oklab, var(--color-accent-deep) 55%, var(--color-accent)) 50%,
+      var(--color-accent) 55%,
+      var(--color-accent-deep) 80%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: var(--animate-shine);
+  }
+
+  /* Headline words that drop into place like bricks (see PageHero), with a small bounce as they land. */
+  .brick-word {
+    display: inline-block;
+    animation: brick-drop 0.7s var(--d, 0s) both;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s var(--ease-premium);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+
+  /* Faint ledger ruling, like an account book. */
+  .ledger-lines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 39px,
+      color-mix(in oklab, currentColor 9%, transparent) 39px,
+      color-mix(in oklab, currentColor 9%, transparent) 40px
+    );
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-ink/12 bg-white px-4 py-3.5 text-[0.95rem] text-ink transition-colors duration-200 outline-none placeholder:text-muted/60;
+  }
+  .field:hover {
+    @apply border-ink/25;
+  }
+  .field:focus {
+    @apply border-accent ring-4 ring-accent/15;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-red-700/60 ring-red-700/10;
+  }
+}
+
+@keyframes brick-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-1.1em);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1);
+  }
+  78% {
+    transform: translateY(-0.1em);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
