@@ -12,6 +12,7 @@ import { Bricks } from "@/components/Bricks";
 import { BrickDivider } from "@/components/BrickDivider";
 import { AudienceGallery } from "@/components/AudienceGallery";
 import { ClientLogos } from "@/components/ClientLogos";
+import { ToolLogos } from "@/components/ToolLogos";
 
 /** Little brick bar charts above the figures: growth for "100%", a shrinking wait for "<24h". */
 const rising = ["...a", "..ga", ".gga", "ggga"];
@@ -135,6 +136,24 @@ export default function Home() {
               ))}
             </RevealGroup>
           </div>
+        </div>
+      </section>
+
+      {/* Tools, as on the live site's home page */}
+      <section className="py-20 sm:py-24">
+        <div className="container-x">
+          <SectionHeading
+            align="center"
+            title={
+              <>
+                We simplify your finance with <em>cutting-edge technologies.</em>
+              </>
+            }
+            intro="We use the best finance and reporting tools in the business."
+          />
+        </div>
+        <div className="mt-12">
+          <ToolLogos />
         </div>
       </section>
 
