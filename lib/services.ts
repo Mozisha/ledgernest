@@ -112,7 +112,7 @@ export const services: Service[] = [
       { question: "How do I send you receipts?", answer: "Snap a photo in the Dext app or forward email receipts to your unique Dext address. We handle extraction, categorisation and matching." },
       { question: "How often will my books be updated?", answer: "Weekly on the Growth plan, monthly on Starter. Either way you receive a short summary of your position each month." },
     ],
-    pricing: { from: "From £99 / month", text: "Bookkeeping is included in every package. Starter covers up to 50 transactions a month; Growth adds weekly bookkeeping and receipt capture." },
+    pricing: { from: "Fixed monthly fee", text: "Priced on your monthly transaction volume and agreed as one fixed fee after a free 15-minute call. Weekly bookkeeping and receipt capture can be added as you grow." },
     images: { ...img("bookkeeping"), heroAlt: "Hands sorting receipts and invoices next to a calculator", beforeAlt: "Person overwhelmed and covered in sticky notes", afterAlt: "Smiling shop owner using a tablet till" },
   },
   {
@@ -171,7 +171,7 @@ export const services: Service[] = [
       { question: "I have missed a deadline. Can you help?", answer: "Yes. We will file as quickly as possible, help you appeal penalties where there is a reasonable excuse, and set up reminders so it does not happen again." },
       { question: "When should I get in touch about my return?", answer: "As early as possible after your year end. Filing early does not mean paying early, but it gives you months to plan for the bill." },
     ],
-    pricing: { from: "From £99 / month", text: "Self Assessment is included in Starter; Corporation Tax and annual accounts are included in Growth. One-off returns are quoted separately." },
+    pricing: { from: "Fixed monthly fee", text: "Self Assessment, Corporation Tax and annual accounts can all be part of your fixed monthly fee, agreed after a free 15-minute call. One-off returns are quoted separately." },
     images: { ...img("tax-filing"), heroAlt: "Person using a calculator while reviewing tax paperwork", beforeAlt: "Stressed person with head in hands surrounded by boxes", afterAlt: "Two colleagues sharing a high five at their desk" },
   },
   {
