@@ -27,7 +27,7 @@ export function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
     return (
       <Link href="/" aria-label="LedgerNest home" className="group flex items-center">
         <Image
-          src="/images/logo-white.png"
+          src="/images/logo-nav.png"
           alt="LedgerNest Tax Advisory"
           width={1064}
           height={316}
