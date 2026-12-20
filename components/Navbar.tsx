@@ -18,6 +18,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServices, setMobileServices] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
@@ -43,6 +44,11 @@ export function Navbar() {
       window.removeEventListener("keydown", onKey);
     };
   }, [open, servicesOpen]);
+
+  const toggleMenu = () => {
+    if (!open) setMobileServices(pathname.startsWith("/services"));
+    setOpen((v) => !v);
+  };
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const solid = scrolled || open;
@@ -182,7 +188,7 @@ export function Navbar() {
 
           <button
             type="button"
-            onClick={() => setOpen((v) => !v)}
+            onClick={toggleMenu}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -205,34 +211,103 @@ export function Navbar() {
               transition={{ duration: 0.55, ease }}
               className="fixed inset-0 z-[45] overflow-y-auto bg-nest-950 pt-[92px] lg:hidden"
             >
-              <nav aria-label="Mobile" className="container-x flex min-h-full flex-col pt-8 pb-10">
+              <nav aria-label="Mobile" className="container-x flex min-h-full flex-col pt-4 pb-8">
                 <ul>
-                  {nav.map((item, i) => (
-                    <motion.li
-                      key={item.href}
-                      initial={{ opacity: 0, y: 18 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.06 * i + 0.12, duration: 0.55, ease }}
-                    >
-                      <Link
-                        href={item.href}
-                        onClick={() => setOpen(false)}
-                        aria-current={isActive(item.href) ? "page" : undefined}
-                        className={`flex items-baseline gap-4 border-b border-ivory/10 py-5 font-display text-[1.9rem] ${
-                          isActive(item.href) ? "text-accent-light" : "text-ivory"
-                        }`}
+                  {nav.map((item, i) => {
+                    const number = <span className="font-sans text-[0.68rem] tracking-[0.2em] text-accent/70">0{i + 1}</span>;
+                    const row = `flex items-baseline gap-3.5 py-3.5 font-display text-[1.3rem] ${
+                      isActive(item.href) ? "text-accent-light" : "text-ivory"
+                    }`;
+                    return (
+                      <motion.li
+                        key={item.href}
+                        initial={{ opacity: 0, y: 18 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.06 * i + 0.12, duration: 0.55, ease }}
+                        className="border-b border-ivory/10"
                       >
-                        <span className="font-sans text-xs tracking-[0.2em] text-accent/70">0{i + 1}</span>
-                        {item.label}
-                      </Link>
-                    </motion.li>
-                  ))}
+                        {item.href !== "/services" ? (
+                          <Link
+                            href={item.href}
+                            onClick={() => setOpen(false)}
+                            aria-current={isActive(item.href) ? "page" : undefined}
+                            className={row}
+                          >
+                            {number}
+                            {item.label}
+                          </Link>
+                        ) : (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => setMobileServices((v) => !v)}
+                              aria-expanded={mobileServices}
+                              aria-controls="mobile-services"
+                              className={`${row} w-full text-left`}
+                            >
+                              {number}
+                              {item.label}
+                              <ChevronDown
+                                className={`ml-auto h-5 w-5 self-center text-ivory/60 transition-transform duration-500 ease-premium ${
+                                  mobileServices ? "rotate-180" : ""
+                                }`}
+                                aria-hidden
+                              />
+                            </button>
+                            <AnimatePresence initial={false}>
+                              {mobileServices && (
+                                <motion.ul
+                                  id="mobile-services"
+                                  initial={{ height: 0, opacity: 0 }}
+                                  animate={{ height: "auto", opacity: 1 }}
+                                  exit={{ height: 0, opacity: 0 }}
+                                  transition={{ duration: 0.45, ease }}
+                                  className="overflow-hidden"
+                                >
+                                  {services.map((sv, j) => (
+                                    <motion.li
+                                      key={sv.slug}
+                                      initial={{ opacity: 0, x: -10 }}
+                                      animate={{ opacity: 1, x: 0 }}
+                                      transition={{ delay: 0.05 * j + 0.08, duration: 0.4, ease }}
+                                    >
+                                      <Link
+                                        href={`/services/${sv.slug}`}
+                                        onClick={() => setOpen(false)}
+                                        aria-current={pathname === `/services/${sv.slug}` ? "page" : undefined}
+                                        className="flex items-center gap-3 rounded-xl px-1 py-2 text-ivory/85 transition-colors active:bg-ivory/5 aria-[current=page]:text-accent-light"
+                                      >
+                                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-ivory/[0.07] text-accent-light">
+                                          <Icon name={sv.icon} className="h-4 w-4" />
+                                        </span>
+                                        <span className="text-[0.92rem] leading-snug">{sv.title}</span>
+                                      </Link>
+                                    </motion.li>
+                                  ))}
+                                  <li className="pt-1 pb-3.5">
+                                    <Link
+                                      href="/services"
+                                      onClick={() => setOpen(false)}
+                                      className="flex items-center justify-between rounded-xl bg-ivory/[0.06] px-4 py-2.5 text-[0.85rem] text-ivory transition-colors active:bg-ivory/10"
+                                    >
+                                      Compare all services
+                                      <ArrowRight className="h-4 w-4 text-accent-light" aria-hidden />
+                                    </Link>
+                                  </li>
+                                </motion.ul>
+                              )}
+                            </AnimatePresence>
+                          </>
+                        )}
+                      </motion.li>
+                    );
+                  })}
                 </ul>
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.45, duration: 0.5 }}
-                  className="mt-auto space-y-3 pt-10"
+                  className="mt-auto space-y-2.5 pt-8"
                 >
                   <Link href="/contact#book" onClick={() => setOpen(false)} className={buttonClass("accent", "w-full")}>
                     Book a session
