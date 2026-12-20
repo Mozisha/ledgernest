@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 /** The bird perched on a stack of ledgers, from the LedgerNest logo. */
@@ -21,6 +22,21 @@ export function LogoMark({ className = "h-9 w-9", eye = "var(--color-ivory)" }: 
 
 export function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
   const light = tone === "light";
+  // On dark backgrounds (the navbar and footer), use the client's white logo artwork.
+  if (light) {
+    return (
+      <Link href="/" aria-label="LedgerNest home" className="group flex items-center">
+        <Image
+          src="/images/logo-white.png"
+          alt="LedgerNest Tax Advisory"
+          width={1064}
+          height={316}
+          priority
+          className="h-11 w-auto transition-transform duration-700 ease-premium group-hover:scale-[1.03] sm:h-12 lg:h-14"
+        />
+      </Link>
+    );
+  }
   return (
     <Link href="/" aria-label="LedgerNest home" className="group flex items-center gap-2.5">
       <span
