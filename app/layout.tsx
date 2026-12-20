@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     alternateLocale: ["en_IE"],
     title: `${site.name} | Bookkeeping, VAT & Tax Advisory`,
     description: site.description,
-    images: [{ url: "/images/hero-owner.jpg", width: 2400, height: 1600, alt: "Small business owner smiling on a video call at his laptop" }],
+    images: [{ url: "/images/hero-advisory.jpg", width: 2400, height: 1600, alt: "Two people going over notes together at a desk with a laptop and coffee" }],
   },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },

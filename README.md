@@ -47,7 +47,7 @@ All of them respect the visitor's reduced-motion setting. Several are adapted fr
 
 ## Photography
 
-From Unsplash (free to use under the Unsplash License). Most came from the HTML prototype; the home hero (`hero-owner.jpg`), the "Who we help" cards (`who-*.jpg`), the About photo pair (`about-team.jpg`, `about-charts.jpg`) and the Contact chat photo (`contact-phone.jpg`) were added in the rebuild. Replace with the client's own imagery when available.
+From Unsplash (free to use under the Unsplash License). Most came from the HTML prototype; the home hero (`hero-advisory.jpg`), the "Who we help" cards (`who-*.jpg`), the About photo pair (`about-team.jpg`, `about-charts.jpg`) and the Contact chat photo (`contact-phone.jpg`) were added in the rebuild. Replace with the client's own imagery when available.
 
 | Image feature | Component |
 | --- | --- |

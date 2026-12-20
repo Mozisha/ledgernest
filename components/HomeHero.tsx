@@ -34,13 +34,13 @@ export function HomeHero() {
     <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-nest-950">
       <div className="absolute inset-0 -z-20 animate-hero-zoom">
         <Image
-          src="/images/hero-owner.jpg"
-          alt="Small business owner smiling and giving a thumbs-up on a video call at his laptop"
+          src="/images/hero-advisory.jpg"
+          alt="Two people going over notes together at a desk with a laptop and coffee"
           fill
           preload
           fetchPriority="high"
           sizes="100vw"
-          className="object-cover object-[68%_center] saturate-[0.65]"
+          className="object-cover object-[70%_center]"
         />
       </div>
       {/* Dark only behind the text on the left, clearing by 60% so the right side of the photo shows untouched. */}
@@ -51,7 +51,7 @@ export function HomeHero() {
       <div className="container-x flex flex-1 flex-col justify-center pt-32 pb-12">
         <div className="max-w-[38rem]">
           <h1 className="display animate-fade-up text-[2.5rem] leading-[1.05] text-ivory [--rise:32px] [animation-delay:150ms] sm:text-[3.4rem] lg:text-[4rem]">
-            Simple bookkeeping &amp; tax for <em className="text-sheen">small businesses.</em>
+            Simple bookkeeping &amp; tax services <em className="text-sheen">for SMBs.</em>
           </h1>
           <p className="mt-6 animate-fade-up text-[1.15rem] text-ivory/70 [animation-delay:300ms] sm:text-[1.25rem]">
             From spreadsheet stress to smart solutions.

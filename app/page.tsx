@@ -11,16 +11,25 @@ import { services } from "@/lib/services";
 import { Bricks } from "@/components/Bricks";
 import { BrickDivider } from "@/components/BrickDivider";
 import { AudienceGallery } from "@/components/AudienceGallery";
+import { ClientLogos } from "@/components/ClientLogos";
 
 /** Little brick bar charts above the figures: growth for "100%", a shrinking wait for "<24h". */
 const rising = ["...a", "..ga", ".gga", "ggga"];
 const falling = ["a...", "ag..", "agg.", "aggg"];
 const barColours = { a: "bg-accent", g: "bg-nest-900/15" };
 
+/** What the client's live home page lists under each service ("Vat Reiteration" read as VAT registration). */
+const homeServiceItems: Record<string, string[]> = {
+  bookkeeping: ["Data entry and capture", "Accounting", "Business reporting"],
+  "tax-filing": ["Tax computation", "Tax advisory", "Tax filing"],
+  "vat-compliance": ["VAT registration", "VAT compliance advisory"],
+  "financial-reporting": ["Financial analysis", "Business reporting & advisory"],
+};
+
 const reasons = [
-  { title: "Tax solutions for UK & Ireland", text: "Cross-border know-how, especially helpful if you operate between both jurisdictions." },
+  { title: "Tax solutions for UK & Ireland", text: "Cross-border know-how, especially helpful for those operating between both jurisdictions." },
   { title: "Freelancers, e-commerce, creatives & consultants", text: "Support built around how you actually work." },
-  { title: "Micro & early-stage businesses", text: "Where cash flow is tight and every penny counts." },
+  { title: "Micro & early-stage businesses", text: "Where cash flow is tight and every cent counts." },
 ];
 
 export default function Home() {
@@ -28,16 +37,33 @@ export default function Home() {
     <>
       <HomeHero />
 
-      {/* Why LedgerNest */}
+      {/* Why SMBs choose LedgerNest, then the niche (in the order of the client's live site) */}
       <section className="py-24 sm:py-28">
-        <div className="container-x grid gap-16 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        <div className="container-x">
           <SectionHeading
             title={
               <>
-                Small business, <em>big care.</em>
+                Why SMBs choose <em>LedgerNest.</em>
               </>
             }
-            intro="We understand the real-world worries: tax deadlines, changing regulations, VAT confusion and doing it all without a finance team. That's where LedgerNest steps in, with expertise and empathy."
+          />
+          <RevealGroup as="ul" className="mt-12 grid divide-y divide-nest-900/10 border-y border-nest-900/10 md:grid-cols-3 md:divide-y-0" stagger={0.1}>
+            {reasons.map((r) => (
+              <RevealItem as="li" key={r.title} className="py-8 md:pr-10">
+                <h3 className="font-display text-[1.2rem] text-nest-900">{r.title}</h3>
+                <p className="mt-2 text-[1rem] text-muted">{r.text}</p>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </div>
+        <div className="container-x mt-24 grid gap-16 sm:mt-28 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+          <SectionHeading
+            title={
+              <>
+                Our niche: small business, <em>big care.</em>
+              </>
+            }
+            intro="We understand the real-world worries: tax deadlines, changing regulations, VAT confusion, and the challenge of “doing it all” without a full finance team. That’s where LedgerNest steps in, with both expertise and empathy."
           />
           <Reveal delay={0.1} className="grid grid-cols-2 gap-8">
             <div>
@@ -56,18 +82,12 @@ export default function Home() {
             </div>
           </Reveal>
         </div>
-        <div className="container-x mt-20">
-          <RevealGroup as="ul" className="grid divide-y divide-nest-900/10 border-y border-nest-900/10 md:grid-cols-3 md:divide-y-0" stagger={0.1}>
-            {reasons.map((r) => (
-              <RevealItem as="li" key={r.title} className="py-8 md:pr-10">
-                <h3 className="font-display text-[1.2rem] text-nest-900">{r.title}</h3>
-                <p className="mt-2 text-[1rem] text-muted">{r.text}</p>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </div>
         <div className="container-x mt-16 sm:mt-20">
           <AudienceGallery />
+        </div>
+        {/* Client logos, as on the live site's home page */}
+        <div className="container-x mt-24 sm:mt-32">
+          <ClientLogos />
         </div>
       </section>
 
@@ -95,7 +115,16 @@ export default function Home() {
                       <span className="block font-display text-[1.4rem] text-nest-900 transition-colors group-hover:text-accent-deep sm:text-[1.6rem]">
                         {s.title}
                       </span>
-                      <span className="mt-2 block text-[1rem] text-muted">{s.summary}</span>
+                      <span className="mt-3 flex flex-wrap gap-2">
+                        {homeServiceItems[s.slug].map((item) => (
+                          <span
+                            key={item}
+                            className="rounded-full border border-nest-900/10 px-3 py-1 text-[0.85rem] text-muted transition-colors duration-500 group-hover:border-accent/40"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </span>
                     </span>
                     <ArrowUpRight
                       className="mt-2 h-5 w-5 shrink-0 text-nest-900/30 transition-all duration-500 ease-premium group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent-deep"
