@@ -224,7 +224,7 @@ function StepCard({ index, progress, active }: { index: number; progress: Motion
 
   return (
     <motion.article
-      className={`absolute inset-x-0 grid h-[460px] origin-top content-start gap-4 overflow-hidden rounded-3xl p-6 shadow-[0_-8px_24px_rgba(11,11,12,0.12)] md:h-[400px] md:grid-cols-2 md:items-center md:gap-10 md:p-12 ${colours.card}`}
+      className={`absolute inset-x-0 grid h-[440px] origin-top content-start gap-3 overflow-hidden rounded-3xl p-5 shadow-[0_-8px_24px_rgba(11,11,12,0.12)] md:h-[400px] md:grid-cols-2 md:items-center md:gap-10 md:p-12 ${colours.card}`}
       style={{ top: index * peek, y: reduce ? 0 : y, opacity: reduce ? 1 : opacity, scale: reduce ? 1 : scale }}
     >
       <span
@@ -235,16 +235,19 @@ function StepCard({ index, progress, active }: { index: number; progress: Motion
       >
         {String(index + 1).padStart(2, "0")}
       </span>
-      <div className="relative pt-10 md:pt-0">
+      <div className="relative pt-7 md:pt-0">
         <p className="text-[0.75rem] font-semibold tracking-[0.2em] uppercase opacity-60">Step {String(index + 1).padStart(2, "0")}</p>
-        <h3 className="display mt-3 text-[1.6rem] leading-snug md:text-[2.2rem]">{title}</h3>
-        <p className="mt-4 max-w-sm text-[1rem] leading-relaxed opacity-75">{text}</p>
+        <h3 className="display mt-2 text-[1.4rem] leading-snug md:mt-3 md:text-[2.2rem]">{title}</h3>
+        <p className="mt-2 max-w-sm text-[0.95rem] leading-relaxed opacity-75 md:mt-4 md:text-[1rem]">{text}</p>
       </div>
       <div
         aria-hidden="true"
-        className={`relative flex h-[220px] items-center justify-center overflow-hidden rounded-3xl p-3 md:h-[310px] ${colours.panel}`}
+        className={`relative flex h-[175px] items-center justify-center overflow-hidden rounded-2xl p-3 md:h-[310px] md:rounded-3xl ${colours.panel}`}
       >
-        <Visual active={active} />
+        {/* Scaled down on phones so the whole illustration fits the shorter panel. */}
+        <div className="flex w-full scale-[0.78] justify-center md:scale-100">
+          <Visual active={active} />
+        </div>
       </div>
     </motion.article>
   );
@@ -263,9 +266,9 @@ export function StepCards({ children }: { children: ReactNode }) {
 
   return (
     <div ref={ref} style={{ height: `${steps.length * 80}vh` }}>
-      <div className="sticky pt-10 pb-10 md:pt-14" style={{ top: stickyTop }}>
+      <div className="sticky pt-6 pb-6 md:pt-14 md:pb-10" style={{ top: stickyTop }}>
         {children}
-        <div className="relative mt-8 h-[504px] md:mt-12 md:h-[442px]">
+        <div className="relative mt-6 h-[484px] md:mt-12 md:h-[442px]">
           {steps.map((s, i) => (
             <StepCard key={s.title} index={i} progress={scrollYProgress} active={i === front} />
           ))}

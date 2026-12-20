@@ -40,7 +40,7 @@ export function HomeHero() {
             </ButtonLink>
             <Link
               href="/pricing"
-              className="group inline-flex items-center gap-2 text-[0.95rem] text-ivory/80 transition-colors hover:text-accent-light"
+              className="group inline-flex items-center gap-2 py-3 text-[0.95rem] text-ivory/80 transition-colors hover:text-accent-light"
             >
               <span className="link-underline">See pricing</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-500 ease-premium group-hover:translate-x-1" aria-hidden />

@@ -13,14 +13,14 @@ async function currentYear() {
 
 export async function Footer() {
   const year = await currentYear();
-  const heading = "text-[0.7rem] font-semibold tracking-[0.24em] text-accent/80 uppercase";
-  const link = "link-underline text-[0.95rem] text-ivory/70 transition-colors hover:text-ivory";
+  const heading = "text-[0.75rem] font-semibold tracking-[0.24em] text-accent/80 uppercase";
+  const link = "inline-block py-1.5 text-[0.95rem] text-ivory/70 transition-colors hover:text-ivory";
 
   return (
     <footer className="overflow-hidden bg-nest-950 text-ivory">
       <div className="container-x pt-24 pb-10">
-        <div className="grid gap-14 border-b border-ivory/10 pb-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-          <div className="max-w-sm">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-14 border-b border-ivory/10 pb-16 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+          <div className="col-span-2 max-w-sm lg:col-span-1">
             <Logo tone="light" />
             <p className="mt-6 text-[0.95rem] leading-relaxed text-ivory/60">
               Simple bookkeeping, VAT compliance and tax advisory built for ambitious small businesses across the UK
@@ -44,11 +44,11 @@ export async function Footer() {
 
           <div>
             <p className={heading}>Explore</p>
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-5 space-y-1">
               {nav.map((n) => (
                 <li key={n.href}>
                   <Link href={n.href} className={link}>
-                    {n.label}
+                    <span className="link-underline">{n.label}</span>
                   </Link>
                 </li>
               ))}
@@ -57,18 +57,18 @@ export async function Footer() {
 
           <div>
             <p className={heading}>Services</p>
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-5 space-y-1">
               {services.map((s) => (
                 <li key={s.slug}>
                   <Link href={`/services/${s.slug}`} className={link}>
-                    {s.title}
+                    <span className="link-underline">{s.title}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <p className={heading}>Get in touch</p>
             <ul className="mt-6 space-y-4">
               <li>
@@ -95,7 +95,7 @@ export async function Footer() {
             </ul>
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center gap-2 text-[0.9rem] text-accent-light hover:text-accent"
+              className="mt-6 inline-flex items-center gap-2 py-2 text-[0.9rem] text-accent-light hover:text-accent"
             >
               Book a free 15-minute call <ArrowUpRight className="h-4 w-4" aria-hidden />
             </Link>

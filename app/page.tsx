@@ -10,6 +10,7 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { services } from "@/lib/services";
 import { Bricks } from "@/components/Bricks";
 import { BrickDivider } from "@/components/BrickDivider";
+import { AudienceGallery } from "@/components/AudienceGallery";
 
 /** Little brick bar charts above the figures: growth for "100%", a shrinking wait for "<24h". */
 const rising = ["...a", "..ga", ".gga", "ggga"];
@@ -65,12 +66,15 @@ export default function Home() {
             ))}
           </RevealGroup>
         </div>
+        <div className="container-x mt-16 sm:mt-20">
+          <AudienceGallery />
+        </div>
       </section>
 
       <BrickDivider />
 
       {/* Services */}
-      <section className="py-24 sm:py-28">
+      <section className="overflow-x-clip py-24 sm:py-28">
         <div className="container-x">
           <SectionHeading
             title={

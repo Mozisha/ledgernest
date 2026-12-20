@@ -49,8 +49,12 @@ export function PageHero({
       <div className="absolute inset-0 -z-20 animate-hero-zoom">
         <Image src={image} alt={imageAlt} fill preload fetchPriority="high" sizes="100vw" className="object-cover" />
       </div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-nest-950 via-nest-950/85 to-nest-950/40" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-nest-950/90 via-transparent to-nest-950/50" />
+      {/* Phones: the headline spans the width, so an even tint keeps it readable. */}
+      <div className="absolute inset-0 -z-10 bg-nest-950/65 md:hidden" />
+      {/* Wider screens: dark only behind the text on the left, clearing by 75% so the right of the photo shows untouched (as on the home hero). */}
+      <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-nest-950/95 from-0% via-nest-950/70 via-45% to-transparent to-75% md:block" />
+      {/* A light shade at the top keeps the navigation readable. */}
+      <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-nest-950/50 to-transparent" />
 
       <div className="container-x pt-44 pb-20 sm:pt-52 sm:pb-28">
         <div className="max-w-3xl">

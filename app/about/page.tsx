@@ -10,6 +10,7 @@ import { ParallaxImage } from "@/components/ParallaxImage";
 import { CtaBanner } from "@/components/CtaBanner";
 import { site } from "@/lib/site";
 import { BrickDivider } from "@/components/BrickDivider";
+import { PhotoFan } from "@/components/PhotoFan";
 
 export const metadata: Metadata = {
   title: "About",
@@ -67,6 +68,7 @@ export default function AboutPage() {
                 complexity.
               </p>
             </Reveal>
+            <PhotoFan />
           </div>
           <Reveal delay={0.2} className="self-start lg:sticky lg:top-28">
             <div className="overflow-hidden rounded-3xl bg-cream p-8 text-nest-900 sm:p-10">
