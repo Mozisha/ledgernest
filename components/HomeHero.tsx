@@ -1,7 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BarChart3, BookOpen, Calculator } from "lucide-react";
 import { ButtonLink } from "./Button";
+
+/** The three service cards from the client's current home hero, worded as he has them. */
+const heroServices = [
+  {
+    href: "/services/bookkeeping",
+    Icon: BookOpen,
+    title: "Bookkeeping & Accounts",
+    text: "Flexible bookkeeping, data capture & account services for SMBs",
+  },
+  {
+    href: "/services/tax-filing",
+    Icon: Calculator,
+    title: "Tax Preparation & Filing",
+    text: "Tax computations, preparation, advisory and filing services for SMBs",
+  },
+  {
+    href: "/services/financial-reporting",
+    Icon: BarChart3,
+    title: "Financial Reporting & Analysis",
+    text: "Financial data categorisation, reporting & analysis services for SMBs",
+  },
+];
 
 /**
  * Deliberately sparse: one headline, one line, one action. The entrance is CSS only,
@@ -9,7 +31,7 @@ import { ButtonLink } from "./Button";
  */
 export function HomeHero() {
   return (
-    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-nest-950">
+    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-nest-950">
       <div className="absolute inset-0 -z-20 animate-hero-zoom">
         <Image
           src="/images/hero-owner.jpg"
@@ -26,7 +48,7 @@ export function HomeHero() {
       {/* A light shade at the top keeps the navigation readable. */}
       <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-nest-950/50 to-transparent" />
 
-      <div className="container-x pt-28 pb-20">
+      <div className="container-x flex flex-1 flex-col justify-center pt-32 pb-12">
         <div className="max-w-[38rem]">
           <h1 className="display animate-fade-up text-[2.5rem] leading-[1.05] text-ivory [--rise:32px] [animation-delay:150ms] sm:text-[3.4rem] lg:text-[4rem]">
             Simple bookkeeping &amp; tax for <em className="text-sheen">small businesses.</em>
@@ -36,7 +58,7 @@ export function HomeHero() {
           </p>
           <div className="mt-10 flex animate-fade-up flex-col items-start gap-6 [animation-delay:450ms] sm:flex-row sm:items-center sm:gap-8">
             <ButtonLink href="/contact" icon={<ArrowRight className="h-4 w-4" />}>
-              Book a free 15-min call
+              Book a session
             </ButtonLink>
             <Link
               href="/pricing"
@@ -47,6 +69,36 @@ export function HomeHero() {
             </Link>
           </div>
         </div>
+      </div>
+
+      {/* The client's three service cards, frosted so the photo still shows through. */}
+      <div className="container-x pb-10">
+        <ul className="grid gap-3 md:grid-cols-3 md:gap-4">
+          {heroServices.map(({ href, Icon, title, text }, i) => (
+            <li
+              key={href}
+              className="animate-fade-up [--rise:24px]"
+              style={{ animationDelay: `${650 + i * 120}ms` }}
+            >
+              <Link
+                href={href}
+                className="group flex h-full items-start gap-4 rounded-2xl border border-white/15 bg-nest-950/45 p-5 backdrop-blur-md transition-colors duration-500 hover:border-accent/60 hover:bg-nest-950/60"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent-light">
+                  <Icon className="h-5 w-5" aria-hidden />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-display text-[1.05rem] text-ivory">{title}</span>
+                  <span className="mt-1 block text-[0.9rem] leading-snug text-ivory/65">{text}</span>
+                </span>
+                <ArrowUpRight
+                  className="mt-1 h-4 w-4 shrink-0 text-ivory/40 transition-all duration-500 ease-premium group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-light"
+                  aria-hidden
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

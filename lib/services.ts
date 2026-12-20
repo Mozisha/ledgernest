@@ -62,9 +62,9 @@ export const services: Service[] = [
     icon: "book",
     title: "Bookkeeping & Accounts",
     short: "Cloud ledgers, reconciliations & receipt capture",
-    summary: "Flexible monthly bookkeeping, digital receipt capture and cloud account reconciliations.",
+    summary: "Flexible bookkeeping, data capture and account services for small businesses.",
     tag: "Core foundation",
-    bullets: ["Digital data entry & capture", "Cloud ledger reconciliations", "Monthly P&L reporting"],
+    bullets: ["Finance & chart of accounts setup", "Periodic data capture and entry", "Account reconciliations and reviews"],
     heroTitle: "Books that are always up to date, and always tax-ready.",
     intro:
       "We take over the day-to-day: bank feeds, receipts, invoices and reconciliations in Xero, QuickBooks, Sage or FreeAgent. You get clean, audit-ready numbers every month without touching a spreadsheet.",
@@ -87,7 +87,7 @@ export const services: Service[] = [
       after: ["Receipts captured and matched within days", "Reconciled books every week or month", "A live view of income, costs and profit", "Year-end ready, every month of the year"],
     },
     process: [
-      { title: "Discovery call", text: "We map your accounts, software and transaction volume.", time: "15 min" },
+      { title: "Onboarding call", text: "We map your accounts, software and transaction volume.", time: "~30 min" },
       { title: "Setup & migration", text: "Bank feeds, Dext and your chart of accounts connected.", time: "Week 1" },
       { title: "Catch-up if needed", text: "Historical transactions cleaned up and reconciled.", time: "Weeks 1–3" },
       { title: "Ongoing bookkeeping", text: "Regular reconciliations with a monthly summary in your inbox.", time: "Monthly" },
@@ -110,9 +110,9 @@ export const services: Service[] = [
     faqs: [
       { question: "Do I need to change my accounting software?", answer: "Not usually. We work in Xero, QuickBooks, Sage and FreeAgent. If you are on spreadsheets or desktop software, we will recommend the best cloud option and migrate you." },
       { question: "How do I send you receipts?", answer: "Snap a photo in the Dext app or forward email receipts to your unique Dext address. We handle extraction, categorisation and matching." },
-      { question: "How often will my books be updated?", answer: "Weekly on the Growth plan, monthly on Starter. Either way you receive a short summary of your position each month." },
+      { question: "How often will my books be updated?", answer: "Weekly or monthly, depending on your needs. We agree the schedule during onboarding." },
     ],
-    pricing: { from: "Fixed monthly fee", text: "Priced on your monthly transaction volume and agreed as one fixed fee after a free 15-minute call. Weekly bookkeeping and receipt capture can be added as you grow." },
+    pricing: { from: "Priced to your needs", text: "We bill based on your needs and the work it takes to put your books in order, agreed after a 30-minute onboarding call and a short needs assessment." },
     images: { ...img("bookkeeping"), heroAlt: "Hands sorting receipts and invoices next to a calculator", beforeAlt: "Person overwhelmed and covered in sticky notes", afterAlt: "Smiling shop owner using a tablet till" },
   },
   {
@@ -120,9 +120,9 @@ export const services: Service[] = [
     icon: "calculator",
     title: "Tax Preparation & Filing",
     short: "Self Assessment, Corporation Tax & ROS filings",
-    summary: "UK HMRC and Irish Revenue tax computations, reliefs and timely filings.",
+    summary: "Tax computations, preparation, advisory and filing for small businesses.",
     tag: "UK & Ireland",
-    bullets: ["Tax computation & reliefs", "Cross-border UK/IE advisory", "HMRC & Revenue filings"],
+    bullets: ["Periodic tax preparation", "Tax advisory", "Tax filing"],
     heroTitle: "Every return filed on time, every relief claimed.",
     intro:
       "From Self Assessment and CT600 in the UK to Form 11 and CT1 through ROS in Ireland, we prepare, review and file your returns, and plan ahead so the tax bill is never a surprise.",
@@ -145,7 +145,7 @@ export const services: Service[] = [
       after: ["Figures prepared months ahead of the deadline", "Every allowable expense and relief claimed", "Tax bills forecast and planned for", "One team covering HMRC and Revenue"],
     },
     process: [
-      { title: "Discovery call", text: "We confirm which returns you need and your key dates.", time: "15 min" },
+      { title: "Onboarding call", text: "We confirm which returns you need and your key dates.", time: "~30 min" },
       { title: "Records review", text: "Books, P60s, interest and other income gathered in one place.", time: "Week 1" },
       { title: "Computation & planning", text: "Tax calculated, reliefs applied and options explained.", time: "Weeks 2–3" },
       { title: "Approve & file", text: "You sign off; we file and confirm your payment dates.", time: "Before deadline" },
@@ -171,7 +171,7 @@ export const services: Service[] = [
       { question: "I have missed a deadline. Can you help?", answer: "Yes. We will file as quickly as possible, help you appeal penalties where there is a reasonable excuse, and set up reminders so it does not happen again." },
       { question: "When should I get in touch about my return?", answer: "As early as possible after your year end. Filing early does not mean paying early, but it gives you months to plan for the bill." },
     ],
-    pricing: { from: "Fixed monthly fee", text: "Self Assessment, Corporation Tax and annual accounts can all be part of your fixed monthly fee, agreed after a free 15-minute call. One-off returns are quoted separately." },
+    pricing: { from: "Priced to your needs", text: "We bill based on the returns you need and the work it takes to get your taxes in order, agreed after a 30-minute onboarding call and a short needs assessment." },
     images: { ...img("tax-filing"), heroAlt: "Person using a calculator while reviewing tax paperwork", beforeAlt: "Stressed person with head in hands surrounded by boxes", afterAlt: "Two colleagues sharing a high five at their desk" },
   },
   {
@@ -181,7 +181,7 @@ export const services: Service[] = [
     short: "Registration, MTD returns & VAT reviews",
     summary: "UK and Ireland VAT registration, quarterly MTD returns and compliance advice.",
     tag: "MTD ready",
-    bullets: ["UK & Ireland VAT registration", "Quarterly MTD VAT returns", "VAT compliance advisory"],
+    bullets: ["VAT consultancy", "VAT registration", "VAT compliance assessment & advisory"],
     heroTitle: "VAT done right, every single period.",
     intro:
       "Whether you are approaching the threshold or already filing, we handle registration, scheme selection and Making Tax Digital submissions in the UK, and bi-monthly VAT3 returns in Ireland.",
@@ -204,7 +204,7 @@ export const services: Service[] = [
       after: ["Registration timed and handled for you", "Returns filed digitally, on schedule", "Every eligible reclaim captured", "A clean, reconciled audit trail"],
     },
     process: [
-      { title: "Discovery call", text: "We check your turnover, sales mix and where you trade.", time: "15 min" },
+      { title: "Onboarding call", text: "We check your turnover, sales mix and where you trade.", time: "~30 min" },
       { title: "Register or take over", text: "New registration, or agent access to your existing account.", time: "Week 1" },
       { title: "Reconcile & prepare", text: "VAT on sales and purchases reconciled against your books.", time: "Each period" },
       { title: "Submit & confirm", text: "You approve; we submit and remind you of the payment date.", time: "By deadline" },
@@ -230,7 +230,7 @@ export const services: Service[] = [
       { question: "Which VAT scheme is right for me?", answer: "It depends on your margins, costs and cash flow. We compare Standard, Flat Rate and Cash Accounting using your actual numbers." },
       { question: "Can you fix errors on past returns?", answer: "Yes. Smaller errors can usually be corrected on your next return; larger ones need a separate disclosure, which we prepare and submit for you." },
     ],
-    pricing: { from: "From £40 / month add-on", text: "Quarterly VAT returns are included in Growth, or can be added to any package. Registration and health checks are quoted as one-off projects." },
+    pricing: { from: "Priced to your needs", text: "We bill based on your VAT position and the work involved, agreed after a 30-minute onboarding call and a short needs assessment." },
     images: { ...img("vat-compliance"), heroAlt: "Customer paying by card at a small shop counter", beforeAlt: "Messy pile of banknotes in different currencies", afterAlt: "Smiling retailer standing beside a tablet till" },
   },
   {
@@ -238,9 +238,9 @@ export const services: Service[] = [
     icon: "chart",
     title: "Financial Reporting & Analysis",
     short: "Management accounts, cash flow & KPIs",
-    summary: "Monthly management reports, cash flow tracking and insights to help you scale.",
+    summary: "Financial data categorisation, reporting and analysis for small businesses.",
     tag: "Growth insights",
-    bullets: ["Cash flow & margin analysis", "Management accounts packs", "Growth & budgeting support"],
+    bullets: ["Financial analysis", "Financial reporting", "Business finance advisory"],
     heroTitle: "Numbers that help you make better decisions.",
     intro:
       "Monthly management accounts, cash flow forecasts and KPI dashboards that show what is working, what is not, and how much you can afford to invest in growth.",
@@ -263,7 +263,7 @@ export const services: Service[] = [
       after: ["Monthly profit figures you can trust", "Margins tracked by product or client", "Cash forecast 13 weeks ahead", "Confident hiring and pricing decisions"],
     },
     process: [
-      { title: "Discovery call", text: "We learn your goals and the decisions ahead of you.", time: "15 min" },
+      { title: "Onboarding call", text: "We learn your goals and the decisions ahead of you.", time: "~30 min" },
       { title: "KPI workshop", text: "We agree the handful of numbers that drive your business.", time: "Week 1" },
       { title: "Build your pack", text: "Templates, dashboards and forecast built in your software.", time: "Weeks 2–3" },
       { title: "Monthly review", text: "Your pack lands by the 10th working day, then a review call.", time: "Monthly" },
@@ -289,7 +289,7 @@ export const services: Service[] = [
       { question: "Do I need a minimum size of business?", answer: "No. Even small businesses benefit from a simple monthly pack and a cash forecast. We scale the reporting to fit your business." },
       { question: "Can you help me prepare for a bank loan or investment?", answer: "Yes. We prepare forecasts, historical statements and supporting notes in the format lenders and investors expect." },
     ],
-    pricing: { from: "From £229 / month", text: "Quarterly P&L and cash flow check-ins come with Growth; monthly management accounts and forecasting are part of the Cross-Border & Scale plan." },
+    pricing: { from: "Priced to your needs", text: "We bill based on the reporting you need and how often, agreed after a 30-minute onboarding call and a short needs assessment." },
     images: { ...img("financial-reporting"), heroAlt: "Laptop displaying a financial analytics dashboard", beforeAlt: "Hands counting banknotes", afterAlt: "Team smiling while reviewing a laptop together" },
   },
 ];

@@ -43,6 +43,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_GB",
+    alternateLocale: ["en_IE"],
     title: `${site.name} | Bookkeeping, VAT & Tax Advisory`,
     description: site.description,
     images: [{ url: "/images/hero-owner.jpg", width: 2400, height: 1600, alt: "Small business owner smiling on a video call at his laptop" }],

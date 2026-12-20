@@ -235,7 +235,7 @@ export function Navbar() {
                   className="mt-auto space-y-3 pt-10"
                 >
                   <Link href="/contact" onClick={() => setOpen(false)} className={buttonClass("accent", "w-full")}>
-                    Book a free 15-minute call
+                    Book a session
                   </Link>
                   <a
                     href={whatsappLink()}

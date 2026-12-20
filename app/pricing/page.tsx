@@ -8,11 +8,11 @@ import { onboarding } from "@/lib/onboarding";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Fixed monthly fees for bookkeeping, VAT and tax in the UK and Ireland, agreed after a free 15-minute call. No surprise hourly bills.",
+    "Progressive pricing for bookkeeping, VAT and tax in the UK and Ireland, based on your needs and agreed after a 30-minute onboarding call.",
   alternates: { canonical: "/pricing" },
 };
 
-const steps = onboarding.map((s, i) => ({ ...s, time: ["15 min", "Day 1–2", "Within a week", "Go live"][i] }));
+const steps = onboarding.map((s, i) => ({ ...s, time: ["~30 min", "After the call", "Schedule & cost", "Sign & start"][i] }));
 
 export default function PricingPage() {
   return (
@@ -20,10 +20,10 @@ export default function PricingPage() {
       <PageHero
         title={
           <>
-            A fixed fee that <em className="text-sheen">fits your business.</em>
+            Progressive pricing that <em className="text-sheen">fits your needs.</em>
           </>
         }
-        intro="Every business is different, so we agree one fixed monthly fee after a free 15-minute call. No surprise hourly bills."
+        intro="We bill based on your needs and the work it takes to put your books and taxes in order, assessed on a call and a short survey."
         image="/images/pricing-hero.jpg"
         imageAlt="Two people talking over coffee in a bright office"
       />

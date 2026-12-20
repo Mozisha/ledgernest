@@ -9,7 +9,7 @@ import { ChatPhoto } from "@/components/ChatPhoto";
 
 export const metadata: Metadata = {
   title: "Book a Session",
-  description: "Book a free 15-minute call with LedgerNest, or message us on WhatsApp. We reply within one working day.",
+  description: "Book a 30-minute onboarding call with LedgerNest, or message us on WhatsApp or email.",
   alternates: { canonical: "/contact" },
 };
 
@@ -39,7 +39,7 @@ export default function ContactPage() {
             Let&rsquo;s get your numbers <em className="text-sheen">sorted.</em>
           </>
         }
-        intro="Tell us a little about your business and we'll set up a free 15-minute discovery call. No jargon, no obligation."
+        intro="Tell us a little about your business and we'll set up a 30-minute onboarding call. No jargon, no obligation."
         image="/images/contact-hero.jpg"
         imageAlt="Advisor and client discussing figures on a laptop"
       />

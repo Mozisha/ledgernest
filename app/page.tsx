@@ -18,9 +18,9 @@ const falling = ["a...", "ag..", "agg.", "aggg"];
 const barColours = { a: "bg-accent", g: "bg-nest-900/15" };
 
 const reasons = [
-  { title: "UK & Ireland", text: "One team for HMRC and Revenue." },
-  { title: "Built for small businesses", text: "Freelancers, e-commerce and consultants." },
-  { title: "Fixed monthly fees", text: "No surprise year-end bills." },
+  { title: "Tax solutions for UK & Ireland", text: "Cross-border know-how, especially helpful if you operate between both jurisdictions." },
+  { title: "Freelancers, e-commerce, creatives & consultants", text: "Support built around how you actually work." },
+  { title: "Micro & early-stage businesses", text: "Where cash flow is tight and every penny counts." },
 ];
 
 export default function Home() {
@@ -37,7 +37,7 @@ export default function Home() {
                 Small business, <em>big care.</em>
               </>
             }
-            intro="Real people who know UK and Irish tax, explained without the jargon."
+            intro="We understand the real-world worries: tax deadlines, changing regulations, VAT confusion and doing it all without a finance team. That's where LedgerNest steps in, with expertise and empathy."
           />
           <Reveal delay={0.1} className="grid grid-cols-2 gap-8">
             <div>

@@ -97,7 +97,7 @@ export async function Footer() {
               href="/contact"
               className="mt-6 inline-flex items-center gap-2 py-2 text-[0.9rem] text-accent-light hover:text-accent"
             >
-              Book a free 15-minute call <ArrowUpRight className="h-4 w-4" aria-hidden />
+              Book a session <ArrowUpRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
         </div>

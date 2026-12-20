@@ -10,7 +10,7 @@ export function CtaBanner({
       Ready to swap spreadsheet stress for <em className="text-sheen">clear numbers?</em>
     </>
   ),
-  text = "A free 15-minute call and a fixed monthly fee. No surprises.",
+  text = "A 30-minute call to understand your business, then pricing that fits your needs.",
 }: {
   title?: React.ReactNode;
   text?: string;
@@ -25,7 +25,7 @@ export function CtaBanner({
             <p className="mx-auto mt-6 max-w-xl text-[1.05rem] leading-relaxed text-ivory/65">{text}</p>
             <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
               <ButtonLink href="/contact" icon={<ArrowRight className="h-4 w-4" />}>
-                Book a free call
+                Book a session
               </ButtonLink>
               <ButtonLink href={whatsappLink()} external variant="outline-light">
                 <MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp us

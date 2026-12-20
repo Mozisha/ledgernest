@@ -60,7 +60,7 @@ const chat = [
   { mine: true, text: "Hi, I'm a sole trader and my receipts are a mess 😅" },
   { mine: false, text: "No problem, that's what we're here for. Which software do you use?" },
   { mine: true, text: "Just spreadsheets at the moment." },
-  { mine: false, text: "Great, let's book 15 minutes and map it out." },
+  { mine: false, text: "Great, let's book a 30-minute call and map it out." },
 ];
 
 function CallVisual({ active }: { active: boolean }) {
@@ -93,7 +93,7 @@ function ScopeVisual({ active }: { active: boolean }) {
   const { ref, frame } = useFrames(scope.length + 3, 800, active);
   return (
     <div ref={ref} className={mock}>
-      <p className="text-[11px] font-semibold text-muted">Scope review</p>
+      <p className="text-[11px] font-semibold text-muted">Needs assessment</p>
       <ul className="mt-3 space-y-2.5">
         {scope.map((r, i) => {
           const done = i < frame;
@@ -121,9 +121,9 @@ function ScopeVisual({ active }: { active: boolean }) {
 
 /* ── Step 3: a fixed-fee proposal writing itself ─────────────── */
 const lines = [
-  ["Monthly bookkeeping", "£189"],
-  ["Quarterly MTD VAT", "£40"],
-  ["50–150 transactions", "£45"],
+  ["Work needed", "✓"],
+  ["Tools & resources", "✓"],
+  ["Monthly cost", "✓"],
 ];
 
 function ProposalVisual({ active }: { active: boolean }) {
@@ -133,7 +133,7 @@ function ProposalVisual({ active }: { active: boolean }) {
   return (
     <div ref={ref} className={`${mock} relative overflow-hidden`}>
       <p className="flex items-center gap-2 text-[11px] font-semibold text-muted">
-        <FileText className="h-3.5 w-3.5 text-nest-700" aria-hidden /> Proposal · fixed monthly fee
+        <FileText className="h-3.5 w-3.5 text-nest-700" aria-hidden /> Schedule & cost
       </p>
       <ul className="mt-3 space-y-1.5">
         {lines.map(([label, price], i) => (
@@ -149,8 +149,8 @@ function ProposalVisual({ active }: { active: boolean }) {
         ))}
       </ul>
       <div className="mt-3 flex items-end justify-between border-t border-nest-900/10 pt-3">
-        <span className="text-[11px] text-muted">Per month, no surprises</span>
-        <span className="font-display text-[1.3rem]">£{[0, 189, 229, 274][shown]}</span>
+        <span className="text-[11px] text-muted">Agreed before any work starts</span>
+        <span className="font-display text-[1.3rem] tabular-nums">{shown}/3</span>
       </div>
       <motion.span
         className="absolute top-3 right-3 rotate-[-12deg] rounded-md border-2 border-accent-deep px-2 py-0.5 text-[10px] font-bold tracking-[0.18em] text-accent-deep uppercase"
@@ -165,17 +165,17 @@ function ProposalVisual({ active }: { active: boolean }) {
 
 /* ── Step 4: connections going live ───────────────────────────── */
 const connections = [
-  { label: "Bank feed", Icon: Landmark },
-  { label: "Xero", Icon: Link2 },
-  { label: "Dext receipts", Icon: ReceiptText },
-  { label: "HMRC agent access", Icon: Check },
+  { label: "Bill agreed", Icon: ReceiptText },
+  { label: "Work schedule", Icon: Landmark },
+  { label: "MOU signed", Icon: Check },
+  { label: "Software access", Icon: Link2 },
 ];
 
 function OnboardVisual({ active }: { active: boolean }) {
   const { ref, frame } = useFrames(connections.length + 3, 800, active);
   return (
     <div ref={ref} className={mock}>
-      <p className="text-[11px] font-semibold text-muted">Onboarding</p>
+      <p className="text-[11px] font-semibold text-muted">Agreement &amp; MOU</p>
       <ul className="mt-3 grid grid-cols-2 gap-2">
         {connections.map(({ label, Icon }, i) => {
           const on = i < frame;
@@ -192,7 +192,7 @@ function OnboardVisual({ active }: { active: boolean }) {
               <Icon className={`h-4 w-4 ${on ? "text-accent-deep" : "text-nest-900/40"}`} aria-hidden />
               <span className="font-medium">{label}</span>
               <span className={`text-[10px] ${on ? "text-nest-700" : "text-nest-900/40"}`}>
-                {on ? "● Connected" : "○ Waiting"}
+                {on ? "● Done" : "○ Waiting"}
               </span>
             </motion.li>
           );
