@@ -14,7 +14,7 @@ export const site = {
   },
   /** The onboarding call on Cal.com (cal.com/ledgernest/30min), embedded on the Book a Session page. */
   booking: { calLink: "ledgernest/30min", url: "https://cal.com/ledgernest/30min" },
-  /** Tawk.to live chat (from the embed code: embed.tawk.to/<property>/<widget>), shown on the home page. */
+  /** Tawk.to live chat (from the embed code: embed.tawk.to/<property>/<widget>), shown on every page. */
   chat: { tawkPropertyId: "68460d67801a6d190bef49cf", tawkWidgetId: "1it8q8nou" },
   social: [
     { label: "Facebook", href: "https://www.facebook.com/share/1BkqoYH2ea/?mibextid=wwXIfr" },
