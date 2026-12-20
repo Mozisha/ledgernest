@@ -15,7 +15,7 @@ const clients = [
     name: "Nessa Cleaning Services",
     src: "/images/client-nessa.jpg",
     tile: "bg-white",
-    fit: "object-contain p-8 sm:p-12",
+    fit: "object-contain p-6 sm:p-12",
   },
 ];
 
@@ -31,7 +31,7 @@ export function ClientLogos() {
         }
         intro="Join the SMBs that trust us with their books and taxes."
       />
-      <RevealGroup as="ul" className="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-2 sm:gap-6" stagger={0.12}>
+      <RevealGroup as="ul" className="mx-auto mt-8 sm:mt-12 grid max-w-3xl grid-cols-2 gap-3 sm:gap-6" stagger={0.12}>
         {clients.map((c) => (
           <RevealItem as="li" key={c.name}>
             <figure

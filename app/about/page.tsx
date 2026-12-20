@@ -41,8 +41,8 @@ export default function AboutPage() {
       />
 
       {/* Story */}
-      <section className="bg-ivory py-24 sm:py-32">
-        <div className="container-x grid gap-16 lg:grid-cols-[1.4fr_1fr]">
+      <section className="bg-ivory py-16 sm:py-32">
+        <div className="container-x grid gap-10 sm:gap-16 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <SectionHeading
               title={
@@ -71,7 +71,7 @@ export default function AboutPage() {
             <PhotoFan />
           </div>
           <Reveal delay={0.2} className="self-start lg:sticky lg:top-28">
-            <div className="overflow-hidden rounded-3xl bg-cream p-8 text-nest-900 sm:p-10">
+            <div className="overflow-hidden rounded-3xl bg-cream p-6 text-nest-900 sm:p-10">
               <h2 className="display text-[1.6rem] text-nest-900">At a glance</h2>
               <dl className="mt-6 divide-y divide-nest-900/10">
                 {glance.map(([k, v]) => (
@@ -90,7 +90,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="bg-ivory pb-24 sm:pb-32">
+      <section className="bg-ivory pb-16 sm:pb-32">
         <div className="container-x">
           <ChevronBands />
         </div>
@@ -98,8 +98,8 @@ export default function AboutPage() {
 
       {/* Founder */}
       <BrickDivider />
-      <section className="overflow-hidden py-24 sm:py-32">
-        <div className="container-x grid items-center gap-14 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+      <section className="overflow-hidden py-16 sm:py-32">
+        <div className="container-x grid items-center gap-10 sm:gap-14 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
           <Reveal className="relative">
             {/* A accent frame offset behind the portrait. */}
             <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl border border-accent/40" aria-hidden />
@@ -132,7 +132,7 @@ export default function AboutPage() {
                 rigour delivered with personal care.
               </p>
             </Reveal>
-            <Reveal delay={0.2} className="mt-10 flex flex-col gap-4 sm:flex-row">
+            <Reveal delay={0.2} className="mt-8 sm:mt-10 flex flex-col gap-4 sm:flex-row">
               <ButtonLink href="/contact#book" icon={<ArrowRight className="h-4 w-4" />}>
                 Book a call with Umaru
               </ButtonLink>

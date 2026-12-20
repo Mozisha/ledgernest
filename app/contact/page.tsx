@@ -54,7 +54,7 @@ export default function ContactPage() {
       />
 
       {/* Booking calendar */}
-      <section id="book" className="scroll-mt-24 bg-ivory pt-24 sm:pt-32">
+      <section id="book" className="scroll-mt-24 bg-ivory pt-16 sm:pt-32">
         <div className="container-x">
           <SectionHeading
             align="center"
@@ -65,7 +65,7 @@ export default function ContactPage() {
             }
             intro="Choose a day and time that suits you. You'll get a confirmation by email straight away."
           />
-          <Reveal delay={0.1} className="mt-12 overflow-hidden rounded-3xl border border-nest-900/8 bg-white p-2 shadow-[0_30px_60px_-40px_rgba(0,0,0,0.35)] sm:p-4">
+          <Reveal delay={0.1} className="mt-8 sm:mt-12 overflow-hidden rounded-3xl border border-nest-900/8 bg-white p-2 shadow-[0_30px_60px_-40px_rgba(0,0,0,0.35)] sm:p-4">
             <div className="h-[720px] sm:h-[640px]">
               <BookingCalendar brand={brandColour(siteTheme.brand)} />
             </div>
@@ -80,7 +80,7 @@ export default function ContactPage() {
       </section>
 
       {/* Other ways to reach us */}
-      <section className="bg-ivory py-24 sm:py-32">
+      <section className="bg-ivory py-16 sm:py-32">
         <div className="container-x">
           <SectionHeading
             align="center"
@@ -91,7 +91,7 @@ export default function ContactPage() {
             }
             intro="Send a WhatsApp or an email and we'll get back to you."
           />
-          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1fr] lg:items-center">
+          <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1fr] lg:items-center">
             <div className="space-y-5">
               {channels.map(({ Icon, label, value, href, note }, i) => (
                 <Reveal key={label} delay={i * 0.1}>

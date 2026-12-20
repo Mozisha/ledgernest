@@ -38,7 +38,7 @@ export default function ServicesPage() {
         </ButtonLink>
       </PageHero>
 
-      <section className="bg-ivory py-24 sm:py-32">
+      <section className="bg-ivory py-16 sm:py-32">
         <div className="container-x space-y-8">
           {services.map((s, i) => (
             <Reveal key={s.slug}>
@@ -59,7 +59,7 @@ export default function ServicesPage() {
                     {s.tag}
                   </span>
                 </div>
-                <div className="flex flex-col p-8 sm:p-12">
+                <div className="flex flex-col p-6 sm:p-12">
                   <div className="flex items-center justify-between">
                     <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-nest-900 text-accent-light transition-transform duration-700 ease-premium group-hover:-rotate-6">
                       <Icon name={s.icon} className="h-6 w-6" />
@@ -94,7 +94,7 @@ export default function ServicesPage() {
       </section>
 
       <BrickDivider />
-      <section className="py-24">
+      <section className="py-16 sm:py-24">
         <div className="container-x">
           <SectionHeading
             align="center"
@@ -105,7 +105,7 @@ export default function ServicesPage() {
             }
           />
         </div>
-        <div className="mt-12">
+        <div className="mt-8 sm:mt-12">
           <Marquee items={software} />
         </div>
       </section>

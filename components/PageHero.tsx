@@ -56,17 +56,17 @@ export function PageHero({
       {/* A light shade at the top keeps the navigation readable. */}
       <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-nest-950/50 to-transparent" />
 
-      <div className="container-x pt-44 pb-20 sm:pt-52 sm:pb-28">
+      <div className="container-x pt-36 pb-14 sm:pt-52 sm:pb-28">
         <div className="max-w-3xl">
-          <h1 className="display text-[2.2rem] leading-[1.08] text-ivory sm:text-[3.1rem] lg:text-[3.6rem]">
+          <h1 className="display text-[1.85rem] leading-[1.1] text-ivory sm:text-[3.1rem] lg:text-[3.6rem]">
             {brickWords(title)}
           </h1>
           {intro && (
-            <p className="mt-7 max-w-2xl animate-fade-up text-[1.1rem] leading-relaxed text-ivory/70 [animation-delay:350ms] sm:text-[1.18rem]">
+            <p className="mt-5 max-w-2xl animate-fade-up text-[1rem] sm:mt-7 leading-relaxed text-ivory/70 [animation-delay:350ms] sm:text-[1.18rem]">
               {intro}
             </p>
           )}
-          {children && <div className="mt-10 animate-fade-up [animation-delay:500ms]">{children}</div>}
+          {children && <div className="mt-8 sm:mt-10 animate-fade-up [animation-delay:500ms]">{children}</div>}
         </div>
       </div>
     </section>

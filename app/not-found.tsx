@@ -12,7 +12,7 @@ const fourOhFour = [
 
 export default function NotFound() {
   return (
-    <section className="relative flex min-h-[85svh] items-center overflow-hidden bg-nest-950 pt-32 pb-20 text-ivory">
+    <section className="relative flex min-h-[85svh] items-center overflow-hidden bg-nest-950 pt-28 sm:pt-32 pb-14 sm:pb-20 text-ivory">
       <div className="container-x text-center">
         <Bricks
           pattern={fourOhFour}
@@ -33,7 +33,7 @@ export default function NotFound() {
         <p className="mx-auto mt-6 max-w-md text-ivory/65">
           The page you&rsquo;re looking for doesn&rsquo;t exist or has moved. Let&rsquo;s get you back on the books.
         </p>
-        <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+        <div className="mt-8 sm:mt-10 flex flex-col justify-center gap-4 sm:flex-row">
           <ButtonLink href="/" icon={<ArrowRight className="h-4 w-4" />}>
             Back to home
           </ButtonLink>

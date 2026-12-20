@@ -19,7 +19,7 @@ export function PhotoFan() {
   const noteOpacity = useTransform(scrollYProgress, [0.3, 0.8], [0, 1]);
 
   return (
-    <div ref={ref} className="relative mt-14 pb-16 sm:pb-20">
+    <div ref={ref} className="relative mt-9 sm:mt-14 pb-16 sm:pb-20">
       {/* Back print: charts on a desk. */}
       <motion.div
         className="absolute right-0 bottom-0 w-[46%] origin-bottom-left overflow-hidden rounded-2xl border-4 border-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)]"

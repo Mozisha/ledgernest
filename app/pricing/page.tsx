@@ -28,7 +28,7 @@ export default function PricingPage() {
         imageAlt="Two people talking over coffee in a bright office"
       />
 
-      <section className="py-24 sm:py-32">
+      <section className="py-16 sm:py-32">
         <div className="container-x">
           <SectionHeading
             align="center"
@@ -38,7 +38,7 @@ export default function PricingPage() {
               </>
             }
           />
-          <div className="mt-16">
+          <div className="mt-10 sm:mt-16">
             <ProcessTimeline steps={steps} bricks />
           </div>
         </div>

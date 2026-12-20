@@ -18,7 +18,7 @@ export async function Footer() {
 
   return (
     <footer className="overflow-hidden bg-nest-950 text-ivory">
-      <div className="container-x pt-24 pb-10">
+      <div className="container-x pt-16 sm:pt-24 pb-10">
         <div className="grid grid-cols-2 gap-x-6 gap-y-14 border-b border-ivory/10 pb-16 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div className="col-span-2 max-w-sm lg:col-span-1">
             <Logo tone="light" />

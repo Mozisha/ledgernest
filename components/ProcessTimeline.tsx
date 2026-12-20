@@ -47,7 +47,7 @@ export function ProcessTimeline({ steps, bricks = false }: { steps: Step[]; bric
   const progress = useTransform(scrollYProgress, (v) => (reduce ? 1 : v));
 
   return (
-    <ol ref={ref} className="relative grid gap-10 md:grid-cols-4 md:gap-6">
+    <ol ref={ref} className="relative grid gap-8 sm:gap-10 md:grid-cols-4 md:gap-6">
       {/* The rail: vertical on phones, horizontal from md up. */}
       <span className="absolute top-6 bottom-6 left-6 w-px bg-nest-900/10 md:top-6 md:right-[12.5%] md:bottom-auto md:left-[12.5%] md:h-px md:w-auto" aria-hidden />
       {bricks ? (

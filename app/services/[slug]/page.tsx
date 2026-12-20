@@ -57,16 +57,16 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       {/* Key figures, overlapping the hero */}
       <section className="relative z-10 bg-ivory">
         <div className="container-x">
-          <RevealGroup className="-mt-12 grid overflow-hidden rounded-[20px] border border-nest-900/8 bg-white sm:grid-cols-3">
+          <RevealGroup className="-mt-10 grid grid-cols-3 overflow-hidden rounded-[20px] border border-nest-900/8 bg-white sm:-mt-12">
             {s.stats.map(([figure, label], i) => (
               <RevealItem
                 key={label}
-                className="group border-nest-900/8 p-8 text-center transition-colors duration-500 not-last:border-b hover:bg-nest-900/[0.025] sm:not-last:border-r sm:not-last:border-b-0"
+                className="group border-nest-900/8 px-2 py-5 text-center transition-colors duration-500 not-last:border-r hover:bg-nest-900/[0.025] sm:p-8"
               >
-                <p className="display text-[2.4rem] leading-none text-nest-900 transition-transform duration-500 ease-premium group-hover:-translate-y-1">
+                <p className="display text-[1.3rem] leading-none text-nest-900 min-[400px]:text-[1.5rem] sm:text-[2.4rem] transition-transform duration-500 ease-premium group-hover:-translate-y-1">
                   <StatFigure figure={figure} delay={i * 0.15} />
                 </p>
-                <p className="mt-2 text-[0.9rem] text-muted">{label}</p>
+                <p className="mt-2 text-[0.75rem] leading-snug text-muted sm:text-[0.9rem]">{label}</p>
               </RevealItem>
             ))}
           </RevealGroup>
@@ -74,26 +74,26 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       </section>
 
       {/* What's included */}
-      <section className="bg-ivory py-24 sm:py-32">
+      <section className="bg-ivory py-16 sm:py-32">
         <div className="container-x">
           <SectionHeading title={s.includedHeading} />
-          <RevealGroup className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
+          <RevealGroup className="mt-9 sm:mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
             {s.included.map((item, i) => (
               <RevealItem key={item.title} className={`h-full ${i === 0 ? "lg:row-span-2" : ""}`}>
-                <SpotlightCard className="flex h-full flex-col p-8">
+                <SpotlightCard className="flex h-full flex-col p-6 sm:p-8">
                   <span
-                    className={`flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-700 ease-premium group-hover/spot:-rotate-6 ${
+                    className={`flex h-10 w-10 items-center justify-center rounded-xl transition-transform sm:h-12 sm:w-12 duration-700 ease-premium group-hover/spot:-rotate-6 ${
                       i === 0 ? "bg-accent/15 text-accent-deep" : "bg-cream text-nest-800"
                     }`}
                   >
                     <Icon name={item.icon} />
                   </span>
-                  <h3 className={`display mt-8 text-[1.4rem] leading-snug text-nest-900 ${i === 0 ? "lg:text-[2rem]" : ""}`}>
+                  <h3 className={`display mt-5 text-[1.2rem] leading-snug text-nest-900 sm:mt-8 sm:text-[1.4rem] ${i === 0 ? "lg:text-[2rem]" : ""}`}>
                     {item.title}
                   </h3>
-                  <p className={`mt-3 text-[0.98rem] leading-relaxed text-muted`}>{item.text}</p>
+                  <p className={`mt-2 text-[0.94rem] leading-relaxed text-muted sm:mt-3 sm:text-[0.98rem]`}>{item.text}</p>
                   {i === 0 && (
-                    <div className="mt-auto pt-10">
+                    <div className="mt-auto pt-7 sm:pt-10">
                       <LedgerTicker slug={s.slug} />
                     </div>
                   )}
@@ -105,10 +105,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       </section>
 
       {/* Before and after */}
-      <section className="bg-white py-24 sm:py-32">
+      <section className="bg-white py-16 sm:py-32">
         <div className="container-x">
           <SectionHeading align="center" title={s.compare.heading} />
-          <div className="mt-14 grid gap-6 md:grid-cols-2">
+          <div className="mt-9 sm:mt-14 grid gap-6 md:grid-cols-2">
             {(
               [
                 { label: "Before LedgerNest", items: s.compare.before, img: s.images.before, alt: s.images.beforeAlt, after: false },
@@ -144,10 +144,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       </section>
 
       {/* Process */}
-      <section className="bg-ivory py-24 sm:py-32">
+      <section className="bg-ivory py-16 sm:py-32">
         <div className="container-x">
           <SectionHeading title="A clear path from first call to done." />
-          <div className="mt-16">
+          <div className="mt-10 sm:mt-16">
             <ProcessTimeline steps={s.process} />
           </div>
         </div>
@@ -155,13 +155,13 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
       {/* Who it's for */}
       <BrickDivider />
-      <section className="py-24 sm:py-32">
+      <section className="py-16 sm:py-32">
         <div className="container-x">
           <SectionHeading title="Built for businesses like yours" />
-          <RevealGroup className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <RevealGroup className="mt-9 sm:mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {s.audience.map((a) => (
               <RevealItem key={a.title} className="h-full">
-                <SpotlightCard className="h-full p-8">
+                <SpotlightCard className="h-full p-6 sm:p-8">
                   <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-cream text-nest-800 transition-all duration-500 ease-premium group-hover/spot:-translate-y-1 group-hover/spot:rotate-6 group-hover/spot:bg-nest-900 group-hover/spot:text-accent-light">
                     <Icon name={a.icon} />
                   </span>
@@ -175,10 +175,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       </section>
 
       {/* Facts and pricing */}
-      <section className="bg-ivory py-24 sm:py-32">
+      <section className="bg-ivory py-16 sm:py-32">
         <div className="container-x grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-          <Reveal className="rounded-3xl border border-nest-900/8 bg-white p-8 sm:p-12">
-            <h2 className="display text-[2rem] text-nest-900">{s.facts.title}</h2>
+          <Reveal className="rounded-3xl border border-nest-900/8 bg-white p-6 sm:p-12">
+            <h2 className="display text-[1.6rem] text-nest-900 sm:text-[2rem]">{s.facts.title}</h2>
             <dl className="mt-8">
               <RevealGroup className="divide-y divide-nest-900/8" stagger={0.08}>
                 {s.facts.items.map(([k, v]) => (
@@ -195,7 +195,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               </RevealGroup>
             </dl>
           </Reveal>
-          <Reveal delay={0.12} className="relative flex flex-col overflow-hidden rounded-3xl bg-cream p-8 text-nest-900 sm:p-12">
+          <Reveal delay={0.12} className="relative flex flex-col overflow-hidden rounded-3xl bg-cream p-6 text-nest-900 sm:p-12">
             {/* A little stack of bricks building in the corner: "built around your needs". */}
             <Bricks
               pattern={["...a", "..ga", ".gga", "ggga"]}
@@ -216,8 +216,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       </section>
 
       {/* FAQs */}
-      <section className="bg-white py-24 sm:py-32">
-        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+      <section className="bg-white py-16 sm:py-32">
+        <div className="container-x grid gap-8 sm:gap-12 lg:grid-cols-[1fr_1.6fr]">
           <SectionHeading title="Questions, answered" intro="Can't see yours? Ask us on WhatsApp; we reply within a day." />
           <Reveal delay={0.1}>
             <FaqAccordion items={s.faqs} />
@@ -226,10 +226,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       </section>
 
       {/* Other services */}
-      <section className="bg-ivory pt-24 sm:pt-32">
+      <section className="bg-ivory pt-16 sm:pt-32">
         <div className="container-x">
           <Reveal>
-            <h2 className="display text-[1.8rem] text-nest-900">Explore other services</h2>
+            <h2 className="display text-[1.45rem] text-nest-900 sm:text-[1.8rem]">Explore other services</h2>
           </Reveal>
           <RevealGroup className="mt-8 grid gap-4 md:grid-cols-3">
             {others.map((o) => (

@@ -62,7 +62,7 @@ export function ChatPhoto() {
           </motion.p>
         </div>
       </div>
-      <div className="p-8">
+      <div className="p-6 sm:p-8">
         <Clock className="h-6 w-6 text-accent-deep" strokeWidth={1.5} aria-hidden />
         <p className="display mt-5 text-[1.5rem]">Replies within 24 hours</p>
         <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">Real people, one-to-one. No call centres, and no ticket numbers.</p>

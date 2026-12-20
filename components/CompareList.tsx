@@ -15,7 +15,7 @@ export function CompareList({ items, after }: { items: readonly string[]; after:
   const on = inView || !!reduce;
 
   return (
-    <ul ref={ref} className="space-y-4 p-8 sm:p-10">
+    <ul ref={ref} className="space-y-4 p-6 sm:p-10">
       {items.map((t, i) => {
         const delay = reduce ? 0 : 0.35 + i * 0.28;
         return (
