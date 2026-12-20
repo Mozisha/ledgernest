@@ -5,7 +5,33 @@
  */
 
 export type Swatch = { id: string; name: string; base: string };
-export type SiteTheme = { brand: string; accent: string };
+export type SiteTheme = { brand: string; accent: string; font?: string };
+
+/** Title fonts (see lib/fonts.ts). Weight and letter-spacing are tuned per font, since display serifs come in one weight. */
+export type TitleFont = { id: string; name: string; note: string; variable: string; weight: number; tracking: string };
+export const titleFonts: TitleFont[] = [
+  { id: "jakarta", name: "Plus Jakarta Sans", note: "Clean, modern sans", variable: "--font-t-jakarta", weight: 600, tracking: "-0.035em" },
+  { id: "syne", name: "Syne", note: "Bold, artistic, wide", variable: "--font-t-syne", weight: 700, tracking: "-0.03em" },
+  { id: "instrument", name: "Instrument Serif", note: "Slim, high-fashion serif", variable: "--font-t-instrument", weight: 400, tracking: "-0.01em" },
+  { id: "outfit", name: "Outfit", note: "Rounded, geometric, polished", variable: "--font-t-outfit", weight: 500, tracking: "-0.025em" },
+  { id: "sora", name: "Sora", note: "Crisp, tech-forward sans", variable: "--font-t-sora", weight: 600, tracking: "-0.035em" },
+  { id: "dmserif", name: "DM Serif Display", note: "Rich, classic display serif", variable: "--font-t-dmserif", weight: 400, tracking: "-0.015em" },
+  { id: "space", name: "Space Grotesk", note: "Quirky, techy grotesque", variable: "--font-t-space", weight: 600, tracking: "-0.035em" },
+  { id: "unbounded", name: "Unbounded", note: "Wide, futuristic, statement", variable: "--font-t-unbounded", weight: 600, tracking: "-0.04em" },
+  { id: "playfair", name: "Playfair Display", note: "Elegant, editorial serif", variable: "--font-t-playfair", weight: 600, tracking: "-0.02em" },
+  { id: "manrope", name: "Manrope", note: "Modern, confident sans", variable: "--font-t-manrope", weight: 700, tracking: "-0.035em" },
+  { id: "urbanist", name: "Urbanist", note: "Sleek, geometric, airy", variable: "--font-t-urbanist", weight: 600, tracking: "-0.03em" },
+  { id: "montserrat", name: "Montserrat", note: "Strong, classic geometric", variable: "--font-t-montserrat", weight: 600, tracking: "-0.035em" },
+  { id: "poppins", name: "Poppins", note: "Friendly, round, popular", variable: "--font-t-poppins", weight: 600, tracking: "-0.03em" },
+  { id: "redhat", name: "Red Hat Display", note: "Sharp, corporate, refined", variable: "--font-t-redhat", weight: 700, tracking: "-0.03em" },
+  { id: "epilogue", name: "Epilogue", note: "Editorial, slightly quirky", variable: "--font-t-epilogue", weight: 700, tracking: "-0.04em" },
+  { id: "josefin", name: "Josefin Sans", note: "Vintage, elegant geometric", variable: "--font-t-josefin", weight: 600, tracking: "-0.02em" },
+  { id: "archivo", name: "Archivo", note: "Solid, newspaper grotesque", variable: "--font-t-archivo", weight: 700, tracking: "-0.03em" },
+  { id: "cormorant", name: "Cormorant Garamond", note: "Luxurious, delicate serif", variable: "--font-t-cormorant", weight: 600, tracking: "-0.01em" },
+  { id: "bodoni", name: "Bodoni Moda", note: "High-contrast fashion serif", variable: "--font-t-bodoni", weight: 600, tracking: "-0.02em" },
+  { id: "lora", name: "Lora", note: "Warm, readable book serif", variable: "--font-t-lora", weight: 600, tracking: "-0.02em" },
+];
+export const titleFont = (choice?: string) => titleFonts.find((f) => f.id === choice) ?? titleFonts[0];
 
 export const brands: Swatch[] = [
   { id: "charcoal", name: "Charcoal", base: "#151517" },
@@ -48,7 +74,9 @@ export function isValidTheme(theme: unknown): theme is SiteTheme {
   if (!theme || typeof theme !== "object") return false;
   const { brand, accent } = theme as Record<string, unknown>;
   const ok = (v: unknown, list: Swatch[]) => typeof v === "string" && (HEX.test(v) || list.some((s) => s.id === v));
-  return ok(brand, brands) && ok(accent, accents);
+  const { font } = theme as Record<string, unknown>;
+  const fontOk = font === undefined || (typeof font === "string" && titleFonts.some((f) => f.id === font));
+  return ok(brand, brands) && ok(accent, accents) && fontOk;
 }
 
 const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -82,6 +110,7 @@ function deepen(accent: string) {
 export function themeVariables(theme: SiteTheme): Record<string, string> {
   const base = brandColour(theme.brand);
   const accent = accentColour(theme.accent);
+  const font = titleFont(theme.font);
   return {
     "--color-nest-950": mix(base, 0, 0.35),
     "--color-nest-900": base,
@@ -91,5 +120,8 @@ export function themeVariables(theme: SiteTheme): Record<string, string> {
     "--color-accent": accent,
     "--color-accent-light": mix(accent, 255, 0.35),
     "--color-accent-deep": deepen(accent),
+    "--font-display": `var(${font.variable}), ui-sans-serif, system-ui, sans-serif`,
+    "--display-weight": String(font.weight),
+    "--display-tracking": font.tracking,
   };
 }

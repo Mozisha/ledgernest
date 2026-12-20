@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink } from "@/components/Button";
 import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
@@ -14,6 +14,10 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { Icon } from "@/components/Icon";
 import { getService, services } from "@/lib/services";
 import { BrickDivider } from "@/components/BrickDivider";
+import { Bricks } from "@/components/Bricks";
+import { StatFigure } from "@/components/StatFigure";
+import { CompareList } from "@/components/CompareList";
+import { LedgerTicker } from "@/components/LedgerTicker";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -54,9 +58,14 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <section className="relative z-10 bg-ivory">
         <div className="container-x">
           <RevealGroup className="-mt-12 grid overflow-hidden rounded-[20px] border border-nest-900/8 bg-white sm:grid-cols-3">
-            {s.stats.map(([figure, label]) => (
-              <RevealItem key={label} className="border-nest-900/8 p-8 text-center not-last:border-b sm:not-last:border-r sm:not-last:border-b-0">
-                <p className="display text-[2.4rem] leading-none text-nest-900">{figure}</p>
+            {s.stats.map(([figure, label], i) => (
+              <RevealItem
+                key={label}
+                className="group border-nest-900/8 p-8 text-center transition-colors duration-500 not-last:border-b hover:bg-nest-900/[0.025] sm:not-last:border-r sm:not-last:border-b-0"
+              >
+                <p className="display text-[2.4rem] leading-none text-nest-900 transition-transform duration-500 ease-premium group-hover:-translate-y-1">
+                  <StatFigure figure={figure} delay={i * 0.15} />
+                </p>
                 <p className="mt-2 text-[0.9rem] text-muted">{label}</p>
               </RevealItem>
             ))}
@@ -85,7 +94,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                   <p className={`mt-3 text-[0.98rem] leading-relaxed text-muted`}>{item.text}</p>
                   {i === 0 && (
                     <div className="mt-auto pt-10">
-                      <div className="ledger-lines h-32 rounded-2xl border border-nest-900/8 text-nest-900" aria-hidden />
+                      <LedgerTicker slug={s.slug} />
                     </div>
                   )}
                 </SpotlightCard>
@@ -126,20 +135,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                       {col.label}
                     </span>
                   </div>
-                  <ul className="space-y-4 p-8 sm:p-10">
-                    {col.items.map((t) => (
-                      <li key={t} className="flex items-start gap-3 text-[1rem]">
-                        <span
-                          className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
-                            col.after ? "bg-nest-900 text-accent-light" : "bg-red-50 text-red-700/70"
-                          }`}
-                        >
-                          {col.after ? <Check className="h-3.5 w-3.5" aria-hidden /> : <X className="h-3.5 w-3.5" aria-hidden />}
-                        </span>
-                        <span className={col.after ? "text-nest-900" : "text-muted"}>{t}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <CompareList items={col.items} after={col.after} />
                 </div>
               </Reveal>
             ))}
@@ -166,7 +162,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             {s.audience.map((a) => (
               <RevealItem key={a.title} className="h-full">
                 <SpotlightCard className="h-full p-8">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-cream text-nest-800">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-cream text-nest-800 transition-all duration-500 ease-premium group-hover/spot:-translate-y-1 group-hover/spot:rotate-6 group-hover/spot:bg-nest-900 group-hover/spot:text-accent-light">
                     <Icon name={a.icon} />
                   </span>
                   <h3 className="display mt-8 text-[1.3rem] text-nest-900">{a.title}</h3>
@@ -183,17 +179,32 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         <div className="container-x grid gap-8 lg:grid-cols-[1.4fr_1fr]">
           <Reveal className="rounded-3xl border border-nest-900/8 bg-white p-8 sm:p-12">
             <h2 className="display text-[2rem] text-nest-900">{s.facts.title}</h2>
-            <dl className="mt-8 divide-y divide-nest-900/8">
-              {s.facts.items.map(([k, v]) => (
-                <div key={k} className="grid gap-1 py-4 sm:grid-cols-2 sm:gap-6">
-                  <dt className="text-[0.95rem] font-medium text-nest-900">{k}</dt>
-                  <dd className="text-[0.95rem] text-muted">{v}</dd>
-                </div>
-              ))}
+            <dl className="mt-8">
+              <RevealGroup className="divide-y divide-nest-900/8" stagger={0.08}>
+                {s.facts.items.map(([k, v]) => (
+                  <RevealItem key={k} className="group relative grid gap-1 py-4 pl-4 sm:grid-cols-2 sm:gap-6">
+                    {/* An accent marker that grows on hover, like a highlighter on the row. */}
+                    <span
+                      aria-hidden
+                      className="absolute top-4 bottom-4 left-0 w-[3px] origin-top scale-y-[0.35] rounded-full bg-nest-900/20 transition-all duration-500 ease-premium group-hover:scale-y-100 group-hover:bg-accent"
+                    />
+                    <dt className="text-[0.95rem] font-medium text-nest-900">{k}</dt>
+                    <dd className="text-[0.95rem] text-muted">{v}</dd>
+                  </RevealItem>
+                ))}
+              </RevealGroup>
             </dl>
           </Reveal>
-          <Reveal delay={0.12} className="flex flex-col overflow-hidden rounded-3xl bg-cream p-8 text-nest-900 sm:p-12">
-            <p className="display text-[2.4rem] leading-tight text-sheen-deep">{s.pricing.from}</p>
+          <Reveal delay={0.12} className="relative flex flex-col overflow-hidden rounded-3xl bg-cream p-8 text-nest-900 sm:p-12">
+            {/* A little stack of bricks building in the corner: "built around your needs". */}
+            <Bricks
+              pattern={["...a", "..ga", ".gga", "ggga"]}
+              palette={{ a: "bg-accent", g: "bg-nest-900/12" }}
+              drop={90}
+              stagger={0.07}
+              className="pointer-events-none absolute top-6 right-6 [--cell:14px] sm:top-8 sm:right-8"
+            />
+            <p className="display relative pr-16 text-[2.4rem] leading-tight text-sheen-deep">{s.pricing.from}</p>
             <p className="mt-4 text-[1rem] leading-relaxed text-muted">{s.pricing.text}</p>
             <div className="mt-auto flex flex-col gap-3 pt-10">
               <ButtonLink href={`/contact?service=${s.slug}`} icon={<ArrowRight className="h-4 w-4" />}>

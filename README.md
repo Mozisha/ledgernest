@@ -14,7 +14,7 @@ npm run build && npm start
 | Email, WhatsApp, social links, company number, registered office, founder LinkedIn | `lib/site.ts` |
 | The four services: copy, deadlines, thresholds, FAQs, images | `lib/services.ts` |
 | Onboarding steps (home and Pricing pages) | `lib/onboarding.ts` |
-| Site colours (main colour and accent) | `lib/site-theme.ts` (or use the theme picker below) |
+| Site colours and title font | `lib/site-theme.ts` (or use the theme picker below) |
 | Brand colours, fonts and animation timings | `app/globals.css` (`@theme`) and `app/layout.tsx` |
 | Logo mark | `components/Logo.tsx` and `app/icon.svg` |
 | Photography | `public/images/` (replace files, keeping the same names) |
@@ -61,4 +61,7 @@ While running `npm run dev`, a palette button sits at the bottom left of every p
 colour, for the main colour and the accent, to preview it across the whole site, then press **Save as site theme** to write it to
 `lib/site-theme.ts`. Presets live in `lib/theme.ts`; the lighter and darker shades are worked out from
 one base colour, and the accent's darker shade for text on white is chosen to stay readable. The picker is left out of production builds, so visitors never see it.
+
+The picker's **Title font** row switches the heading font between nine options (loaded in `lib/fonts.ts`, listed with
+their weight and letter-spacing in `lib/theme.ts`). Visitors' browsers download only the font that is saved.
 

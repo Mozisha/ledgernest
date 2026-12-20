@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { CSSProperties } from "react";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { fontVariables } from "@/lib/fonts";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
@@ -10,18 +10,7 @@ import { siteTheme } from "@/lib/site-theme";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-/** Headings: a modern geometric sans, close to the bold wordmark in the LedgerNest logo. */
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  display: "swap",
-});
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -58,7 +47,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${jakarta.variable} ${inter.variable}`} style={themeVariables(siteTheme) as CSSProperties}>
+    <html lang="en-GB" className={fontVariables} style={themeVariables(siteTheme) as CSSProperties}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

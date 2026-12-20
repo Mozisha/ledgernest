@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Palette, X } from "lucide-react";
-import { accentColour, accents, brandColour, brands, contrast, themeVariables, type SiteTheme, type Swatch } from "@/lib/theme";
+import { accentColour, accents, brandColour, brands, contrast, themeVariables, titleFont, titleFonts, type SiteTheme, type Swatch } from "@/lib/theme";
 import { saveSiteTheme } from "./theme-actions";
 
 /** Applies a theme to the open page straight away, without saving it. */
@@ -84,7 +84,7 @@ export function ThemePicker({ saved }: { saved: SiteTheme }) {
   const brand = brandColour(theme.brand);
   const accent = accentColour(theme.accent);
   const darkBrand = themeVariables(theme)["--color-nest-950"];
-  const unsaved = theme.brand !== saved.brand || theme.accent !== saved.accent;
+  const unsaved = theme.brand !== saved.brand || theme.accent !== saved.accent || titleFont(theme.font).id !== titleFont(saved.font).id;
 
   return (
     <div className="fixed bottom-20 left-5 z-50 sm:left-8">
@@ -123,6 +123,37 @@ export function ThemePicker({ saved }: { saved: SiteTheme }) {
               warning={contrast(accent, darkBrand) < 4.5 ? "This is dark, so it won't stand out on dark sections or behind button text. Try a lighter shade." : undefined}
               onPick={(accentChoice) => apply({ ...theme, accent: accentChoice })}
             />
+
+            <fieldset className="mt-5">
+              <legend className="flex w-full items-baseline justify-between text-[0.85rem] font-medium">
+                Title font
+                <span className="text-[0.78rem] font-normal text-muted">{titleFont(theme.font).name}</span>
+              </legend>
+              <div className="mt-3 grid grid-cols-3 gap-2">
+                {titleFonts.map((f) => {
+                  const on = titleFont(theme.font).id === f.id;
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => apply({ ...theme, font: f.id })}
+                      title={`${f.name}: ${f.note}`}
+                      aria-pressed={on}
+                      className="flex flex-col items-center rounded-xl border border-nest-900/10 px-1 py-2 transition-colors hover:border-nest-900/30 aria-pressed:border-nest-900 aria-pressed:bg-nest-900/[0.04]"
+                    >
+                      <span
+                        className="text-[1.35rem] leading-none text-nest-900"
+                        style={{ fontFamily: `var(${f.variable})`, fontWeight: f.weight, letterSpacing: f.tracking }}
+                        aria-hidden
+                      >
+                        Ag
+                      </span>
+                      <span className="mt-1 w-full truncate text-center text-[0.68rem] text-muted">{f.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
 
             <div className="mt-6 flex gap-2">
               <button
