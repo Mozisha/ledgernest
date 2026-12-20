@@ -34,13 +34,13 @@ export function HomeHero() {
     <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-nest-950">
       <div className="absolute inset-0 -z-20 animate-hero-zoom">
         <Image
-          src="/images/hero-advisory.jpg"
-          alt="Two people going over notes together at a desk with a laptop and coffee"
+          src="/images/hero-meeting.jpg"
+          alt="Three women talking through plans around a table in a bright office"
           fill
           preload
           fetchPriority="high"
           sizes="100vw"
-          className="object-cover object-[70%_center]"
+          className="object-cover object-[75%_center]"
         />
       </div>
       {/* Dark only behind the text on the left, clearing by 60% so the right side of the photo shows untouched. */}
