@@ -24,7 +24,7 @@ export function CtaBanner({
             <h2 className="display text-[1.9rem] leading-[1.12] text-ivory sm:text-[2.7rem]">{title}</h2>
             <p className="mx-auto mt-6 max-w-xl text-[1.05rem] leading-relaxed text-ivory/65">{text}</p>
             <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
-              <ButtonLink href="/contact" icon={<ArrowRight className="h-4 w-4" />}>
+              <ButtonLink href="/contact#book" icon={<ArrowRight className="h-4 w-4" />}>
                 Book a session
               </ButtonLink>
               <ButtonLink href={whatsappLink()} external variant="outline-light">

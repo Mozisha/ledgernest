@@ -175,7 +175,7 @@ export function Navbar() {
           </nav>
 
           <div className="hidden lg:block">
-            <Link href="/contact" className={buttonClass("accent", "px-6 py-3 text-[0.85rem]")}>
+            <Link href="/contact#book" className={buttonClass("accent", "px-6 py-3 text-[0.85rem]")}>
               Book a session
             </Link>
           </div>
@@ -234,7 +234,7 @@ export function Navbar() {
                   transition={{ delay: 0.45, duration: 0.5 }}
                   className="mt-auto space-y-3 pt-10"
                 >
-                  <Link href="/contact" onClick={() => setOpen(false)} className={buttonClass("accent", "w-full")}>
+                  <Link href="/contact#book" onClick={() => setOpen(false)} className={buttonClass("accent", "w-full")}>
                     Book a session
                   </Link>
                   <a

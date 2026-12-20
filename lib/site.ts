@@ -12,6 +12,10 @@ export const site = {
     whatsappDisplay: "+44 7512 799073",
     whatsappNumber: "447512799073",
   },
+  /** The onboarding call on Cal.com (cal.com/ledgernest/30min), embedded on the Book a Session page. */
+  booking: { calLink: "ledgernest/30min", url: "https://cal.com/ledgernest/30min" },
+  /** Tawk.to live chat (from the embed code: embed.tawk.to/<property>/<widget>), shown on the home page. */
+  chat: { tawkPropertyId: "68460d67801a6d190bef49cf", tawkWidgetId: "1it8q8nou" },
   social: [
     { label: "Facebook", href: "https://www.facebook.com/share/1BkqoYH2ea/?mibextid=wwXIfr" },
     { label: "Instagram", href: "https://www.instagram.com/ledgernest_tax_advisory" },

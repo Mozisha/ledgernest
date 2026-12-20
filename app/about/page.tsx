@@ -81,7 +81,7 @@ export default function AboutPage() {
                   </div>
                 ))}
               </dl>
-              <ButtonLink href="/contact" className="mt-8 w-full" icon={<ArrowRight className="h-4 w-4" />}>
+              <ButtonLink href="/contact#book" className="mt-8 w-full" icon={<ArrowRight className="h-4 w-4" />}>
                 Schedule an intro call
               </ButtonLink>
             </div>
@@ -133,7 +133,7 @@ export default function AboutPage() {
               </p>
             </Reveal>
             <Reveal delay={0.2} className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <ButtonLink href="/contact" icon={<ArrowRight className="h-4 w-4" />}>
+              <ButtonLink href="/contact#book" icon={<ArrowRight className="h-4 w-4" />}>
                 Book a call with Umaru
               </ButtonLink>
               {site.founderLinkedIn && (

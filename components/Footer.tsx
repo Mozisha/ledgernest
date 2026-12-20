@@ -94,7 +94,7 @@ export async function Footer() {
               </li>
             </ul>
             <Link
-              href="/contact"
+              href="/contact#book"
               className="mt-6 inline-flex items-center gap-2 py-2 text-[0.9rem] text-accent-light hover:text-accent"
             >
               Book a session <ArrowUpRight className="h-4 w-4" aria-hidden />

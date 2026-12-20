@@ -6,6 +6,10 @@ import { Reveal } from "@/components/Reveal";
 import { ContactForm, ContactFormWithParams } from "@/components/ContactForm";
 import { site, whatsappLink } from "@/lib/site";
 import { ChatPhoto } from "@/components/ChatPhoto";
+import { BookingCalendar } from "@/components/BookingCalendar";
+import { SectionHeading } from "@/components/SectionHeading";
+import { brandColour } from "@/lib/theme";
+import { siteTheme } from "@/lib/site-theme";
 
 export const metadata: Metadata = {
   title: "Book a Session",
@@ -39,10 +43,36 @@ export default function ContactPage() {
             Let&rsquo;s get your numbers <em className="text-sheen">sorted.</em>
           </>
         }
-        intro="Tell us a little about your business and we'll set up a 30-minute onboarding call. No jargon, no obligation."
+        intro="Pick a time for your 30-minute onboarding call below, or send us a message. No jargon, no obligation."
         image="/images/contact-hero.jpg"
         imageAlt="Advisor and client discussing figures on a laptop"
       />
+
+      {/* Booking calendar */}
+      <section id="book" className="scroll-mt-24 bg-ivory pt-24 sm:pt-32">
+        <div className="container-x">
+          <SectionHeading
+            align="center"
+            title={
+              <>
+                Book your <em>30-minute call.</em>
+              </>
+            }
+            intro="Choose a day and time that suits you. You'll get a confirmation by email straight away."
+          />
+          <Reveal delay={0.1} className="mt-12 overflow-hidden rounded-3xl border border-nest-900/8 bg-white p-2 shadow-[0_30px_60px_-40px_rgba(0,0,0,0.35)] sm:p-4">
+            <div className="h-[720px] sm:h-[640px]">
+              <BookingCalendar brand={brandColour(siteTheme.brand)} />
+            </div>
+          </Reveal>
+          <p className="mt-4 text-center text-[0.85rem] text-muted">
+            Calendar not loading?{" "}
+            <a href={site.booking.url} target="_blank" rel="noopener noreferrer" className="link-underline text-nest-900">
+              Book on Cal.com
+            </a>
+          </p>
+        </div>
+      </section>
 
       <section className="bg-ivory py-24 sm:py-32">
         <div className="container-x grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
@@ -73,8 +103,8 @@ export default function ContactPage() {
           </div>
 
           <Reveal delay={0.1} className="rounded-3xl border border-nest-900/8 bg-white p-7 sm:p-12">
-            <h2 className="display text-[2rem] text-nest-900">Send us a message</h2>
-            <p className="mt-2 mb-10 text-muted">We&rsquo;ll get back to you to arrange a time that suits.</p>
+            <h2 className="display text-[2rem] text-nest-900">Prefer to send a message?</h2>
+            <p className="mt-2 mb-10 text-muted">Tell us about your business and we&rsquo;ll get back to you.</p>
             <Suspense fallback={<ContactForm />}>
               <ContactFormWithParams />
             </Suspense>

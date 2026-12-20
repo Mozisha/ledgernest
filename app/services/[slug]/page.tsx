@@ -45,7 +45,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
     <>
       <PageHero title={s.heroTitle} intro={s.intro} image={s.images.hero} imageAlt={s.images.heroAlt}>
         <div className="flex flex-col gap-4 sm:flex-row">
-          <ButtonLink href={`/contact?service=${s.slug}`} icon={<ArrowRight className="h-4 w-4" />}>
+          <ButtonLink href={`/contact?service=${s.slug}#book`} icon={<ArrowRight className="h-4 w-4" />}>
             Book a session
           </ButtonLink>
           <ButtonLink href="/pricing" variant="outline-light">

@@ -57,7 +57,7 @@ export function HomeHero() {
             From spreadsheet stress to smart solutions.
           </p>
           <div className="mt-10 flex animate-fade-up flex-col items-start gap-6 [animation-delay:450ms] sm:flex-row sm:items-center sm:gap-8">
-            <ButtonLink href="/contact" icon={<ArrowRight className="h-4 w-4" />}>
+            <ButtonLink href="/contact#book" icon={<ArrowRight className="h-4 w-4" />}>
               Book a session
             </ButtonLink>
             <Link

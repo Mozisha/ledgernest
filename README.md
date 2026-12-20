@@ -23,7 +23,14 @@ Still to come from the client: company number, registered office and founder Lin
 
 ## Contact form
 
-Validated in the browser and again on the server (`app/contact/actions.ts`). To deliver enquiries, set `CONTACT_WEBHOOK_URL` to an endpoint that accepts JSON (Formspree, Make, Zapier, a Slack webhook). Without it, enquiries are only logged on the server. Links like `/contact?service=tax-filing` or `/contact?plan=growth` pre-select the topic.
+Validated in the browser and again on the server (`app/contact/actions.ts`). To deliver enquiries, set `CONTACT_WEBHOOK_URL` to an endpoint that accepts JSON (Formspree, Make, Zapier, a Slack webhook). Without it, enquiries are only logged on the server. Links like `/contact?service=tax-filing` pre-select the topic.
+
+Each successful enquiry is also saved in **Tawk.to** (as on the old site): the visitor's name, email and phone become a contact, and the topic and message are logged on it as a `contact-form` event (`components/tawk.ts`). This happens in the visitor's browser, so an ad blocker can stop it; the webhook above is the reliable copy.
+
+## Booking and live chat
+
+- **Cal.com:** the Book a Session page embeds `cal.com/ledgernest/30min` (`components/BookingCalendar.tsx`; the link is in `lib/site.ts`). Every "Book a session" button jumps to it (`/contact#book`). The event's title, host profile and booking questions are edited in Cal.com itself.
+- **Tawk.to:** the live chat bubble shows on the home page only (`components/TawkChat.tsx`; the IDs are in `lib/site.ts`). It also loads, hidden, on the contact page so form enquiries can be saved to it.
 
 Set `NEXT_PUBLIC_SITE_URL` to the live domain so canonical URLs, the sitemap and robots.txt are correct.
 

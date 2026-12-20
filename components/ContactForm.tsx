@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useId, useState, type FormEvent } from "react";
+import { useActionState, useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { saveEnquiryToTawk } from "./tawk";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, LoaderCircle, MessageCircle, TriangleAlert } from "lucide-react";
@@ -48,8 +49,19 @@ export function ContactForm({ preselect }: { preselect?: string | null }) {
   const defaultInterest = values?.interest ?? interests.find((i) => i.key === preselect)?.label ?? "";
   const errors: ContactErrors = { ...(state.status === "error" ? state.errors : {}), ...clientErrors };
 
+  // What was sent, so a successful enquiry can also be saved in Tawk.to.
+  const sent = useRef<ReturnType<typeof readContactForm> | null>(null);
+  useEffect(() => {
+    if (state.status !== "success" || !sent.current) return;
+    saveEnquiryToTawk(sent.current);
+    sent.current = null;
+  }, [state]);
+
   function onSubmit(e: FormEvent<HTMLFormElement>) {
-    const found = validateContact(readContactForm(new FormData(e.currentTarget)));
+    const submitted = readContactForm(new FormData(e.currentTarget));
+    const found = validateContact(submitted);
+    // The hidden honeypot field is filled only by bots; never pass those on.
+    sent.current = new FormData(e.currentTarget).get("company_website") ? null : submitted;
     setClientErrors(found);
     const first = Object.keys(found)[0] as ContactField | undefined;
     if (first) {
