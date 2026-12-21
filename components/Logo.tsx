@@ -22,15 +22,15 @@ export function LogoMark({ className = "h-9 w-9", eye = "var(--color-ivory)" }: 
 
 export function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
   const light = tone === "light";
-  // On dark backgrounds (the navbar and footer), use the client's white logo artwork.
+  // On dark backgrounds (the navbar and footer), use the client's gold logo artwork (the white one is logo-nav.png).
   if (light) {
     return (
       <Link href="/" aria-label="LedgerNest home" className="group flex items-center">
         <Image
-          src="/images/logo-nav.png"
+          src="/images/logo-gold.png"
           alt="LedgerNest Tax Advisory"
-          width={1064}
-          height={316}
+          width={1056}
+          height={309}
           priority
           className="h-11 w-auto transition-transform duration-700 ease-premium group-hover:scale-[1.03] sm:h-12 lg:h-14"
         />
