@@ -22,8 +22,20 @@ export const site = {
     { label: "TikTok", href: "https://www.tiktok.com/@ledgernest_" },
   ],
   // Still to come from the client: leave null and the footer leaves the line out.
+  /**
+   * The Google Business Profile links behind the "Google reviews" buttons (home page and contact page).
+   * readUrl: the profile on Google Maps. writeUrl: the "Ask for reviews" link from the profile (g.page/r/…/review).
+   * Leave null and the buttons are left out.
+   */
+  googleReviews: null as { readUrl: string; writeUrl: string } | null,
+  /**
+   * The Behold.so JSON feed id behind the Instagram strip on the home page (the part after feeds.behold.so/).
+   * Make a free Behold account, connect the client's Instagram, add a JSON feed and paste its id here.
+   * Leave null and the strip is left out.
+   */
+  instagramFeedId: null as string | null,
   companyNumber: null as string | null,
-  registeredOffice: null as string | null,
+  registeredOffice: "Room 319, 8 Cody Road, London E16 4SR" as string | null,
   founderLinkedIn: null as string | null,
 };
 

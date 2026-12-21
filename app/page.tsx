@@ -13,6 +13,8 @@ import { BrickDivider } from "@/components/BrickDivider";
 import { AudienceGallery } from "@/components/AudienceGallery";
 import { ClientLogos } from "@/components/ClientLogos";
 import { ToolLogos } from "@/components/ToolLogos";
+import { GoogleReviewLinks } from "@/components/GoogleReviewLinks";
+import { InstagramFeed } from "@/components/InstagramFeed";
 
 /** Little brick bar charts above the figures: growth for "100%", a shrinking wait for "<24h". */
 const rising = ["...a", "..ga", ".gga", "ggga"];
@@ -181,8 +183,11 @@ export default function Home() {
           </blockquote>
           <p className="mt-8 text-[1rem] text-nest-900">Gladys Williams</p>
           <p className="text-[0.9rem] text-muted">Founder, Nessa Cleaning Services</p>
+          <GoogleReviewLinks className="mt-10" />
         </Reveal>
       </section>
+
+      <InstagramFeed />
 
       <CtaBanner />
     </>

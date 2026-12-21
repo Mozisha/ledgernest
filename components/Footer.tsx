@@ -112,7 +112,19 @@ export async function Footer() {
             {site.companyNumber && <> Registered in England &amp; Wales, company no. {site.companyNumber}.</>}
             {site.registeredOffice && <> Registered office: {site.registeredOffice}.</>}
           </p>
-          <p>Serving small businesses across the United Kingdom &amp; Ireland.</p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <li>
+              <Link href="/privacy" className="hover:text-ivory">
+                Privacy policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms" className="hover:text-ivory">
+                Terms of use
+              </Link>
+            </li>
+            <li>Serving small businesses across the UK &amp; Ireland.</li>
+          </ul>
         </div>
       </div>
     </footer>
