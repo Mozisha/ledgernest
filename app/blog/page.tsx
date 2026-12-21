@@ -99,7 +99,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/blog">["sea
   const filtered = !!(filters.q || filters.topic || filters.tag);
   const pill = (on: boolean) =>
     `inline-flex min-h-10 items-center whitespace-nowrap rounded-full border px-4 font-sans text-sm font-semibold transition-colors ${
-      on ? "border-ink bg-ink text-ivory hover:no-underline" : "border-line bg-white text-ink hover:border-outline hover:no-underline"
+      on ? "border-nest-900 bg-nest-900 text-ivory hover:no-underline" : "border-line bg-white text-ink hover:border-outline hover:no-underline"
     }`;
 
   return (
@@ -195,7 +195,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/blog">["sea
           <div className="border border-dashed border-line bg-white px-6 py-16 text-center rounded-xl">
             <p className="m-0 font-display text-3xl font-semibold">Nothing here yet.</p>
             <p className="mb-6 mt-2 text-muted">Try another search or topic.</p>
-            <Link href="/blog" className="inline-flex min-h-12 items-center bg-ink px-6 font-sans text-[15px] font-semibold text-ivory hover:no-underline rounded-lg">
+            <Link href="/blog" className="inline-flex min-h-12 items-center bg-nest-900 px-6 font-sans text-[15px] font-semibold text-ivory transition-colors hover:bg-nest-800 hover:no-underline rounded-lg">
               See all articles
             </Link>
           </div>

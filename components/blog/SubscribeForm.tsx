@@ -136,7 +136,7 @@ export function SubscribeForm({
           type="submit"
           disabled={status === "sending"}
           className={`min-h-[52px] rounded-lg border-0 px-7 font-sans text-[15px] font-semibold disabled:opacity-70 max-[480px]:w-full ${
-            dark ? "bg-nest-800 text-white transition-colors hover:bg-ivory hover:text-ink" : "bg-ink text-ivory"
+            dark ? "bg-nest-800 text-white transition-colors hover:bg-ivory hover:text-ink" : "bg-nest-900 text-ivory transition-colors hover:bg-nest-800"
           }`}
         >
           {status === "sending" ? "Sending…" : "Subscribe"}

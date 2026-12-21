@@ -151,7 +151,7 @@ export function FeaturedPostCard({ post, label = "Latest" }: { post: PostSummary
           </div>
           <span
             aria-hidden="true"
-            className="inline-flex min-h-12 items-center gap-2 bg-ink px-5 font-sans text-[15px] font-semibold text-ivory transition-colors duration-200 group-hover:bg-nest-800 rounded-lg"
+            className="inline-flex min-h-12 items-center gap-2 bg-nest-900 px-5 font-sans text-[15px] font-semibold text-ivory transition-colors duration-200 group-hover:bg-nest-800 rounded-lg"
           >
             {post.externalUrl ? "Read on the original site ↗" : "Read the blog →"}
           </span>

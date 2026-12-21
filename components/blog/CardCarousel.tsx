@@ -38,7 +38,7 @@ export function CardCarousel({ children, label }: { children: React.ReactNode; l
   };
 
   const arrow =
-    `${pages === 1 ? "invisible" : ""} hidden md:flex h-9 w-9 flex-none items-center justify-center rounded-full border border-line bg-white text-ink shadow-sm transition hover:border-outline hover:bg-ink hover:text-ivory disabled:pointer-events-none disabled:opacity-30`;
+    `${pages === 1 ? "invisible" : ""} hidden md:flex h-9 w-9 flex-none items-center justify-center rounded-full border border-line bg-white text-ink shadow-sm transition hover:border-outline hover:bg-nest-900 hover:text-ivory disabled:pointer-events-none disabled:opacity-30`;
 
   return (
     <div role="region" aria-roledescription="carousel" aria-label={label}>

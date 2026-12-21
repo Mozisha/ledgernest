@@ -25,7 +25,7 @@ function Comment({ c, postId, open, small }: { c: PublicComment; postId: number;
         aria-hidden="true"
         className={`flex flex-none items-center justify-center rounded-full font-sans font-semibold text-white ${
           small ? "h-8 w-8 text-xs" : "h-10 w-10 text-sm"
-        } ${c.isAuthor ? "bg-ink" : colour(c.authorName)}`}
+        } ${c.isAuthor ? "bg-nest-900" : colour(c.authorName)}`}
       >
         {initials(c.authorName)}
       </div>

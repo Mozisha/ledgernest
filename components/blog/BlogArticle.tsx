@@ -184,7 +184,7 @@ export function BlogArticle({
               Every business is different. Talk it through with us before you act on it.
             </p>
             <div className="flex flex-wrap gap-2.5 font-sans text-sm font-semibold">
-              <Link href="/contact#book" className="inline-flex min-h-11 items-center bg-ink px-5 text-ivory hover:no-underline rounded-lg">
+              <Link href="/contact#book" className="inline-flex min-h-11 items-center bg-nest-900 px-5 text-ivory transition-colors hover:bg-nest-800 hover:no-underline rounded-lg">
                 Book a session
               </Link>
               <a

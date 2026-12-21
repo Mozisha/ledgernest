@@ -160,7 +160,7 @@ export function CommentForm({ postId, parentId, replyingTo, onCancel }: Props) {
         <button
           type="submit"
           disabled={state.kind === "sending"}
-          className="inline-flex min-h-11 items-center rounded-lg bg-ink px-5 text-sm font-semibold text-ivory disabled:opacity-60"
+          className="inline-flex min-h-11 items-center rounded-lg bg-nest-900 px-5 text-sm font-semibold text-ivory transition-colors hover:bg-nest-800 disabled:opacity-60"
         >
           {state.kind === "sending" ? "Sending…" : replyingTo ? "Post reply" : "Post comment"}
         </button>

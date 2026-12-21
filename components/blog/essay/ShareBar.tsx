@@ -43,7 +43,7 @@ export function ShareBar({
           aria-expanded={citeOpen}
           aria-controls="cite-panel"
           onClick={() => setCiteOpen((o) => !o)}
-          className="min-h-11 border-0 bg-ink px-[18px] text-ivory rounded-lg"
+          className="min-h-11 border-0 bg-nest-900 px-[18px] text-ivory transition-colors hover:bg-nest-800 rounded-lg"
         >
           Cite
         </button>
