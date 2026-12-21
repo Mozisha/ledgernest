@@ -17,6 +17,26 @@ const clients = [
     tile: "bg-white",
     fit: "object-contain p-6 sm:p-12",
   },
+  {
+    name: "Blancarauk Aesthetics Studio",
+    src: "/images/client-blancarauk.jpg",
+    tile: "bg-white",
+    fit: "object-contain p-4 sm:p-8",
+  },
+  {
+    name: "Rawr Cosmetics",
+    src: "/images/client-rawr-cosmetics.jpg",
+    // The logo's own light grey background, so the tile has no visible edge around the image.
+    tile: "bg-[#f5f5f5]",
+    fit: "object-contain p-4 sm:p-8",
+  },
+  {
+    name: "RR Hair",
+    src: "/images/client-rr-hair.jpg",
+    // The logo's own pink, so the tile has no visible edge around the image.
+    tile: "bg-[#f0d1d7]",
+    fit: "object-contain p-4 sm:p-8",
+  },
 ];
 
 export function ClientLogos() {
@@ -31,9 +51,9 @@ export function ClientLogos() {
         }
         intro="Join the SMBs that trust us with their books and taxes."
       />
-      <RevealGroup as="ul" className="mx-auto mt-8 sm:mt-12 grid max-w-3xl grid-cols-2 gap-3 sm:gap-6" stagger={0.12}>
+      <RevealGroup as="ul" className="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-3 sm:mt-12 sm:gap-6" stagger={0.12}>
         {clients.map((c) => (
-          <RevealItem as="li" key={c.name}>
+          <RevealItem as="li" key={c.name} className="w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-3rem)/3)]">
             <figure
               className={`group relative aspect-[2/1] overflow-hidden rounded-2xl border border-nest-900/10 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] transition-transform duration-500 ease-premium hover:-translate-y-1 ${c.tile}`}
             >
@@ -41,7 +61,7 @@ export function ClientLogos() {
                 src={c.src}
                 alt={`${c.name} logo`}
                 fill
-                sizes="(min-width: 640px) 384px, 100vw"
+                sizes="(min-width: 640px) 290px, 50vw"
                 className={`${c.fit} transition-transform duration-700 ease-premium`}
               />
               <figcaption className="sr-only">{c.name}</figcaption>
