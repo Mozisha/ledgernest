@@ -84,10 +84,6 @@ const sections: LegalSection[] = [
           <li>
             <strong>Cal.com</strong>, which runs our booking calendar.
           </li>
-          <li>
-            <strong>Behold</strong>, which shows our latest Instagram posts on the home page; your browser loads those
-            pictures from its servers.
-          </li>
           <li>Our website hosting provider and our email and accounting software providers.</li>
         </ul>
         <p>
