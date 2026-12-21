@@ -14,6 +14,7 @@ import { AudienceGallery } from "@/components/AudienceGallery";
 import { ClientLogos } from "@/components/ClientLogos";
 import { ToolLogos } from "@/components/ToolLogos";
 import { GoogleReviewLinks } from "@/components/GoogleReviewLinks";
+import { LatestPosts } from "@/components/blog/LatestPosts";
 
 /** Little brick bar charts above the figures: growth for "100%", a shrinking wait for "<24h". */
 const rising = ["...a", "..ga", ".gga", "ggga"];
@@ -185,6 +186,8 @@ export default function Home() {
           <GoogleReviewLinks className="mt-10" />
         </Reveal>
       </section>
+
+      <LatestPosts />
 
       <CtaBanner />
     </>

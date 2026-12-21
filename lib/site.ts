@@ -2,6 +2,8 @@
 export const site = {
   name: "LedgerNest",
   legalName: "LedgerNest Tax Advisory Ltd",
+  /** Byline on blog posts and the name on admin replies to comments. */
+  author: "LedgerNest",
   tagline: "Your Small Business Tax Partner",
   description:
     "Bookkeeping, VAT compliance and tax advisory for small businesses, freelancers and founders across the UK and Ireland.",
@@ -37,6 +39,7 @@ export const nav = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Pricing", href: "/pricing" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;

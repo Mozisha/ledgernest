@@ -66,3 +66,31 @@ one base colour, and the accent's darker shade for text on white is chosen to st
 The picker's **Title font** row switches the heading font between nine options (loaded in `lib/fonts.ts`, listed with
 their weight and letter-spacing in `lib/theme.ts`). Visitors' browsers download only the font that is saved.
 
+
+## Blog
+
+The blog at `/blog` (with an admin at `/admin`) is ported from the Kene Ikebuaku blog: Neon Postgres for posts,
+topics and comments, Vercel Blob for images, a Tiptap editor, comment moderation, Mailchimp sign-ups, an RSS feed
+at `/blog/feed.xml` and `/llms.txt`. Until it is set up, the blog pages show their empty states and the home page
+leaves out its "Latest from the blog" row.
+
+### Setting it up
+
+1. Copy `.env.example` to `.env.local` and fill it in (the comments in the file say where each value comes from).
+   In Vercel: **Storage → Create Database → Neon** (free) and **Storage → Create → Blob** (public), connected to
+   the project, add `DATABASE_URL` and `BLOB_READ_WRITE_TOKEN`. Add the admin, session, Mailchimp and Resend values
+   under **Settings → Environment Variables**.
+2. `npm run db:setup` creates the tables, the starting topics and one draft post.
+3. Sign in at `/admin` to write, publish, manage topics and approve comments.
+
+### Where things live
+
+| Part | Files |
+| --- | --- |
+| Public pages | `app/blog/*` (index, `[slug]`, `topics/[topic]`, `tags/[tag]`, `thank-you`, `feed.xml`) |
+| Admin | `app/admin/*`, `components/admin/*` |
+| API | `app/api/{posts,tags,upload,comments,subscribe}` |
+| Data, auth, sanitising, email, Mailchimp | `lib/server/*` |
+| Shared types and starting topics | `lib/blog/*` |
+| Article, cards, comments, poll, share bar, pop-up | `components/blog/*` |
+| Tables | `db/schema.sql`, `scripts/db-setup.mjs` |
