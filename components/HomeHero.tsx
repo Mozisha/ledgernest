@@ -51,7 +51,7 @@ export function HomeHero() {
       <div className="container-x flex flex-1 flex-col justify-center pt-28 sm:pt-32 pb-12">
         <div className="max-w-[38rem]">
           <h1 className="display animate-fade-up text-[2.15rem] leading-[1.08] text-ivory [--rise:32px] [animation-delay:150ms] sm:text-[3.4rem] lg:text-[4rem]">
-            Simple bookkeeping &amp; tax services <em className="text-sheen">for SMBs.</em>
+            Bookkeeping &amp; tax services <em className="text-sheen">for SMBs.</em>
           </h1>
           <p className="mt-4 animate-fade-up text-[1.02rem] sm:mt-6 text-ivory/70 [animation-delay:300ms] sm:text-[1.25rem]">
             From spreadsheet stress to smart solutions.
