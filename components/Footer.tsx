@@ -23,7 +23,7 @@ export async function Footer() {
           <div className="col-span-2 max-w-sm lg:col-span-1">
             <Logo tone="light" />
             <p className="mt-6 text-[0.95rem] leading-relaxed text-ivory/60">
-              Simple bookkeeping, VAT compliance and tax advisory built for ambitious small businesses across the UK
+              Bookkeeping, VAT compliance and tax advisory built for ambitious small businesses across the UK
               &amp; Ireland.
             </p>
             <ul className="mt-8 flex gap-2">

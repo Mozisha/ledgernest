@@ -4,7 +4,7 @@ export const site = {
   legalName: "LedgerNest Tax Advisory Ltd",
   tagline: "Your Small Business Tax Partner",
   description:
-    "Simple bookkeeping, VAT compliance and tax advisory for small businesses, freelancers and founders across the UK and Ireland.",
+    "Bookkeeping, VAT compliance and tax advisory for small businesses, freelancers and founders across the UK and Ireland.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ledgernest.co.uk",
   founded: 2025,
   contact: {
