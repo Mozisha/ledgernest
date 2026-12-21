@@ -10,9 +10,13 @@ import {
   SubscribeForm,
 } from "@/components/blog/SubscribeForm";
 
-/** How long a visitor browses before the pop-up may open, and how soon scrolling or leaving can trigger it. */
+/**
+ * How long a visitor is on the site before the pop-up opens: a few seconds on the home page, longer elsewhere.
+ * Scrolling half-way down or heading for the top bar can open it sooner, but not before EARLIEST_MS.
+ */
+const HOME_AFTER_MS = 5_000;
 const AFTER_MS = 25_000;
-const EARLIEST_MS = 8_000;
+const EARLIEST_MS = 5_000;
 const SCROLL_SHARE = 0.5;
 
 /**
@@ -32,7 +36,8 @@ function typing() {
 }
 
 /**
- * Site-wide newsletter sign-up pop-up. Opens once per visit, after 25 seconds of browsing, half-way down a page,
+ * Site-wide newsletter sign-up pop-up. Opens once per visit: about 5 seconds after arriving on the home page
+ * (25 seconds elsewhere), half-way down a page,
  * or when the pointer heads for the browser's top bar (desktop). Never again after subscribing, and not for
  * 14 days after "Not now". Sign-ups go to Mailchimp through /api/subscribe, tagged "popup".
  */
@@ -67,10 +72,11 @@ export function NewsletterPopup() {
       if (!e.relatedTarget && e.clientY <= 0 && Date.now() - start > EARLIEST_MS) tryOpen();
     };
 
-    // Checked every couple of seconds, so a visitor on an excluded page gets it later, on another page.
+    // Checked every second, so a visitor on an excluded page gets it later, on another page.
     timer = window.setInterval(() => {
-      if (Date.now() - start > AFTER_MS) tryOpen();
-    }, 2000);
+      const wait = location.pathname === "/" ? HOME_AFTER_MS : AFTER_MS;
+      if (Date.now() - start > wait) tryOpen();
+    }, 1000);
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("mouseout", onLeave);
     return stop;
