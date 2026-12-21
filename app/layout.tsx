@@ -4,6 +4,7 @@ import { fontVariables } from "@/lib/fonts";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { TawkChat } from "@/components/TawkChat";
+import { NewsletterPopup } from "@/components/NewsletterPopup";
 import { DevThemePicker } from "@/components/DevThemePicker";
 import { themeVariables } from "@/lib/theme";
 import { siteTheme } from "@/lib/site-theme";
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <TawkChat />
+        <NewsletterPopup />
         {process.env.NODE_ENV === "development" && <DevThemePicker saved={siteTheme} />}
       </body>
     </html>

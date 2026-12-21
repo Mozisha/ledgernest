@@ -47,6 +47,9 @@ const sections: LegalSection[] = [
           booking.
         </li>
         <li>
+          <strong>Our newsletter:</strong> your email address and, if you give it, your first name.
+        </li>
+        <li>
           <strong>Email and WhatsApp:</strong> your contact details and whatever you choose to tell us.
         </li>
         <li>
@@ -69,6 +72,10 @@ const sections: LegalSection[] = [
         <li>
           To keep our website working and secure, and to improve it, which is in our legitimate interests.
         </li>
+        <li>
+          To send our newsletter, because you asked for it. Every email has an unsubscribe link, and you can ask us to
+          remove you at any time.
+        </li>
       </ul>
     ),
   },
@@ -83,6 +90,9 @@ const sections: LegalSection[] = [
           </li>
           <li>
             <strong>Cal.com</strong>, which runs our booking calendar.
+          </li>
+          <li>
+            <strong>Mailchimp</strong>, which stores our newsletter list and sends the emails.
           </li>
           <li>Our website hosting provider and our email and accounting software providers.</li>
         </ul>

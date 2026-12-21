@@ -21,6 +21,10 @@
   --color-ink: #111113;
   --color-muted: #6b6b72;
 
+  /* Blog and admin borders: hairlines tinted with the brand colour. */
+  --color-line: color-mix(in oklab, var(--color-nest-900) 12%, white);
+  --color-outline: color-mix(in oklab, var(--color-nest-900) 45%, white);
+
   --font-display: var(--font-t-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
 
@@ -243,4 +247,18 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Newsletter pop-up (components/NewsletterPopup.tsx): fade and rise in. */
+.subscribe-popup[open] { animation: popup-in 0.28s ease-out; }
+.subscribe-popup[open]::backdrop { animation: popup-fade 0.28s ease-out; }
+@keyframes popup-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+@keyframes popup-fade {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .subscribe-popup[open],
+  .subscribe-popup[open]::backdrop { animation: none; }
 }
