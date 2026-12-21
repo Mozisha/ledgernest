@@ -47,6 +47,14 @@ const sections: LegalSection[] = [
           booking.
         </li>
         <li>
+          <strong>Our newsletter:</strong> your email address and, if you give it, your first name.
+        </li>
+        <li>
+          <strong>Blog comments:</strong> your name, email address and comment. Your name and comment are shown
+          publicly once approved; your email address never is. We also keep a scrambled version of your IP address
+          for a short time to stop spam.
+        </li>
+        <li>
           <strong>Email and WhatsApp:</strong> your contact details and whatever you choose to tell us.
         </li>
         <li>
@@ -69,6 +77,10 @@ const sections: LegalSection[] = [
         <li>
           To keep our website working and secure, and to improve it, which is in our legitimate interests.
         </li>
+        <li>
+          To send our newsletter, because you asked for it. Every email has an unsubscribe link, and you can ask us to
+          remove you at any time.
+        </li>
       </ul>
     ),
   },
@@ -83,6 +95,12 @@ const sections: LegalSection[] = [
           </li>
           <li>
             <strong>Cal.com</strong>, which runs our booking calendar.
+          </li>
+          <li>
+            <strong>Mailchimp</strong>, which stores our newsletter list and sends the emails.
+          </li>
+          <li>
+            <strong>Neon</strong> and <strong>Vercel</strong>, which store our blog and its comments.
           </li>
           <li>Our website hosting provider and our email and accounting software providers.</li>
         </ul>

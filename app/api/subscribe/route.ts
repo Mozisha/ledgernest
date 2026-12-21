@@ -1,7 +1,7 @@
 import { subscribe } from "@/lib/server/mailchimp";
 
-// POST /api/subscribe { email, source?, website? } → adds the reader to the
-// Mailchimp audience with double opt-in.
+// POST /api/subscribe { email, name?, source?, website? } → adds the reader to the
+// Mailchimp audience as subscribed (single opt-in), with their first name if given.
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
   }
 
   const body = (await request.json().catch(() => null)) as
-    | { email?: unknown; source?: unknown; website?: unknown }
+    | { email?: unknown; name?: unknown; source?: unknown; website?: unknown }
     | null;
 
   // Honeypot: real people never fill the hidden "website" field.
@@ -46,7 +46,12 @@ export async function POST(request: Request) {
   }
 
   const source = typeof body?.source === "string" ? body.source.replace(/[^a-z0-9/_-]/gi, "").slice(0, 60) : "";
-  const outcome = await subscribe(email, source);
+  // First name: optional, plain text, short.
+  const name =
+    typeof body?.name === "string"
+      ? body.name.replace(/[\u0000-\u001F\u007F<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 60)
+      : "";
+  const outcome = await subscribe(email, source, name);
   const [status, message] = MESSAGES[outcome];
   return Response.json({ outcome, message }, { status });
 }

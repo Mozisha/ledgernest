@@ -37,7 +37,8 @@ function isNew(m: Member) {
   return Number.isFinite(t) && Date.now() - t < 60_000;
 }
 
-export async function subscribe(email: string, source: string): Promise<SubscribeOutcome> {
+/** `name` (optional) is saved as the contact's first name (the audience's FNAME field). */
+export async function subscribe(email: string, source: string, name = ""): Promise<SubscribeOutcome> {
   const c = config();
   if (!c) return "not-configured";
 
@@ -51,7 +52,7 @@ export async function subscribe(email: string, source: string): Promise<Subscrib
     let res = await fetch(url, {
       method: "PUT",
       headers,
-      body: JSON.stringify({ email_address: address, status_if_new: "subscribed", merge_fields: {} }),
+      body: JSON.stringify({ email_address: address, status_if_new: "subscribed", merge_fields: name ? { FNAME: name } : {} }),
       cache: "no-store",
     });
     const m = (await res.json().catch(() => ({}))) as Member;

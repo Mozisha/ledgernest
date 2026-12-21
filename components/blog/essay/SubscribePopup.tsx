@@ -2,20 +2,7 @@
 
 import { Mail, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { SUBSCRIBED_KEY, SubscribeForm } from "@/components/blog/SubscribeForm";
-
-const DISMISSED_KEY = "subscribe-popup-dismissed";
-const SNOOZE_DAYS = 14;
-
-function shouldShow() {
-  try {
-    if (localStorage.getItem(SUBSCRIBED_KEY)) return false;
-    const at = Number(localStorage.getItem(DISMISSED_KEY));
-    return !at || Date.now() - at > SNOOZE_DAYS * 864e5;
-  } catch {
-    return true;
-  }
-}
+import { markPopupShown, POPUP_DISMISSED_KEY, popupAllowed, SubscribeForm } from "@/components/blog/SubscribeForm";
 
 /**
  * Invisible marker placed at the end of a blog's text. When a reader scrolls it
@@ -30,7 +17,7 @@ export function SubscribePopup() {
   useEffect(() => {
     const el = marker.current;
     const dlg = dialog.current;
-    if (!el || !dlg || !shouldShow()) return;
+    if (!el || !dlg || !popupAllowed()) return;
 
     // Checked on scroll (not on load), so a short blog doesn't pop up the moment it opens.
     let frame = 0;
@@ -47,7 +34,10 @@ export function SubscribePopup() {
       frame = 0;
       if (el.getBoundingClientRect().top > window.innerHeight * 0.85 || typing()) return;
       stop();
-      if (shouldShow() && !dlg.open) dlg.showModal();
+      if (popupAllowed() && !dlg.open && !document.querySelector("dialog[open]")) {
+        markPopupShown();
+        dlg.showModal();
+      }
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(check);
@@ -69,7 +59,7 @@ export function SubscribePopup() {
   const onClose = () => {
     if (!done) {
       try {
-        localStorage.setItem(DISMISSED_KEY, String(Date.now()));
+        localStorage.setItem(POPUP_DISMISSED_KEY, String(Date.now()));
       } catch {}
     }
   };

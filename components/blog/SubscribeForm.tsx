@@ -6,6 +6,28 @@ import { useId, useState } from "react";
 type Variant = "light" | "dark";
 
 export const SUBSCRIBED_KEY = "subscribed";
+/** Set when a newsletter pop-up is closed with "Not now"; both pop-ups stay away for a while after. */
+export const POPUP_DISMISSED_KEY = "subscribe-popup-dismissed";
+/** Set (for this browser tab) once any newsletter pop-up has been shown, so a visit never gets two. */
+export const POPUP_SHOWN_KEY = "subscribe-popup-shown";
+export const POPUP_SNOOZE_DAYS = 14;
+
+/** Whether a newsletter pop-up may open: not after subscribing, not twice in a visit, not soon after "Not now". */
+export function popupAllowed() {
+  try {
+    if (localStorage.getItem(SUBSCRIBED_KEY) || sessionStorage.getItem(POPUP_SHOWN_KEY)) return false;
+    const at = Number(localStorage.getItem(POPUP_DISMISSED_KEY));
+    return !at || Date.now() - at > POPUP_SNOOZE_DAYS * 864e5;
+  } catch {
+    return true;
+  }
+}
+
+export function markPopupShown() {
+  try {
+    sessionStorage.setItem(POPUP_SHOWN_KEY, "1");
+  } catch {}
+}
 
 /**
  * Email input and a button. Posts to /api/subscribe (Mailchimp, single opt-in: added as subscribed, no confirmation email)
@@ -17,6 +39,7 @@ export function SubscribeForm({
   source,
   onSuccess,
   autoFocus = false,
+  withName = false,
 }: {
   variant?: Variant;
   placeholder?: string;
@@ -24,6 +47,8 @@ export function SubscribeForm({
   source?: string;
   onSuccess?: () => void;
   autoFocus?: boolean;
+  /** Also ask for a first name (sent to Mailchimp as FNAME). */
+  withName?: boolean;
 }) {
   const id = useId();
   const pathname = usePathname();
@@ -40,6 +65,7 @@ export function SubscribeForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: form.get("email"),
+          name: form.get("name") ?? undefined,
           website: form.get("website"),
           source: source ?? (pathname === "/" ? "home" : pathname.split("/").filter(Boolean)[0] || ""),
         }),
@@ -71,6 +97,24 @@ export function SubscribeForm({
   return (
     <form onSubmit={onSubmit} className="flex w-full max-w-[560px] flex-col gap-2">
       <div className="flex flex-wrap gap-3">
+        {withName ? (
+          <>
+            <label className="sr-only" htmlFor={`${id}-name`}>
+              First name
+            </label>
+            <input
+              id={`${id}-name`}
+              name="name"
+              type="text"
+              autoComplete="given-name"
+              maxLength={60}
+              placeholder="First name"
+              className={`min-h-[52px] w-full rounded-lg bg-white px-4 font-sans text-base text-ink placeholder:text-muted ${
+                dark ? "border-0" : "border border-line"
+              }`}
+            />
+          </>
+        ) : null}
         <label className="sr-only" htmlFor={`${id}-email`}>
           Email address
         </label>
