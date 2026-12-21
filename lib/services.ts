@@ -112,7 +112,7 @@ export const services: Service[] = [
       { question: "How do I send you receipts?", answer: "Snap a photo in the Dext app or forward email receipts to your unique Dext address. We handle extraction, categorisation and matching." },
       { question: "How often will my books be updated?", answer: "Weekly or monthly, depending on your needs. We agree the schedule during onboarding." },
     ],
-    pricing: { from: "Priced to your needs", text: "We bill based on your needs and the work it takes to put your books in order, agreed after a 30-minute onboarding call and a short needs assessment." },
+    pricing: { from: "From £150 a month", text: "Bookkeeping is included in every monthly plan, from Essential at £150 a month (about 50 transactions and 1 bank account) up to Premium for 300+ transactions. A one-off onboarding fee sets you up." },
     images: { ...img("bookkeeping"), heroAlt: "Hands sorting receipts and invoices next to a calculator", beforeAlt: "Person overwhelmed and covered in sticky notes", afterAlt: "Smiling shop owner using a tablet till" },
   },
   {
@@ -171,7 +171,7 @@ export const services: Service[] = [
       { question: "I have missed a deadline. Can you help?", answer: "Yes. We will file as quickly as possible, help you appeal penalties where there is a reasonable excuse, and set up reminders so it does not happen again." },
       { question: "When should I get in touch about my return?", answer: "As early as possible after your year end. Filing early does not mean paying early, but it gives you months to plan for the bill." },
     ],
-    pricing: { from: "Priced to your needs", text: "We bill based on the returns you need and the work it takes to get your taxes in order, agreed after a 30-minute onboarding call and a short needs assessment." },
+    pricing: { from: "From £250", text: "A one-off Self Assessment or CT600 is £250 on books that are already in order; messy records are quoted separately. Annual tax filing is included in the Growth plan from £325 a month." },
     images: { ...img("tax-filing"), heroAlt: "Person using a calculator while reviewing tax paperwork", beforeAlt: "Stressed person with head in hands surrounded by boxes", afterAlt: "Two colleagues sharing a high five at their desk" },
   },
   {
@@ -230,7 +230,7 @@ export const services: Service[] = [
       { question: "Which VAT scheme is right for me?", answer: "It depends on your margins, costs and cash flow. We compare Standard, Flat Rate and Cash Accounting using your actual numbers." },
       { question: "Can you fix errors on past returns?", answer: "Yes. Smaller errors can usually be corrected on your next return; larger ones need a separate disclosure, which we prepare and submit for you." },
     ],
-    pricing: { from: "Priced to your needs", text: "We bill based on your VAT position and the work involved, agreed after a 30-minute onboarding call and a short needs assessment." },
+    pricing: { from: "From £325 a month", text: "VAT returns are included in the Growth plan at £325 a month, alongside your bookkeeping, annual tax filing and year-end accounts." },
     images: { ...img("vat-compliance"), heroAlt: "Customer paying by card at a small shop counter", beforeAlt: "Messy pile of banknotes in different currencies", afterAlt: "Smiling retailer standing beside a tablet till" },
   },
   {
@@ -289,7 +289,7 @@ export const services: Service[] = [
       { question: "Do I need a minimum size of business?", answer: "No. Even small businesses benefit from a simple monthly pack and a cash forecast. We scale the reporting to fit your business." },
       { question: "Can you help me prepare for a bank loan or investment?", answer: "Yes. We prepare forecasts, historical statements and supporting notes in the format lenders and investors expect." },
     ],
-    pricing: { from: "Priced to your needs", text: "We bill based on the reporting you need and how often, agreed after a 30-minute onboarding call and a short needs assessment." },
+    pricing: { from: "From £150 a month", text: "Every plan includes a monthly profit and loss summary from £150 a month. Full management accounts and a cash-flow forecast come with Premium at £595 a month." },
     images: { ...img("financial-reporting"), heroAlt: "Laptop displaying a financial analytics dashboard", beforeAlt: "Hands counting banknotes", afterAlt: "Team smiling while reviewing a laptop together" },
   },
 ];

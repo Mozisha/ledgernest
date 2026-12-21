@@ -208,7 +208,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <p className="mt-4 text-[1rem] leading-relaxed text-muted">{s.pricing.text}</p>
             <div className="mt-auto flex flex-col gap-3 pt-10">
               <ButtonLink href="/contact#book" icon={<ArrowRight className="h-4 w-4" />}>
-                Book a session to get a quote
+                Book a session
               </ButtonLink>
             </div>
           </Reveal>
