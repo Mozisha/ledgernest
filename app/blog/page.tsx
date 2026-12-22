@@ -1,5 +1,6 @@
 import { Search } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { NewsletterBand } from "@/components/blog/NewsletterBand";
@@ -38,7 +39,23 @@ export default function BlogsPage(props: PageProps<"/blog">) {
 
 function Header({ children, published, topicCount }: { children?: React.ReactNode; published?: number; topicCount?: number }) {
   return (
-    <section className="on-dark bg-nest-950 px-5 pb-12 pt-32 text-ivory md:px-14 md:pb-16 md:pt-40">
+    <section className="on-dark relative isolate overflow-hidden bg-nest-950 px-5 pb-12 pt-32 text-ivory md:px-14 md:pb-20 md:pt-48">
+      {/* The photo, shaded like the other pages' heroes: dark behind the text, clear on the right. */}
+      <div className="absolute inset-0 -z-20 animate-hero-zoom">
+        <Image
+          src="/images/blog-hero.jpg"
+          alt="An adviser talking a client through their figures at a laptop"
+          fill
+          preload
+          fetchPriority="high"
+          sizes="100vw"
+          className="object-cover"
+        />
+      </div>
+      <div className="absolute inset-0 -z-10 bg-nest-950/70 md:hidden" />
+      <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-nest-950/95 from-0% via-nest-950/75 via-50% to-nest-950/10 to-90% md:block" />
+      <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-nest-950/50 to-transparent" />
+
       <div className="mb-3 font-sans text-[13px] font-semibold uppercase tracking-[.14em] text-accent-light">
         The blog
       </div>
