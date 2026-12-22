@@ -38,7 +38,7 @@ export function CardCarousel({ children, label }: { children: React.ReactNode; l
   };
 
   const arrow =
-    `${pages === 1 ? "invisible" : ""} hidden md:flex h-9 w-9 flex-none items-center justify-center rounded-full border border-line bg-white text-ink shadow-sm transition hover:border-outline hover:bg-nest-900 hover:text-ivory disabled:pointer-events-none disabled:opacity-30`;
+    `${pages === 1 ? "md:hidden" : "md:flex"} hidden h-9 w-9 flex-none items-center justify-center rounded-full border border-line bg-white text-ink shadow-sm transition hover:border-outline hover:bg-nest-900 hover:text-ivory disabled:pointer-events-none disabled:opacity-30`;
 
   return (
     <div role="region" aria-roledescription="carousel" aria-label={label}>
@@ -49,7 +49,9 @@ export function CardCarousel({ children, label }: { children: React.ReactNode; l
         <div
           ref={track}
           onScroll={measure}
-          className={`-my-4 flex flex-1 [justify-content:safe_center] snap-x snap-mandatory overflow-x-auto scroll-smooth py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
+          // Cards start at the left edge, in line with the heading above, however few there are.
+          // (-mx-2 cancels the cards' own side padding when there are no arrows beside them.)
+          className={`-my-4 flex flex-1 ${pages === 1 ? "-mx-2" : ""} snap-x snap-mandatory overflow-x-auto scroll-smooth py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
         >
           {items.map((child, i) => (
             <div key={i} className="w-[78%] flex-none snap-start px-2 sm:w-1/2 lg:w-1/3 xl:w-1/4">
