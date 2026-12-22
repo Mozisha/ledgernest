@@ -1,34 +1,52 @@
 import "server-only";
+import nodemailer, { type Transporter } from "nodemailer";
 
-// Minimal transactional email through Resend's HTTP API (https://resend.com).
-// Needs RESEND_API_KEY; the "from" address must be on a domain verified in Resend.
-// Without a key, emails are skipped and logged, so nothing else breaks.
+// Transactional email (new-comment alerts) sent through the firm's own mailbox over SMTP, the same way an
+// email app sends. Defaults suit Namecheap Private Email, which hosts info@ledgernest.co.uk, so no DNS changes
+// are needed. Needs SMTP_USER and SMTP_PASSWORD; without them, emails are skipped and logged, so nothing breaks.
+
+const user = () => process.env.SMTP_USER || "";
+const password = () => process.env.SMTP_PASSWORD || "";
 
 export function emailConfigured() {
-  return !!process.env.RESEND_API_KEY;
+  return !!(user() && password());
+}
+
+let transport: Transporter | null = null;
+function getTransport() {
+  if (!transport) {
+    const port = Number(process.env.SMTP_PORT || 465);
+    transport = nodemailer.createTransport({
+      host: process.env.SMTP_HOST || "mail.privateemail.com",
+      port,
+      secure: port === 465, // 465: TLS from the start; 587: upgraded with STARTTLS
+      auth: { user: user(), pass: password() },
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
+    });
+  }
+  return transport;
 }
 
 export async function sendEmail(msg: { to: string[]; subject: string; text: string; html: string; replyTo?: string }) {
-  const key = process.env.RESEND_API_KEY;
-  if (!key) {
-    console.info("[email] RESEND_API_KEY not set; skipped:", msg.subject);
+  if (!emailConfigured()) {
+    console.info("[email] SMTP_USER / SMTP_PASSWORD not set; skipped:", msg.subject);
     return false;
   }
-  const from = process.env.EMAIL_FROM || "LedgerNest blog <onboarding@resend.dev>";
   try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: msg.to, subject: msg.subject, text: msg.text, html: msg.html, reply_to: msg.replyTo }),
-      signal: AbortSignal.timeout(10_000),
+    await getTransport().sendMail({
+      // The sender must be the mailbox itself (or one of its aliases), or the mail server refuses it.
+      from: process.env.EMAIL_FROM || `LedgerNest blog <${user()}>`,
+      to: msg.to,
+      replyTo: msg.replyTo,
+      subject: msg.subject,
+      text: msg.text,
+      html: msg.html,
     });
-    if (!res.ok) {
-      console.error("[email] send failed:", res.status, (await res.text()).slice(0, 300));
-      return false;
-    }
     return true;
   } catch (err) {
-    console.error("[email] send failed:", err);
+    console.error("[email] send failed:", err instanceof Error ? err.message : err);
     return false;
   }
 }

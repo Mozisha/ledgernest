@@ -78,7 +78,7 @@ leaves out its "Latest from the blog" row.
 
 1. Copy `.env.example` to `.env.local` and fill it in (the comments in the file say where each value comes from).
    In Vercel: **Storage → Create Database → Neon** (free) and **Storage → Create → Blob** (public), connected to
-   the project, add `DATABASE_URL` and `BLOB_READ_WRITE_TOKEN`. Add the admin, session, Mailchimp and Resend values
+   the project, add `DATABASE_URL` and `BLOB_READ_WRITE_TOKEN`. Add the admin, session, Mailchimp and SMTP email values
    under **Settings → Environment Variables**.
 2. `npm run db:setup` creates the tables, the starting topics and one draft post.
 3. Sign in at `/admin` to write, publish, manage topics and approve comments.
