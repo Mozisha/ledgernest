@@ -7,7 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { NewsletterBand } from "@/components/blog/NewsletterBand";
-import { PostGrid } from "@/components/blog/PostCard";
+import { FeaturedPostCard, PostGrid } from "@/components/blog/PostCard";
 import { Select } from "@/components/blog/Select";
 import { sortOptions, type SortKey } from "@/lib/blog/post-types";
 import { allPublished, getPublishedTags, listPublishedPosts } from "@/lib/server/public-posts";
@@ -137,6 +137,9 @@ async function Results({ searchParams }: { searchParams: PageProps<"/blog">["sea
   };
 
   const filtered = !!(filters.q || filters.topic || filters.tag);
+  // The featured post leads the unfiltered first page as a large card, and isn't repeated in the grid below it.
+  const featured = !filtered && filters.page === 1 ? (all.find((p) => p.featured && !p.externalUrl) ?? null) : null;
+  const gridPosts = featured ? r.posts.filter((p) => p.id !== featured.id) : r.posts;
   const pill = (on: boolean) =>
     `inline-flex min-h-10 items-center whitespace-nowrap rounded-full border px-4 font-sans text-sm font-semibold transition-colors ${
       on ? "border-nest-900 bg-nest-900 text-ivory hover:no-underline" : "border-line bg-white text-ink hover:border-outline hover:no-underline"
@@ -240,7 +243,14 @@ async function Results({ searchParams }: { searchParams: PageProps<"/blog">["sea
             </Link>
           </div>
         ) : (
-          <PostGrid posts={r.posts} />
+          <>
+            {featured ? (
+              <div className="mb-6">
+                <FeaturedPostCard post={featured} label="Featured" />
+              </div>
+            ) : null}
+            {gridPosts.length ? <PostGrid posts={gridPosts} /> : null}
+          </>
         )}
 
         {r.pages > 1 ? (

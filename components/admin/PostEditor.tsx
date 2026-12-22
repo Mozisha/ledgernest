@@ -303,7 +303,7 @@ export function PostEditor({
 
             <label className="mt-4 flex items-start gap-2.5 text-sm">
               <input type="checkbox" checked={form.featured} onChange={(e) => set("featured", e.target.checked)} className="mt-0.5 h-5 w-5 accent-nest-800" />
-              <span><strong>Feature on the home page</strong><br /><span className="text-muted">Shows as “This week”. Only one post at a time.</span></span>
+              <span><strong>Feature this post</strong><br /><span className="text-muted">Shown as a large card at the top of the blog and first on the home page. Only one post at a time.</span></span>
             </label>
 
             <label className="mt-4 flex items-start gap-2.5 text-sm">

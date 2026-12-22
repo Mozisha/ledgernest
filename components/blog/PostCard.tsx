@@ -96,14 +96,15 @@ function Tags({ tags }: { tags: string[] }) {
 }
 
 /** Compact, minimal card: small picture, topic, title, two-line summary, date and reading time. */
-export function PostCard({ post }: { post: PostSummary }) {
+export function PostCard({ post, featuredBadge = false }: { post: PostSummary; featuredBadge?: boolean }) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden border border-line bg-white transition-colors duration-200 hover:border-outline rounded-xl">
       <div className="aspect-[16/9] overflow-hidden">
         <Cover post={post} />
       </div>
       <div className="flex flex-1 flex-col p-4">
-        <div className="mb-1.5 font-sans text-[11px] font-semibold uppercase tracking-[.08em] text-nest-800">
+        <div className="mb-1.5 flex items-center gap-2 font-sans text-[11px] font-semibold uppercase tracking-[.08em] text-nest-800">
+          {featuredBadge ? <span className="rounded-full bg-nest-800 px-2 py-0.5 text-[10px] text-white">Featured</span> : null}
           {post.topicName ?? "Blog"}
         </div>
         <h3 className="m-0 line-clamp-2 font-display text-[16px] font-semibold leading-[1.3]">
@@ -124,7 +125,7 @@ export function PostCard({ post }: { post: PostSummary }) {
   );
 }
 
-/** Wide card for the newest post: large cover beside the text. */
+/** Wide card for the featured post: large cover beside the text. */
 export function FeaturedPostCard({ post, label = "Latest" }: { post: PostSummary; label?: string }) {
   return (
     <article className="group relative grid overflow-hidden border border-line bg-white md:grid-cols-[1.25fr_1fr] rounded-xl">

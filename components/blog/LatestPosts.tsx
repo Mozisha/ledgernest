@@ -5,9 +5,11 @@ import { PostCard } from "@/components/blog/PostCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { allPublished } from "@/lib/server/public-posts";
 
-/** The newest blog posts as a slider on the home page. Left out until something is published. */
+/** The newest blog posts as a slider on the home page, featured post first. Left out until something is published. */
 export async function LatestPosts() {
-  const posts = (await allPublished()).slice(0, 12);
+  const all = await allPublished();
+  const featured = all.find((p) => p.featured && !p.externalUrl);
+  const posts = (featured ? [featured, ...all.filter((p) => p.id !== featured.id)] : all).slice(0, 12);
   if (!posts.length) return null;
   return (
     <section className="py-16 sm:py-28">
@@ -31,7 +33,7 @@ export async function LatestPosts() {
         <div className="mt-8 sm:mt-12">
           <CardCarousel label="Latest articles">
             {posts.map((p) => (
-              <PostCard key={p.id} post={p} />
+              <PostCard key={p.id} post={p} featuredBadge={p.id === featured?.id} />
             ))}
           </CardCarousel>
         </div>
