@@ -14,6 +14,7 @@ import { AudienceGallery } from "@/components/AudienceGallery";
 import { ClientLogos } from "@/components/ClientLogos";
 import { ToolLogos } from "@/components/ToolLogos";
 import { GoogleReviewLinks } from "@/components/GoogleReviewLinks";
+import { Testimonials } from "@/components/Testimonials";
 import { LatestPosts } from "@/components/blog/LatestPosts";
 
 /** Little brick bar charts above the figures: growth for "100%", a shrinking wait for "<24h". */
@@ -174,17 +175,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonial */}
+      {/* Testimonials */}
       <section className="py-16 sm:py-28">
-        <Reveal className="container-x mx-auto max-w-4xl text-center">
-          <blockquote className="display text-[1.35rem] leading-snug text-nest-900 sm:text-[2.3rem]">
-            &ldquo;Professional, personalised accounting solutions. Their support has been a vital part of our continued
-            growth and success.&rdquo;
-          </blockquote>
-          <p className="mt-8 text-[1rem] text-nest-900">Gladys Williams</p>
-          <p className="text-[0.9rem] text-muted">Founder, Nessa Cleaning Services</p>
-          <GoogleReviewLinks className="mt-10" />
-        </Reveal>
+        <div className="container-x">
+          <Reveal>
+            <Testimonials />
+          </Reveal>
+          <GoogleReviewLinks className="mt-12" />
+        </div>
       </section>
 
       <LatestPosts />
