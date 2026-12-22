@@ -35,11 +35,12 @@ export async function AdminBar({ email }: { email: string }) {
               </span>
             ) : null}
           </Link>
+          <Link href="/admin/account" className="text-ivory">Account</Link>
           <Link href="/" target="_blank" className="text-accent-light">View site ↗</Link>
         </nav>
       </div>
       <div className="flex items-center gap-4 text-sm">
-        <span className="text-ivory/70">{email}</span>
+        <Link href="/admin/account" className="text-ivory/70" title="Account and password">{email}</Link>
         <form action={logout}>
           <button type="submit" className="min-h-10 border border-ivory/40 px-3 text-ivory rounded-lg">Sign out</button>
         </form>

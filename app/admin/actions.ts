@@ -1,11 +1,24 @@
 "use server";
 
 import { revalidatePath, revalidateTag } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { CommentStatus } from "@/lib/blog/comment-types";
 import type { PostInput, PostStatus } from "@/lib/blog/post-types";
 import { adminReply, COMMENTS_TAG, deleteComment, setCommentStatus } from "@/lib/server/comments";
-import { checkCredentials, createSession, destroySession, requireAdmin } from "@/lib/server/auth";
+import {
+  checkCredentials,
+  consumePasswordReset,
+  createPasswordReset,
+  createSession,
+  destroySession,
+  passwordProblem,
+  requireAdmin,
+  resetLinkMinutes,
+  setAdminPassword,
+} from "@/lib/server/auth";
+import { emailConfigured, escapeHtml, sendEmail } from "@/lib/server/email";
+import { site } from "@/lib/site";
 import { createPost, deletePost, updatePost, type FieldErrors } from "@/lib/server/posts";
 import { POSTS_TAG } from "@/lib/server/public-posts";
 import { createTopic, deleteTopic, moveTopic, renameTopic, TOPICS_TAG } from "@/lib/server/topics";
@@ -16,7 +29,14 @@ const refreshSite = () => revalidateTag(POSTS_TAG, { expire: 0 });
 export async function login(_prev: { error: string } | null, form: FormData) {
   const email = String(form.get("email") || "");
   const password = String(form.get("password") || "");
-  if (!checkCredentials(email, password)) {
+  let ok = false;
+  try {
+    ok = await checkCredentials(email, password);
+  } catch (err) {
+    console.error("[admin] login check failed:", err);
+    return { error: "Couldn't check your password right now. Please try again in a minute." };
+  }
+  if (!ok) {
     await new Promise((r) => setTimeout(r, 600)); // slow down guessing
     return { error: "That email and password don't match." };
   }
@@ -28,6 +48,97 @@ export async function login(_prev: { error: string } | null, form: FormData) {
 export async function logout() {
   await destroySession();
   redirect("/admin/login");
+}
+
+/* -------------------------------------------------------------- passwords */
+
+export type PasswordFormState = { error?: string; done?: string } | null;
+
+/**
+ * The address reset links point to: the site being used (so it works on the Vercel address and locally too), but
+ * only if it's one of ours, so a forged Host header can't send an admin a link to someone else's site.
+ */
+async function siteOrigin() {
+  const h = await headers();
+  const host = h.get("x-forwarded-host") || h.get("host") || "";
+  const proto = h.get("x-forwarded-proto") || (host.startsWith("localhost") ? "http" : "https");
+  const ours =
+    host === new URL(site.url).host ||
+    /^localhost(:\d+)?$/.test(host) ||
+    /^127\.0\.0\.1(:\d+)?$/.test(host) ||
+    /^ledgernest[\w-]*\.vercel\.app$/.test(host);
+  return ours ? `${proto}://${host}` : site.url;
+}
+
+/** "Forgot password?": emails a one-time reset link. The answer never says whether the email is an admin's. */
+export async function requestPasswordReset(_prev: PasswordFormState, form: FormData): Promise<PasswordFormState> {
+  const email = String(form.get("email") || "").trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) return { error: "Enter the email address you sign in with." };
+  if (!emailConfigured()) {
+    return { error: "Password reset emails aren't set up on this site yet. Ask your web developer to reset it for you." };
+  }
+  const sent = { done: `If ${email} belongs to an admin, a reset link is on its way. It works once, for ${resetLinkMinutes} minutes. Check your spam folder if it doesn't arrive.` };
+  try {
+    const token = await createPasswordReset(email);
+    if (token) {
+      const link = `${await siteOrigin()}/admin/reset?token=${token}`;
+      await sendEmail({
+        to: [email],
+        subject: `Reset your ${site.name} admin password`,
+        text: `Someone (hopefully you) asked to reset the password for the ${site.name} blog admin.\n\nChoose a new password here (the link works once, for ${resetLinkMinutes} minutes):\n${link}\n\nIf you didn't ask for this, ignore this email; your password hasn't changed.`,
+        html: `<p>Someone (hopefully you) asked to reset the password for the ${escapeHtml(site.name)} blog admin.</p>
+<p><a href="${escapeHtml(link)}" style="display:inline-block;padding:12px 18px;background:#1b5257;color:#fff;border-radius:8px;text-decoration:none;font-weight:600">Choose a new password</a></p>
+<p style="color:#6b6b72">The link works once, for ${resetLinkMinutes} minutes. If you didn't ask for this, ignore this email; your password hasn't changed.</p>`,
+      });
+    } else {
+      await new Promise((r) => setTimeout(r, 400)); // similar timing whether or not an email was sent
+    }
+  } catch (err) {
+    console.error("[admin] reset request failed:", err);
+  }
+  return sent;
+}
+
+/** The page the reset link opens: sets the new password and signs the admin in. */
+export async function resetPassword(_prev: PasswordFormState, form: FormData): Promise<PasswordFormState> {
+  const token = String(form.get("token") || "");
+  const password = String(form.get("password") || "");
+  if (password !== String(form.get("confirm") || "")) return { error: "The two passwords don't match." };
+  const problem = passwordProblem(password);
+  if (problem) return { error: problem };
+  let email: string | null = null;
+  try {
+    email = await consumePasswordReset(token, password);
+  } catch (err) {
+    console.error("[admin] reset failed:", err);
+    return { error: "Couldn't save your new password. Please try again in a minute." };
+  }
+  if (!email) return { error: "This reset link has expired or has already been used. Ask for a new one." };
+  await createSession(email);
+  redirect("/admin?password=reset");
+}
+
+/** Change password, for a signed-in admin. Other devices are signed out; this one stays signed in. */
+export async function changePassword(_prev: PasswordFormState, form: FormData): Promise<PasswordFormState> {
+  const admin = await requireAdmin();
+  const current = String(form.get("current") || "");
+  const password = String(form.get("password") || "");
+  if (password !== String(form.get("confirm") || "")) return { error: "The two new passwords don't match." };
+  const problem = passwordProblem(password, admin.email);
+  if (problem) return { error: problem };
+  if (password === current) return { error: "Choose a password different from your current one." };
+  try {
+    if (!(await checkCredentials(admin.email, current))) {
+      await new Promise((r) => setTimeout(r, 600));
+      return { error: "Your current password isn't right." };
+    }
+    await setAdminPassword(admin.email, password);
+    await createSession(admin.email);
+  } catch (err) {
+    console.error("[admin] password change failed:", err);
+    return { error: "Couldn't save your new password. Please try again in a minute." };
+  }
+  return { done: "Password changed. You've been signed out on your other devices." };
 }
 
 export type SaveResult =

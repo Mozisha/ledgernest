@@ -85,3 +85,22 @@ CREATE TABLE IF NOT EXISTS comments (
 CREATE INDEX IF NOT EXISTS comments_post_idx ON comments (post_id, status, created_at);
 CREATE INDEX IF NOT EXISTS comments_status_idx ON comments (status, created_at DESC);
 CREATE INDEX IF NOT EXISTS comments_ip_idx ON comments (ip_hash, created_at DESC);
+
+-- Admin passwords set from the site (change password / forgot password). An admin without a row here signs in
+-- with ADMIN_PASSWORD from the environment; once they set a password, this row takes over. Delete the row to go
+-- back to the environment password.
+CREATE TABLE IF NOT EXISTS admin_passwords (
+  email          TEXT PRIMARY KEY,
+  password_hash  TEXT NOT NULL,              -- scrypt$<salt>$<hash>, both base64url
+  changed_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- One-time password reset links. Only a SHA-256 of the token is stored, so a database leak can't be used to reset.
+CREATE TABLE IF NOT EXISTS password_resets (
+  token_hash  TEXT PRIMARY KEY,
+  email       TEXT NOT NULL,
+  expires_at  TIMESTAMPTZ NOT NULL,
+  used_at     TIMESTAMPTZ,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS password_resets_email_idx ON password_resets (email, created_at);

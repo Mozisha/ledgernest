@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
 import { useActionState, useState } from "react";
 import { login } from "@/app/admin/actions";
@@ -15,7 +16,10 @@ export function LoginForm() {
         <input id="email" name="email" type="email" autoComplete="username" required className={field} />
       </div>
       <div>
-        <label htmlFor="password" className="mb-1.5 block text-sm font-semibold">Password</label>
+        <div className="mb-1.5 flex items-baseline justify-between gap-3">
+          <label htmlFor="password" className="block text-sm font-semibold">Password</label>
+          <Link href="/admin/forgot" className="text-sm">Forgot password?</Link>
+        </div>
         <div className="relative">
           <input
             id="password"
@@ -40,7 +44,7 @@ export function LoginForm() {
       {state?.error ? (
         <p role="alert" className="m-0 text-sm font-semibold text-red-800">{state.error}</p>
       ) : null}
-      <button type="submit" disabled={pending} className="min-h-12 w-full bg-ink font-semibold text-ivory disabled:opacity-70 rounded-lg">
+      <button type="submit" disabled={pending} className="min-h-12 w-full rounded-lg bg-nest-900 font-semibold text-ivory transition-colors hover:bg-nest-800 disabled:opacity-70">
         {pending ? "Signing in…" : "Sign in"}
       </button>
     </form>

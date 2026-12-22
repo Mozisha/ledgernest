@@ -83,6 +83,12 @@ leaves out its "Latest from the blog" row.
 2. `npm run db:setup` creates the tables, the starting topics and one draft post.
 3. Sign in at `/admin` to write, publish, manage topics and approve comments.
 
+**Admin passwords.** Each admin first signs in with `ADMIN_PASSWORD` from the environment. They can then change it
+at `/admin/account`, or use "Forgot password?" on the sign-in page to get a one-time reset link by email (needs the
+SMTP settings). A password set on the site is stored hashed in the `admin_passwords` table and replaces the
+environment one; changing or resetting it signs that admin out on their other devices. If an admin is ever locked
+out and email isn't working, delete their row from `admin_passwords` and the environment password works again.
+
 ### Where things live
 
 | Part | Files |
