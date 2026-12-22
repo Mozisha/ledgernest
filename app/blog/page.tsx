@@ -1,5 +1,8 @@
 import { Search } from "lucide-react";
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, ids, pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -12,16 +15,34 @@ import { getTopics } from "@/lib/server/topics";
 import { findTopic } from "@/lib/blog/topics";
 import { BlogsBodySkeleton } from "@/components/blog/Skeleton";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Blog",
   description:
     "Financial updates, tax deadlines and practical guides for small businesses in the UK and Ireland, from LedgerNest.",
-  alternates: { canonical: "/blog" },
-};
+  path: "/blog",
+  image: "/images/blog-hero-office.jpg",
+  imageAlt: "A woman working through financial documents at her computer in a bright office",
+  keywords: ["small business tax blog", "UK tax deadlines", "VAT news", "bookkeeping tips", "Irish tax updates"],
+});
 
 export default function BlogsPage(props: PageProps<"/blog">) {
   return (
-    <main className="text-[16px] md:text-[17px] leading-normal">
+    <div className="text-[16px] md:text-[17px] leading-normal">
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Blog",
+            name: `${site.name} blog`,
+            description: String(metadata.description),
+            url: `${site.url}/blog`,
+            inLanguage: "en-GB",
+            publisher: { "@id": ids.business },
+            isPartOf: { "@id": ids.website },
+          },
+          breadcrumbSchema([["Blog", "/blog"]]),
+        ]}
+      />
         <Suspense
           fallback={
             <>
@@ -33,7 +54,7 @@ export default function BlogsPage(props: PageProps<"/blog">) {
           <Results searchParams={props.searchParams} />
         </Suspense>
       <NewsletterBand />
-    </main>
+    </div>
   );
 }
 

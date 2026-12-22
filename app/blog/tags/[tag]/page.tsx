@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostGrid } from "@/components/blog/PostCard";
@@ -21,17 +23,32 @@ async function load(raw: string) {
 
 export async function generateMetadata({ params }: PageProps<"/blog/tags/[tag]">): Promise<Metadata> {
   const { tag } = await load((await params).tag);
-  return {
-    title: `#${tag}`,
-    description: `Articles tagged ${tag}, from LedgerNest.`,
-    alternates: { canonical: `/blog/tags/${tag}` },
-  };
+  return pageMetadata({
+    title: `${tag} articles`,
+    description: `Articles about ${tag.toLowerCase()} for small businesses in the UK and Ireland, from LedgerNest.`,
+    path: `/blog/tags/${encodeURIComponent(tag)}`,
+    image: "/images/blog-hero-office.jpg",
+    keywords: [tag],
+  });
 }
 
 export default async function TagPage({ params }: PageProps<"/blog/tags/[tag]">) {
   const { tag, posts, total } = await load((await params).tag);
   return (
-    <main className="text-[16px] md:text-[17px] leading-normal">
+    <div className="text-[16px] md:text-[17px] leading-normal">
+      <JsonLd
+        data={[
+          webPageSchema("CollectionPage", {
+            name: `${tag} articles`,
+            description: `Articles tagged ${tag}, from LedgerNest.`,
+            path: `/blog/tags/${encodeURIComponent(tag)}`,
+          }),
+          breadcrumbSchema([
+            ["Blog", "/blog"],
+            [tag, `/blog/tags/${encodeURIComponent(tag)}`],
+          ]),
+        ]}
+      />
       <BlogTopBand />
         <section className="px-5 pb-14 pt-12 md:px-14 md:pt-20">
           <Link href="/blog" className="mb-3 inline-block font-sans text-[13px] font-semibold uppercase tracking-[.12em] text-nest-800">
@@ -46,6 +63,6 @@ export default async function TagPage({ params }: PageProps<"/blog/tags/[tag]">)
           <PostGrid posts={posts} />
         </section>
       <NewsletterBand />
-    </main>
+    </div>
   );
 }

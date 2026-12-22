@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
@@ -12,16 +15,33 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { services } from "@/lib/services";
 import { BrickDivider } from "@/components/BrickDivider";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
     "Bookkeeping, tax preparation and filing, VAT registration and compliance, and financial reporting for small businesses in the UK and Ireland.",
-  alternates: { canonical: "/services" },
-};
+  path: "/services",
+  image: "/images/bookkeeping-hero.jpg",
+  imageAlt: "Hands sorting receipts and invoices next to a calculator",
+  keywords: ["accounting services", "bookkeeping", "tax filing", "VAT compliance", "financial reporting", "small business accountant"],
+});
 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "LedgerNest services",
+            itemListElement: services.map((s, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: s.title,
+              url: `${site.url}/services/${s.slug}`,
+            })),
+          },
+          breadcrumbSchema([["Services", "/services"]]),
+        ]} />
       <PageHero
         title={
           <>

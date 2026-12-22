@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, faqSchema, pageMetadata, serviceDescriptions, serviceKeywords, serviceSchema } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,12 +29,14 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
-  return {
+  return pageMetadata({
     title: service.title,
-    description: service.intro,
-    alternates: { canonical: `/services/${slug}` },
-    openGraph: { images: [{ url: service.images.hero, alt: service.images.heroAlt }] },
-  };
+    description: serviceDescriptions[slug] ?? service.intro,
+    path: `/services/${slug}`,
+    image: service.images.hero,
+    imageAlt: service.images.heroAlt,
+    keywords: serviceKeywords[slug],
+  });
 }
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
@@ -43,6 +47,16 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
   return (
     <>
+      <JsonLd
+        data={[
+          serviceSchema(s),
+          faqSchema(s.faqs),
+          breadcrumbSchema([
+            ["Services", "/services"],
+            [s.title, `/services/${s.slug}`],
+          ]),
+        ]}
+      />
       <PageHero title={s.heroTitle} intro={s.intro} image={s.images.hero} imageAlt={s.images.heroAlt}>
         <div className="flex flex-col gap-4 sm:flex-row">
           <ButtonLink href="/contact#book" icon={<ArrowRight className="h-4 w-4" />}>

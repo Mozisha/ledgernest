@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostGrid } from "@/components/blog/PostCard";
@@ -20,11 +22,13 @@ async function load(slug: string) {
 
 export async function generateMetadata({ params }: PageProps<"/blog/topics/[topic]">): Promise<Metadata> {
   const t = await load((await params).topic);
-  return {
-    title: t.name,
-    description: `Articles on ${t.name.toLowerCase()} for small businesses, from LedgerNest.`,
-    alternates: { canonical: `/blog/topics/${t.slug}` },
-  };
+  return pageMetadata({
+    title: `${t.name} articles`,
+    description: `Articles and guides on ${t.name.toLowerCase()} for small businesses in the UK and Ireland, from LedgerNest.`,
+    path: `/blog/topics/${t.slug}`,
+    image: "/images/blog-hero-office.jpg",
+    keywords: [t.name, `${t.name} guides`, `${t.name} small business`],
+  });
 }
 
 export default async function TopicPage({ params }: PageProps<"/blog/topics/[topic]">) {
@@ -32,7 +36,20 @@ export default async function TopicPage({ params }: PageProps<"/blog/topics/[top
   const { posts, total } = await listPublishedPosts({ topic: t.slug, perPage: 100 });
 
   return (
-    <main className="text-[16px] md:text-[17px] leading-normal">
+    <div className="text-[16px] md:text-[17px] leading-normal">
+      <JsonLd
+        data={[
+          webPageSchema("CollectionPage", {
+            name: `${t.name} articles`,
+            description: `Articles on ${t.name.toLowerCase()} for small businesses, from LedgerNest.`,
+            path: `/blog/topics/${t.slug}`,
+          }),
+          breadcrumbSchema([
+            ["Blog", "/blog"],
+            [t.name, `/blog/topics/${t.slug}`],
+          ]),
+        ]}
+      />
       <BlogTopBand />
         <section className="px-5 pb-14 pt-12 md:px-14 md:pt-20">
           <Link href="/blog" className="mb-3 inline-block font-sans text-[13px] font-semibold uppercase tracking-[.12em] text-nest-800">
@@ -47,6 +64,6 @@ export default async function TopicPage({ params }: PageProps<"/blog/topics/[top
           {posts.length ? <PostGrid posts={posts} /> : <p className="border-t border-line pt-7 text-lg text-muted">Coming soon.</p>}
         </section>
       <NewsletterBand />
-    </main>
+    </div>
   );
 }

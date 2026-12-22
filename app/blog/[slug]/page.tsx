@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, ids, pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { BlogArticle } from "@/components/blog/BlogArticle";
 import { BlogTopBand } from "@/components/blog/BlogTopBand";
@@ -24,23 +26,27 @@ async function load(slug: string) {
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const p = await load((await params).slug);
   const description = p.metaDescription || p.excerpt;
-  return {
+  const base = pageMetadata({
     title: p.title,
+    socialTitle: p.title,
     description,
-    keywords: p.tags,
-    alternates: { canonical: `/blog/${p.slug}` },
+    path: `/blog/${p.slug}`,
+    image: p.coverImage || "/images/blog-hero-office.jpg",
+    imageAlt: p.title,
+    keywords: [...p.tags, ...(p.topicName ? [p.topicName] : [])],
+    type: "article",
+  });
+  return {
+    ...base,
     openGraph: {
+      ...base.openGraph,
       type: "article",
-      title: p.title,
-      description,
-      url: `/blog/${p.slug}`,
       publishedTime: p.publishedAt || undefined,
       modifiedTime: p.updatedAt,
       authors: [site.legalName],
+      section: p.topicName || undefined,
       tags: p.tags,
-      images: p.coverImage ? [{ url: p.coverImage }] : undefined,
     },
-    twitter: { card: "summary_large_image", title: p.title, description },
   };
 }
 
@@ -64,25 +70,31 @@ export default async function BlogPage({ params }: PageProps<"/blog/[slug]">) {
     description: p.metaDescription || p.excerpt,
     url: `${site.url}/blog/${p.slug}`,
     mainEntityOfPage: `${site.url}/blog/${p.slug}`,
-    image: p.coverImage || undefined,
+    image: p.coverImage ? new URL(p.coverImage, site.url).href : undefined,
+    inLanguage: "en-GB",
+    articleSection: p.topicName || undefined,
+    isPartOf: { "@id": ids.website },
     datePublished: p.publishedAt || undefined,
     dateModified: p.updatedAt,
     keywords: p.tags.join(", ") || undefined,
-    author: { "@type": "Organization", name: site.legalName, url: site.url },
+    author: { "@type": "Organization", "@id": ids.business, name: site.legalName, url: site.url },
     publisher: {
       "@type": "Organization",
+      "@id": ids.business,
       name: site.name,
       url: site.url,
       logo: { "@type": "ImageObject", url: `${site.url}/images/logo-gold.png`, width: 1056, height: 309 },
     },
   };
+  const crumbs = breadcrumbSchema([
+    ["Blog", "/blog"],
+    ...(p.topic && p.topicName ? [[p.topicName, `/blog/topics/${p.topic}`] as [string, string]] : []),
+    [p.title, `/blog/${p.slug}`],
+  ]);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={[jsonLd, crumbs]} />
       <BlogTopBand />
       <BlogArticle post={p} related={related} comments={comments} />
     </>

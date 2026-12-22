@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Use",
   description: `The terms that apply when you use the ${site.name} website.`,
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+  keywords: ["terms of use"],
+});
 
 const email = <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>;
 

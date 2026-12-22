@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, pageMetadata, pricingSchema } from "@/lib/seo";
 import { ArrowRight, Check } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -9,18 +11,22 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
 import { onboarding } from "@/lib/onboarding";
 import { annualOffer, gbp, oneOffFiling, plans } from "@/lib/pricing";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Pricing",
   description:
     "Monthly bookkeeping, VAT and tax plans from £150 a month, plus one-off tax filing from £250, for small businesses in the UK and Ireland.",
-  alternates: { canonical: "/pricing" },
-};
+  path: "/pricing",
+  image: "/images/pricing-hero.jpg",
+  imageAlt: "Two people talking over coffee in a bright office",
+  keywords: ["accountant prices UK", "bookkeeping cost per month", "fixed fee accountant", "Self Assessment filing cost", "small business accounting packages"],
+});
 
 const steps = onboarding.map((s, i) => ({ ...s, time: ["~30 min", "After the call", "Schedule & cost", "Sign & start"][i] }));
 
 export default function PricingPage() {
   return (
     <>
+      <JsonLd data={[pricingSchema(), breadcrumbSchema([["Pricing", "/pricing"]])]} />
       <PageHero
         title={
           <>

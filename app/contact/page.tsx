@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 import { ArrowUpRight, CalendarDays, Mail, MessageCircle } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
@@ -9,11 +11,15 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { brandColour } from "@/lib/theme";
 import { siteTheme } from "@/lib/site-theme";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Book a Session",
-  description: "Book a 30-minute onboarding call with LedgerNest, or message us on WhatsApp or email.",
-  alternates: { canonical: "/contact" },
-};
+  description:
+    "Book a free 30-minute onboarding call with LedgerNest, or message us on WhatsApp or email. Bookkeeping, VAT and tax help for UK and Irish small businesses.",
+  path: "/contact",
+  image: "/images/contact-hero.jpg",
+  imageAlt: "Advisor and client discussing figures on a laptop",
+  keywords: ["book an accountant", "free accountant consultation", "contact LedgerNest", "accountant WhatsApp"],
+});
 
 const channels = [
   {
@@ -42,6 +48,10 @@ const channels = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={[
+          webPageSchema("ContactPage", { name: "Book a session with LedgerNest", description: String(metadata.description), path: "/contact" }),
+          breadcrumbSchema([["Book a Session", "/contact"]]),
+        ]} />
       <PageHero
         title={
           <>

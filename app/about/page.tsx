@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink } from "@/components/Button";
@@ -12,12 +14,15 @@ import { site } from "@/lib/site";
 import { BrickDivider } from "@/components/BrickDivider";
 import { PhotoFan } from "@/components/PhotoFan";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
     "LedgerNest was founded in 2025 to make UK and Ireland tax compliance structured, personal and stress-free for small businesses.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+  image: "/images/about-hero.jpg",
+  imageAlt: "Advisory team collaborating around a laptop in an office",
+  keywords: ["about LedgerNest", "UK and Ireland tax advisers", "small business tax partner", "London accountants"],
+});
 
 const glance = [
   ["Founded", String(site.founded)],
@@ -29,6 +34,10 @@ const glance = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={[
+          webPageSchema("AboutPage", { name: "About LedgerNest", description: String(metadata.description), path: "/about" }),
+          breadcrumbSchema([["About", "/about"]]),
+        ]} />
       <PageHero
         title={
           <>

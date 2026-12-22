@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description: `How ${site.legalName} collects, uses and protects your personal information.`,
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+  keywords: ["privacy policy", "UK GDPR"],
+});
 
 const email = <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>;
 
