@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import { logout } from "@/app/admin/actions";
-import { LogoMark } from "@/components/Logo";
 import { commentCounts } from "@/lib/server/comments";
 import { hasDb } from "@/lib/server/db";
 import { site } from "@/lib/site";
@@ -19,9 +19,9 @@ export async function AdminBar({ email }: { email: string }) {
   return (
     <header className="flex flex-wrap items-center justify-between gap-3 bg-ink px-5 py-3 text-ivory md:px-8">
       <div className="flex flex-wrap items-center gap-5">
-        <Link href="/admin" className="flex items-center gap-2.5 font-display text-xl font-semibold text-ivory">
-          <LogoMark className="h-8 w-8" />
-          {site.name} · Admin
+        <Link href="/admin" aria-label={`${site.name} admin`} className="flex items-center gap-3 font-display text-xl font-semibold text-ivory hover:no-underline">
+          <Image src="/images/logo-gold.png" alt="" width={1056} height={309} className="h-9 w-auto" />
+          <span className="border-l border-ivory/25 pl-3">Admin</span>
         </Link>
         <nav aria-label="Admin" className="flex items-center gap-4 text-sm">
           <Link href="/admin" className="text-ivory">Posts</Link>
