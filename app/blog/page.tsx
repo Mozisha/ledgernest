@@ -45,7 +45,7 @@ function Header({ children, published, topicCount }: { children?: React.ReactNod
           (https://unsplash.com/photos/G90H3ylKC7E), free under the Unsplash License. */}
       <div className="absolute inset-0 -z-20 animate-hero-zoom">
         <Image
-          src="/images/blog-hero.jpg"
+          src="/images/blog-hero-office.jpg"
           alt="A woman working through financial documents at her computer in a bright office"
           fill
           preload
