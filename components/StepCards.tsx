@@ -60,7 +60,7 @@ const chat = [
   { mine: true, text: "Hi, I'm a sole trader and my receipts are a mess 😅" },
   { mine: false, text: "No problem, that's what we're here for. Which software do you use?" },
   { mine: true, text: "Just spreadsheets at the moment." },
-  { mine: false, text: "Great, let's book a 30-minute call and map it out." },
+  { mine: false, text: "Great, let's book a 10-minute call and map it out." },
 ];
 
 function CallVisual({ active }: { active: boolean }) {

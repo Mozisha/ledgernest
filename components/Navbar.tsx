@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
+import { SelfAssessmentBanner } from "./SelfAssessmentBanner";
 import { Icon } from "./Icon";
 import { buttonClass } from "./Button";
 import { nav, site, whatsappLink } from "@/lib/site";
@@ -64,12 +65,13 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-700 ease-premium ${
+        className={`fixed inset-x-0 top-0 z-50 print:hidden transition-all duration-700 ease-premium ${
           solid
             ? "bg-nest-950/85 shadow-[0_1px_0_color-mix(in_oklab,var(--color-accent-light)_12%,transparent)] backdrop-blur-xl"
             : "bg-gradient-to-b from-nest-950/60 to-transparent"
         }`}
       >
+        <SelfAssessmentBanner collapsed={solid} />
         <div
           className={`container-x flex items-center justify-between transition-all duration-700 ease-premium ${
             scrolled ? "h-[72px]" : "h-[92px]"

@@ -40,6 +40,7 @@ export function SubscribeForm({
   onSuccess,
   autoFocus = false,
   withName = false,
+  submitLabel = "Subscribe",
 }: {
   variant?: Variant;
   placeholder?: string;
@@ -49,6 +50,7 @@ export function SubscribeForm({
   autoFocus?: boolean;
   /** Also ask for a first name (sent to Mailchimp as FNAME). */
   withName?: boolean;
+  submitLabel?: string;
 }) {
   const id = useId();
   const pathname = usePathname();
@@ -139,7 +141,7 @@ export function SubscribeForm({
             dark ? "bg-nest-800 text-white transition-colors hover:bg-ivory hover:text-ink" : "bg-nest-900 text-ivory transition-colors hover:bg-nest-800"
           }`}
         >
-          {status === "sending" ? "Sending…" : "Subscribe"}
+          {status === "sending" ? "Sending…" : submitLabel}
         </button>
       </div>
       <p role="status" aria-live="polite" className={`m-0 font-sans text-sm ${dark ? "text-ivory/70" : "text-muted"}`}>

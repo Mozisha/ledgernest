@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/pricing", 0.8],
     ["/contact", 0.8],
     ["/blog", 0.8],
+    ["/self-assessment-checklist", 0.7],
     ["/about", 0.6],
     ["/privacy", 0.2],
     ["/terms", 0.2],

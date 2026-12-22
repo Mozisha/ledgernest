@@ -87,7 +87,7 @@ export const services: Service[] = [
       after: ["Receipts captured and matched within days", "Reconciled books every week or month", "A live view of income, costs and profit", "Year-end ready, every month of the year"],
     },
     process: [
-      { title: "Onboarding call", text: "We map your accounts, software and transaction volume.", time: "~30 min" },
+      { title: "Onboarding call", text: "We map your accounts, software and transaction volume.", time: "~10 min" },
       { title: "Setup & migration", text: "Bank feeds, Dext and your chart of accounts connected.", time: "Week 1" },
       { title: "Catch-up if needed", text: "Historical transactions cleaned up and reconciled.", time: "Weeks 1–3" },
       { title: "Ongoing bookkeeping", text: "Regular reconciliations with a monthly summary in your inbox.", time: "Monthly" },
@@ -145,7 +145,7 @@ export const services: Service[] = [
       after: ["Figures prepared months ahead of the deadline", "Every allowable expense and relief claimed", "Tax bills forecast and planned for", "One team covering HMRC and Revenue"],
     },
     process: [
-      { title: "Onboarding call", text: "We confirm which returns you need and your key dates.", time: "~30 min" },
+      { title: "Onboarding call", text: "We confirm which returns you need and your key dates.", time: "~10 min" },
       { title: "Records review", text: "Books, P60s, interest and other income gathered in one place.", time: "Week 1" },
       { title: "Computation & planning", text: "Tax calculated, reliefs applied and options explained.", time: "Weeks 2–3" },
       { title: "Approve & file", text: "You sign off; we file and confirm your payment dates.", time: "Before deadline" },
@@ -204,7 +204,7 @@ export const services: Service[] = [
       after: ["Registration timed and handled for you", "Returns filed digitally, on schedule", "Every eligible reclaim captured", "A clean, reconciled audit trail"],
     },
     process: [
-      { title: "Onboarding call", text: "We check your turnover, sales mix and where you trade.", time: "~30 min" },
+      { title: "Onboarding call", text: "We check your turnover, sales mix and where you trade.", time: "~10 min" },
       { title: "Register or take over", text: "New registration, or agent access to your existing account.", time: "Week 1" },
       { title: "Reconcile & prepare", text: "VAT on sales and purchases reconciled against your books.", time: "Each period" },
       { title: "Submit & confirm", text: "You approve; we submit and remind you of the payment date.", time: "By deadline" },
@@ -263,7 +263,7 @@ export const services: Service[] = [
       after: ["Monthly profit figures you can trust", "Margins tracked by product or client", "Cash forecast 13 weeks ahead", "Confident hiring and pricing decisions"],
     },
     process: [
-      { title: "Onboarding call", text: "We learn your goals and the decisions ahead of you.", time: "~30 min" },
+      { title: "Onboarding call", text: "We learn your goals and the decisions ahead of you.", time: "~10 min" },
       { title: "KPI workshop", text: "We agree the handful of numbers that drive your business.", time: "Week 1" },
       { title: "Build your pack", text: "Templates, dashboards and forecast built in your software.", time: "Weeks 2–3" },
       { title: "Monthly review", text: "Your pack lands by the 10th working day, then a review call.", time: "Monthly" },

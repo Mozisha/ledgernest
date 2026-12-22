@@ -17,7 +17,7 @@ export async function Footer() {
   const link = "inline-block py-1.5 text-[0.95rem] text-ivory/70 transition-colors hover:text-ivory";
 
   return (
-    <footer className="overflow-hidden bg-nest-950 text-ivory">
+    <footer className="overflow-hidden bg-nest-950 text-ivory print:hidden">
       <div className="container-x pt-16 sm:pt-24 pb-10">
         <div className="grid grid-cols-2 gap-x-6 gap-y-14 border-b border-ivory/10 pb-16 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div className="col-span-2 max-w-sm lg:col-span-1">

@@ -49,7 +49,7 @@ const sections: LegalSection[] = [
           booking.
         </li>
         <li>
-          <strong>Our newsletter:</strong> your email address and, if you give it, your first name.
+          <strong>Our newsletter and free checklist:</strong> your email address and, if you give it, your first name.
         </li>
         <li>
           <strong>Blog comments:</strong> your name, email address and comment. Your name and comment are shown
@@ -80,7 +80,8 @@ const sections: LegalSection[] = [
           To keep our website working and secure, and to improve it, which is in our legitimate interests.
         </li>
         <li>
-          To send our newsletter, because you asked for it. Every email has an unsubscribe link, and you can ask us to
+          To send our newsletter and deadline reminders, because you asked for them (including when you get our free
+          checklist). Every email has an unsubscribe link, and you can ask us to
           remove you at any time.
         </li>
       </ul>

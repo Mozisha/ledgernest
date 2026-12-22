@@ -14,7 +14,7 @@ import { siteTheme } from "@/lib/site-theme";
 export const metadata: Metadata = pageMetadata({
   title: "Book a Session",
   description:
-    "Book a free 30-minute onboarding call with LedgerNest, or message us on WhatsApp or email. Bookkeeping, VAT and tax help for UK and Irish small businesses.",
+    "Book a free 10-minute onboarding call with LedgerNest, or message us on WhatsApp or email. Bookkeeping, VAT and tax help for UK and Irish small businesses.",
   path: "/contact",
   image: "/images/contact-hero.jpg",
   imageAlt: "Advisor and client discussing figures on a laptop",
@@ -39,7 +39,7 @@ const channels = [
   {
     Icon: CalendarDays,
     label: "Book a call",
-    value: "30-minute onboarding call",
+    value: "10-minute onboarding call",
     href: "#book",
     note: "Pick a time in the calendar above",
   },
@@ -58,7 +58,7 @@ export default function ContactPage() {
             Let&rsquo;s get your numbers <em className="text-sheen">sorted.</em>
           </>
         }
-        intro="Pick a time for your 30-minute onboarding call below, or message us on WhatsApp or email. No jargon, no obligation."
+        intro="Pick a time for your 10-minute onboarding call below, or message us on WhatsApp or email. No jargon, no obligation."
         image="/images/contact-hero.jpg"
         imageAlt="Advisor and client discussing figures on a laptop"
       />
@@ -70,7 +70,7 @@ export default function ContactPage() {
             align="center"
             title={
               <>
-                Book your <em>30-minute call.</em>
+                Book your <em>10-minute call.</em>
               </>
             }
             intro="Choose a day and time that suits you. You'll get a confirmation by email straight away."

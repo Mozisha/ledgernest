@@ -21,7 +21,7 @@ export const metadata: Metadata = pageMetadata({
   keywords: ["accountant prices UK", "bookkeeping cost per month", "fixed fee accountant", "Self Assessment filing cost", "small business accounting packages"],
 });
 
-const steps = onboarding.map((s, i) => ({ ...s, time: ["~30 min", "After the call", "Schedule & cost", "Sign & start"][i] }));
+const steps = onboarding.map((s, i) => ({ ...s, time: ["~10 min", "After the call", "Schedule & cost", "Sign & start"][i] }));
 
 export default function PricingPage() {
   return (
