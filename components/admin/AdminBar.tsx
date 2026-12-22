@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { logout } from "@/app/admin/actions";
+import { AdminNav } from "@/components/admin/AdminNav";
+import { buttonClass } from "@/components/Button";
 import { commentCounts } from "@/lib/server/comments";
 import { hasDb } from "@/lib/server/db";
 import { site } from "@/lib/site";
@@ -17,33 +19,31 @@ async function pendingComments() {
 export async function AdminBar({ email }: { email: string }) {
   const pending = await pendingComments();
   return (
-    <header className="flex flex-wrap items-center justify-between gap-3 bg-ink px-5 py-3 text-ivory md:px-8">
-      <div className="flex flex-wrap items-center gap-5">
-        <Link href="/admin" aria-label={`${site.name} admin`} className="flex items-center gap-3 font-display text-xl font-semibold text-ivory hover:no-underline">
-          <Image src="/images/logo-gold.png" alt="" width={1056} height={309} className="h-9 w-auto" />
-          <span className="border-l border-ivory/25 pl-3">Admin</span>
-        </Link>
-        <nav aria-label="Admin" className="flex items-center gap-4 text-sm">
-          <Link href="/admin" className="text-ivory">Posts</Link>
-          <Link href="/admin/topics" className="text-ivory">Topics</Link>
-          <Link href="/admin/comments" className="inline-flex items-center gap-1.5 text-ivory">
-            Comments
-            {pending ? (
-              <span className="rounded-full bg-nest-800 px-1.5 py-px text-[11px] font-semibold leading-4 text-white">
-                {pending}
-                <span className="sr-only"> waiting for approval</span>
-              </span>
-            ) : null}
+    // Styled like the website's navbar: deep brand colour, gold logo, pill links and a gold-accent hairline.
+    <header className="sticky top-0 z-40 bg-nest-950 text-ivory shadow-[0_1px_0_color-mix(in_oklab,var(--color-accent-light)_12%,transparent)]">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4 md:px-8">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-3">
+          <Link href="/admin" aria-label={`${site.name} admin`} className="flex items-center gap-3 hover:no-underline">
+            <Image src="/images/logo-gold.png" alt="" width={1056} height={309} className="h-10 w-auto sm:h-11" />
+            <span className="rounded-full border border-accent-light/30 px-2.5 py-0.5 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-accent-light">
+              Admin
+            </span>
           </Link>
-          <Link href="/admin/account" className="text-ivory">Account</Link>
-          <Link href="/" target="_blank" className="text-accent-light">View site ↗</Link>
-        </nav>
-      </div>
-      <div className="flex items-center gap-4 text-sm">
-        <Link href="/admin/account" className="text-ivory/70" title="Account and password">{email}</Link>
-        <form action={logout}>
-          <button type="submit" className="min-h-10 border border-ivory/40 px-3 text-ivory rounded-lg">Sign out</button>
-        </form>
+          <AdminNav pending={pending} />
+        </div>
+        <div className="flex items-center gap-3 text-sm">
+          <Link href="/" target="_blank" className="hidden text-ivory/75 hover:text-ivory hover:no-underline sm:inline">
+            View site ↗
+          </Link>
+          <Link href="/admin/account" className="hidden max-w-[220px] truncate text-ivory/60 hover:text-ivory hover:no-underline md:inline" title="Account and password">
+            {email}
+          </Link>
+          <form action={logout}>
+            <button type="submit" className={buttonClass("outline-light", "px-5 py-2.5 text-[0.85rem]")}>
+              Sign out
+            </button>
+          </form>
+        </div>
       </div>
     </header>
   );
