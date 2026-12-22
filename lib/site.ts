@@ -44,8 +44,6 @@ export const nav = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
-export const software = ["Xero", "QuickBooks", "Sage", "FreeAgent", "Dext", "HMRC MTD", "Revenue ROS"];
-
 export function whatsappLink(message = "Hello LedgerNest, I'd like to book a session.") {
   return `https://wa.me/${site.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }

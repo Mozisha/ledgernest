@@ -1,9 +1,10 @@
 import Image from "next/image";
 
-/** The accounting software logos from the client's live site. */
+/** The accounting software logos: from the client's live site, plus Sage's wordmark (via Simple Icons). */
 const tools = [
   { name: "Xero", src: "/images/tool-xero.webp" },
   { name: "QuickBooks", src: "/images/tool-quickbooks.webp" },
+  { name: "Sage", src: "/images/tool-sage.png" },
   { name: "FreshBooks", src: "/images/tool-freshbooks.webp" },
   { name: "Zoho Books", src: "/images/tool-zoho.webp" },
   { name: "MYOB", src: "/images/tool-myob.webp" },

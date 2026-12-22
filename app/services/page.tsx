@@ -7,10 +7,9 @@ import { ButtonLink } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Icon } from "@/components/Icon";
-import { Marquee } from "@/components/Marquee";
+import { ToolLogos } from "@/components/ToolLogos";
 import { CtaBanner } from "@/components/CtaBanner";
 import { services } from "@/lib/services";
-import { software } from "@/lib/site";
 import { BrickDivider } from "@/components/BrickDivider";
 
 export const metadata: Metadata = {
@@ -106,7 +105,7 @@ export default function ServicesPage() {
           />
         </div>
         <div className="mt-8 sm:mt-12">
-          <Marquee items={software} />
+          <ToolLogos />
         </div>
       </section>
 
