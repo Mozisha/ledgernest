@@ -40,11 +40,13 @@ export default function BlogsPage(props: PageProps<"/blog">) {
 function Header({ children, published, topicCount }: { children?: React.ReactNode; published?: number; topicCount?: number }) {
   return (
     <section className="on-dark relative isolate overflow-hidden bg-nest-950 px-5 pb-12 pt-32 text-ivory md:px-14 md:pb-20 md:pt-48">
-      {/* The photo, shaded like the other pages' heroes: dark behind the text, clear on the right. */}
+      {/* The photo, shaded like the other pages' heroes: dark behind the text, clear on the right.
+          Photo: "Young woman focused on computer and documents at office desk", from Unsplash
+          (https://unsplash.com/photos/G90H3ylKC7E), free under the Unsplash License. */}
       <div className="absolute inset-0 -z-20 animate-hero-zoom">
         <Image
           src="/images/blog-hero.jpg"
-          alt="An adviser talking a client through their figures at a laptop"
+          alt="A woman working through financial documents at her computer in a bright office"
           fill
           preload
           fetchPriority="high"
