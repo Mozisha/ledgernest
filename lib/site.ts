@@ -42,7 +42,15 @@ export const nav = [
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
+  { label: "Client upload", href: "/client-upload" },
 ] as const;
+
+/** Dext, where clients send receipts and documents. Nothing is uploaded to or stored on this website. */
+export const dext = {
+  signIn: "https://app.dext.com/login",
+  appStore: "https://apps.apple.com/gb/app/dext-expense-tracker/id418327708",
+  googlePlay: "https://play.google.com/store/apps/details?id=com.receiptbank.android&hl=en_GB",
+};
 
 export function whatsappLink(message = "Hello LedgerNest, I'd like to book a session.") {
   return `https://wa.me/${site.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;

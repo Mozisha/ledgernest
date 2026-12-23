@@ -96,7 +96,8 @@ export function Navbar() {
 
                 if (item.href !== "/services") {
                   return (
-                    <li key={item.href} className="relative isolate">
+                    // "Client upload" only fits beside the other links from xl; below that it's in the phone menu and footer.
+                    <li key={item.href} className={`relative isolate ${item.href === "/client-upload" ? "hidden xl:block" : ""}`}>
                       <Link href={item.href} aria-current={active ? "page" : undefined} className={pill}>
                         {highlight}
                         {item.label}
