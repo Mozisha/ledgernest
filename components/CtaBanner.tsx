@@ -10,7 +10,7 @@ export function CtaBanner({
       Ready to swap spreadsheet stress for <em className="text-sheen">clear numbers?</em>
     </>
   ),
-  text = "A 10-minute call to understand your business, then pricing that fits your needs.",
+  text = "A free 10-minute call to understand your business, then pricing that fits your needs.",
 }: {
   title?: React.ReactNode;
   text?: string;

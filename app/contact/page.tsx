@@ -39,7 +39,7 @@ const channels = [
   {
     Icon: CalendarDays,
     label: "Book a call",
-    value: "10-minute onboarding call",
+    value: "Free 10-minute onboarding call",
     href: "#book",
     note: "Pick a time in the calendar above",
   },
@@ -58,7 +58,7 @@ export default function ContactPage() {
             Let&rsquo;s get your numbers <em className="text-sheen">sorted.</em>
           </>
         }
-        intro="Pick a time for your 10-minute onboarding call below, or message us on WhatsApp or email. No jargon, no obligation."
+        intro="Pick a time for your free 10-minute onboarding call below, or message us on WhatsApp or email. No jargon, no obligation."
         image="/images/contact-hero.jpg"
         imageAlt="Advisor and client discussing figures on a laptop"
       />
@@ -70,7 +70,7 @@ export default function ContactPage() {
             align="center"
             title={
               <>
-                Book your <em>10-minute call.</em>
+                Book your <em>free 10-minute call.</em>
               </>
             }
             intro="Choose a day and time that suits you. You'll get a confirmation by email straight away."

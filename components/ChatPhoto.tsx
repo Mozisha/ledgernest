@@ -58,7 +58,7 @@ export function ChatPhoto() {
             transition={{ duration: 0.45, delay: reduce ? 0 : 2.7, ease: [0.22, 1, 0.36, 1] }}
             className={`max-w-[82%] self-start rounded-2xl rounded-bl-md bg-accent px-3.5 py-2.5 text-nest-950 shadow-lg ${reduce ? "" : "-mt-[38px]"}`}
           >
-            Of course. Let&rsquo;s book a 10-minute call and get it sorted.
+            Of course. Let&rsquo;s book a free 10-minute call and get it sorted.
           </motion.p>
         </div>
       </div>
