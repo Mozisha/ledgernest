@@ -1,3 +1,4 @@
+import { BannerSpace } from "./BannerSpace";
 import Image from "next/image";
 import { Children, Fragment, isValidElement, type CSSProperties, type ReactElement, type ReactNode } from "react";
 
@@ -57,6 +58,7 @@ export function PageHero({
       <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-nest-950/50 to-transparent" />
 
       <div className="container-x pt-36 pb-14 sm:pt-52 sm:pb-28">
+        <BannerSpace />
         <div className="max-w-3xl">
           <h1 className="display text-[1.85rem] leading-[1.1] text-ivory sm:text-[3.1rem] lg:text-[3.6rem]">
             {brickWords(title)}

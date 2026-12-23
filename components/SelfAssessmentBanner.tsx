@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, X } from "lucide-react";
 import { daysToDeadline, selfAssessment } from "@/lib/self-assessment";
 
@@ -15,6 +15,7 @@ const DISMISSED_KEY = "sa-banner-dismissed-2027";
 export function SelfAssessmentBanner({ collapsed }: { collapsed: boolean }) {
   const pathname = usePathname();
   const [days, setDays] = useState<number | null>(null);
+  const bar = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     try {
@@ -24,7 +25,27 @@ export function SelfAssessmentBanner({ collapsed }: { collapsed: boolean }) {
     setDays(daysToDeadline());
   }, []);
 
-  if (days === null || pathname.startsWith(selfAssessment.checklistPath)) return null;
+  const hidden = days === null || pathname.startsWith(selfAssessment.checklistPath);
+
+  // Tell page headers how tall the banner is (its full height, even while folded away on scroll), so they leave room.
+  useEffect(() => {
+    const root = document.documentElement.style;
+    const el = bar.current;
+    if (hidden || !el) {
+      root.setProperty("--sa-banner", "0px");
+      return;
+    }
+    const set = () => root.setProperty("--sa-banner", `${el.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.setProperty("--sa-banner", "0px");
+    };
+  }, [hidden]);
+
+  if (hidden) return null;
 
   const dismiss = () => {
     try {
@@ -41,17 +62,22 @@ export function SelfAssessmentBanner({ collapsed }: { collapsed: boolean }) {
       aria-hidden={collapsed || undefined}
     >
       <div className="overflow-hidden">
-        <div className="bg-accent-light text-nest-950">
+        <div ref={bar} className="bg-accent-light text-nest-950">
           <div className="container-x flex min-h-10 items-center justify-center gap-3 py-2 text-center text-[0.82rem] sm:text-[0.88rem]">
             <p className="m-0">
-              <strong className="font-semibold">Self Assessment deadline: {selfAssessment.deadlineLabel}.</strong>{" "}
+              <strong className="font-semibold">
+                <span className="sm:hidden">Tax return due 31 Jan.</span>
+                <span className="hidden sm:inline">Self Assessment deadline: {selfAssessment.deadlineLabel}.</span>
+              </strong>{" "}
               <span className="hidden sm:inline">{left}. </span>
               <Link
                 href={selfAssessment.checklistPath}
                 tabIndex={collapsed ? -1 : undefined}
                 className="inline-flex items-center gap-1 font-semibold underline underline-offset-4"
               >
-                Get the free document checklist <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                <span className="sm:hidden">Free checklist</span>
+                <span className="hidden sm:inline">Get the free document checklist</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden />
               </Link>
             </p>
             <button

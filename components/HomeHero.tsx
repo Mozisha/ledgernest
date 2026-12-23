@@ -1,3 +1,4 @@
+import { BannerSpace } from "./BannerSpace";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BarChart3, BookOpen, Calculator } from "lucide-react";
@@ -49,6 +50,7 @@ export function HomeHero() {
       <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-nest-950/50 to-transparent" />
 
       <div className="container-x flex flex-1 flex-col justify-center pt-28 sm:pt-32 pb-12">
+        <BannerSpace />
         <div className="max-w-[38rem]">
           <h1 className="display animate-fade-up text-[2.15rem] leading-[1.08] text-ivory [--rise:32px] [animation-delay:150ms] sm:text-[3.4rem] lg:text-[4rem]">
             Bookkeeping &amp; tax services <em className="text-sheen">for small businesses.</em>

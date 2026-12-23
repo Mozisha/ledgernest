@@ -1,3 +1,4 @@
+import { BannerSpace } from "@/components/BannerSpace";
 import { Search } from "lucide-react";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
@@ -61,6 +62,7 @@ export default function BlogsPage(props: PageProps<"/blog">) {
 function Header({ children, published, topicCount }: { children?: React.ReactNode; published?: number; topicCount?: number }) {
   return (
     <section className="on-dark relative isolate overflow-hidden bg-nest-950 px-5 pb-12 pt-32 text-ivory md:px-14 md:pb-20 md:pt-48">
+      <BannerSpace />
       {/* The photo, shaded like the other pages' heroes: dark behind the text, clear on the right.
           Photo: "Young woman focused on computer and documents at office desk", from Unsplash
           (https://unsplash.com/photos/G90H3ylKC7E), free under the Unsplash License. */}

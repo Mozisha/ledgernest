@@ -1,3 +1,4 @@
+import { BannerSpace } from "@/components/BannerSpace";
 import type { ReactNode } from "react";
 
 export type LegalSection = { heading: string; body: ReactNode };
@@ -7,6 +8,7 @@ export function LegalPage({ title, updated, intro, sections }: { title: string; 
   return (
     <>
       <section className="bg-nest-950 pt-32 pb-14 text-ivory sm:pt-40 sm:pb-20">
+        <BannerSpace />
         <div className="container-x max-w-3xl">
           <h1 className="display text-[2.4rem] leading-tight sm:text-[3.4rem]">{title}</h1>
           <p className="mt-4 text-[0.9rem] text-ivory/55">Last updated {updated}</p>

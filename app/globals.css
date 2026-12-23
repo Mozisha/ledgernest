@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+:root {
+  /* Height of the Self Assessment banner above the navbar; set by the banner, 0 when it is hidden. */
+  --sa-banner: 0px;
+}
+
 @theme {
   /* LedgerNest charcoal: the main brand colour, from near-black (950) to mid-grey (600). */
   --color-nest-950: #0b0b0c;
