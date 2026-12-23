@@ -11,7 +11,7 @@ import { site } from "@/lib/site";
 export function BookingCalendar({ brand }: { brand: string }) {
   useEffect(() => {
     (async () => {
-      const cal = await getCalApi({ namespace: "30min" });
+      const cal = await getCalApi({ namespace: "10min" });
       cal("ui", {
         theme: "light",
         hideEventTypeDetails: false,
@@ -23,7 +23,7 @@ export function BookingCalendar({ brand }: { brand: string }) {
 
   return (
     <Cal
-      namespace="30min"
+      namespace="10min"
       calLink={site.booking.calLink}
       style={{ width: "100%", height: "100%", overflow: "scroll" }}
       config={{ layout: "month_view", useSlotsViewOnSmallScreen: "true", theme: "light" }}

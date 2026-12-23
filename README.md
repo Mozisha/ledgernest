@@ -23,7 +23,7 @@ Still to come from the client: company number, registered office and founder Lin
 
 ## Booking and live chat
 
-- **Cal.com:** the Book a Session page embeds `cal.com/ledgernest/30min` (`components/BookingCalendar.tsx`; the link is in `lib/site.ts`). Every "Book a session" button jumps to it (`/contact#book`). The event's title, host profile and booking questions are edited in Cal.com itself.
+- **Cal.com:** the Book a Session page embeds `cal.com/ledgernest/10min` (`components/BookingCalendar.tsx`; the link is in `lib/site.ts`). Every "Book a session" button jumps to it (`/contact#book`). The event's title, host profile and booking questions are edited in Cal.com itself.
 - **Tawk.to:** the live chat bubble shows on every page (`components/TawkChat.tsx`; the IDs are in `lib/site.ts`).
 
 Set `NEXT_PUBLIC_SITE_URL` to the live domain so canonical URLs, the sitemap and robots.txt are correct.
