@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { Logo } from "./Logo";
 import { FooterWordmark } from "./FooterWordmark";
-import { nav, site, whatsappLink } from "@/lib/site";
+import { explore, nav, site, whatsappLink } from "@/lib/site";
 import { services } from "@/lib/services";
 
 /** Cached so the footer stays part of the static shell; the year refreshes whenever the cache does. */
@@ -66,13 +66,9 @@ export async function Footer() {
                 </li>
               ))}
             </ul>
-            <p className={`${heading} mt-10`}>Free tools</p>
+            <p className={`${heading} mt-10`}>Clients &amp; free tools</p>
             <ul className="mt-5 space-y-1">
-              {[
-                { href: "/deadline-checker", label: "Tax deadline checker" },
-                { href: "/vat-threshold-checker", label: "VAT threshold checker" },
-                { href: "/self-assessment-checklist", label: "Self Assessment checklist" },
-              ].map((t) => (
+              {explore.map((t) => (
                 <li key={t.href}>
                   <Link href={t.href} className={link}>
                     <span className="link-underline">{t.label}</span>

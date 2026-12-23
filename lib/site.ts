@@ -42,7 +42,14 @@ export const nav = [
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
-  { label: "Client upload", href: "/client-upload" },
+] as const;
+
+/** The "Explore" dropdown in the navbar (and the footer's tools list): client upload and the free tools. */
+export const explore = [
+  { label: "Client upload", href: "/client-upload", text: "Send us receipts and documents through Dext." },
+  { label: "Tax deadline checker", href: "/deadline-checker", text: "Your next Self Assessment, company and VAT dates." },
+  { label: "VAT threshold checker", href: "/vat-threshold-checker", text: "How close your sales are to registering for VAT." },
+  { label: "Self Assessment checklist", href: "/self-assessment-checklist", text: "Every document to gather for your tax return." },
 ] as const;
 
 /** Dext, where clients send receipts and documents. Nothing is uploaded to or stored on this website. */
