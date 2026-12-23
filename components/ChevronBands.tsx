@@ -33,7 +33,7 @@ const statements = [
   },
   {
     title: "How We Work",
-    body: "Flexible, human support instead of rigid one-size-fits-all packages. Clarity, not complexity.",
+    body: "Our plans are flexible starting points, shaped around you with human support. Clarity, not complexity.",
     colour: "bg-nest-950 text-ivory",
   },
 ]

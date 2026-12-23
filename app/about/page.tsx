@@ -27,7 +27,7 @@ export const metadata: Metadata = pageMetadata({
 const glance = [
   ["Founded", String(site.founded)],
   ["Regions served", "United Kingdom & Ireland"],
-  ["Core focus", "SMBs, startups & freelancers"],
+  ["Core focus", "Small businesses, startups & freelancers"],
   ["Supported tools", "Xero, QuickBooks, Sage, Dext"],
 ];
 
@@ -72,8 +72,8 @@ export default function AboutPage() {
                 microbusinesses felt by tax regulations and reporting requirements.
               </p>
               <p>
-                Rather than offering rigid one-size-fits-all packages, we deliver flexible, human support designed for
-                freelancers, consultants, e-commerce founders and family-run businesses who need clarity, not
+                Our plans are flexible starting points, not fixed packages. We shape them around the human support
+                that freelancers, consultants, e-commerce founders and family-run businesses need: clarity, not
                 complexity.
               </p>
             </Reveal>

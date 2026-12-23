@@ -9,7 +9,7 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { ButtonLink } from "@/components/Button";
 import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
 import { onboarding } from "@/lib/onboarding";
-import { annualOffer, gbp, oneOffFiling, plans } from "@/lib/pricing";
+import { annualOffer, annualPrice, gbp, oneOffFiling, plans } from "@/lib/pricing";
 
 export const metadata: Metadata = pageMetadata({
   title: "Pricing",
@@ -66,6 +66,14 @@ export default function PricingPage() {
                   </p>
                   <p className={`mt-2 text-[0.9rem] ${p.featured ? "text-ivory/70" : "text-muted"}`}>
                     + {gbp(p.onboarding)} onboarding (waived if you pay annually)
+                  </p>
+                  <p
+                    className={`mt-4 rounded-2xl px-4 py-3 text-[0.9rem] ${
+                      p.featured ? "bg-ivory/10 text-ivory" : "bg-cream text-nest-900"
+                    }`}
+                  >
+                    Or <strong>{gbp(annualPrice(p).year)} a year</strong> paid upfront: you save{" "}
+                    <strong>{gbp(annualPrice(p).saving)}</strong> plus the {gbp(p.onboarding)} onboarding fee.
                   </p>
                   <ul className="mt-7 grid gap-3">
                     {p.features.map((f) => (

@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   ...homeMeta,
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Bookkeeping, VAT & Tax Advisory for UK & Ireland SMBs`,
+    default: `${site.name} | Bookkeeping, VAT & Tax Advisory for UK & Irish Small Businesses`,
     template: `%s | ${site.name}`,
   },
   applicationName: site.name,

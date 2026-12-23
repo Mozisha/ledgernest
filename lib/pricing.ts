@@ -65,8 +65,16 @@ export const oneOffFiling = {
 };
 
 export const annualOffer = {
-  discount: "10–15%",
-  text: "Pay for the year upfront and save 10–15% on your plan. We also waive the onboarding fee.",
+  /** Share of the plan price saved by paying for the year upfront. */
+  discount: 0.1,
+  text: "Pay for the year upfront and save 10% on your plan. We also waive the onboarding fee.",
 };
+
+/** A plan's price for a year paid upfront, and how much that saves on paying monthly (onboarding fee not included). */
+export function annualPrice(p: Plan) {
+  const full = p.price * 12;
+  const year = Math.round(full * (1 - annualOffer.discount));
+  return { year, saving: full - year };
+}
 
 export const gbp = (n: number) => `£${n.toLocaleString("en-GB")}`;

@@ -1,13 +1,14 @@
 import Image from "next/image";
 
-/** The accounting software logos: from the client's live site, plus Sage's wordmark (via Simple Icons). */
+/**
+ * The software LedgerNest supports, and only that: Xero, QuickBooks, Sage and Dext. Sage's wordmark is from Simple
+ * Icons; Dext's is the logo from its own website header.
+ */
 const tools = [
   { name: "Xero", src: "/images/tool-xero.webp" },
   { name: "QuickBooks", src: "/images/tool-quickbooks.webp" },
   { name: "Sage", src: "/images/tool-sage.png" },
-  { name: "FreshBooks", src: "/images/tool-freshbooks.webp" },
-  { name: "Zoho Books", src: "/images/tool-zoho.webp" },
-  { name: "MYOB", src: "/images/tool-myob.webp" },
+  { name: "Dext", src: "/images/tool-dext.png" },
 ];
 
 /**
@@ -16,7 +17,7 @@ const tools = [
  */
 export function ToolLogos() {
   // The track slides by half its width, so each half must be wider than any screen to loop seamlessly.
-  const repeated = [...tools, ...tools, ...tools, ...tools];
+  const repeated = Array.from({ length: 6 }, () => tools).flat();
   return (
     <div className="relative overflow-hidden py-3">
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-5 bg-gradient-to-r from-ivory to-transparent sm:w-32" aria-hidden />

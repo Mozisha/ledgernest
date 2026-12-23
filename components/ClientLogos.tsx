@@ -46,10 +46,10 @@ export function ClientLogos() {
         align="center"
         title={
           <>
-            We have worked for several ambitious <em>SMBs like yours.</em>
+            We have worked for several ambitious <em>small businesses like yours.</em>
           </>
         }
-        intro="Join the SMBs that trust us with their books and taxes."
+        intro="Join the small businesses that trust us with their books and taxes."
       />
       <RevealGroup as="ul" className="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-3 sm:mt-12 sm:gap-6" stagger={0.12}>
         {clients.map((c) => (

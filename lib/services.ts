@@ -67,7 +67,7 @@ export const services: Service[] = [
     bullets: ["Finance & chart of accounts setup", "Periodic data capture and entry", "Account reconciliations and reviews"],
     heroTitle: "Books that are always up to date, and always tax-ready.",
     intro:
-      "We take over the day-to-day: bank feeds, receipts, invoices and reconciliations in Xero, QuickBooks, Sage or FreeAgent. You get clean, audit-ready numbers every month without touching a spreadsheet.",
+      "We take over the day-to-day: bank feeds, receipts, invoices and reconciliations in Xero, QuickBooks or Sage. You get clean, audit-ready numbers every month without touching a spreadsheet.",
     stats: [
       ["Weekly", "or monthly reconciliations"],
       ["100%", "cloud & paperless"],
@@ -104,11 +104,11 @@ export const services: Service[] = [
         ["Record keeping: UK sole traders", "5 years after the 31 Jan filing deadline"],
         ["Record keeping: UK companies", "6 years from the end of the financial year"],
         ["Record keeping: Ireland", "6 years"],
-        ["Software we support", "Xero, QuickBooks, Sage, FreeAgent, Dext"],
+        ["Software we support", "Xero, QuickBooks, Sage, Dext"],
       ],
     },
     faqs: [
-      { question: "Do I need to change my accounting software?", answer: "Not usually. We work in Xero, QuickBooks, Sage and FreeAgent. If you are on spreadsheets or desktop software, we will recommend the best cloud option and migrate you." },
+      { question: "Do I need to change my accounting software?", answer: "Not usually. We work in Xero, QuickBooks and Sage. If you are on spreadsheets or desktop software, we will recommend the best cloud option and migrate you." },
       { question: "How do I send you receipts?", answer: "Snap a photo in the Dext app or forward email receipts to your unique Dext address. We handle extraction, categorisation and matching." },
       { question: "How often will my books be updated?", answer: "Weekly or monthly, depending on your needs. We agree the schedule during onboarding." },
     ],

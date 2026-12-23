@@ -41,13 +41,13 @@ export default function Home() {
     <>
       <HomeHero />
 
-      {/* Why SMBs choose LedgerNest, then the niche (in the order of the client's live site) */}
+      {/* Why small businesses choose LedgerNest, then the niche (in the order of the client's live site) */}
       <section className="py-16 sm:py-28">
         <div className="container-x">
           <SectionHeading
             title={
               <>
-                Why SMBs choose <em>LedgerNest.</em>
+                Why small businesses choose <em>LedgerNest.</em>
               </>
             }
           />
