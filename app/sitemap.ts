@@ -14,6 +14,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/contact", 0.8],
     ["/blog", 0.8],
     ["/self-assessment-checklist", 0.7],
+    ["/deadline-checker", 0.7],
+    ["/vat-threshold-checker", 0.7],
     ["/client-upload", 0.4],
     ["/about", 0.6],
     ["/privacy", 0.2],

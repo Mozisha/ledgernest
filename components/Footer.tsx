@@ -66,6 +66,20 @@ export async function Footer() {
                 </li>
               ))}
             </ul>
+            <p className={`${heading} mt-10`}>Free tools</p>
+            <ul className="mt-5 space-y-1">
+              {[
+                { href: "/deadline-checker", label: "Tax deadline checker" },
+                { href: "/vat-threshold-checker", label: "VAT threshold checker" },
+                { href: "/self-assessment-checklist", label: "Self Assessment checklist" },
+              ].map((t) => (
+                <li key={t.href}>
+                  <Link href={t.href} className={link}>
+                    <span className="link-underline">{t.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="col-span-2 lg:col-span-1">
